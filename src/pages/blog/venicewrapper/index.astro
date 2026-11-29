@@ -22,12 +22,13 @@ export const date = '2026-11-25';
         Fireworks, Baseten, Parasail and fal.
       </li>
       <li>
-        Its website breaks EU, UK and California privacy law: ad trackers fire before you consent,
-        and it ignores Global Privacy Control.
+        Its website fires ad trackers before you consent, and it ignores Global Privacy Control. EU
+        and UK law require consent first, and California requires honoring GPC.
       </li>
       <li>
-        Its image editor undresses photos with no check for real people, breaking Minnesota's
-        nudification ban and Texas's age verification law.
+        Its image editor undresses photos with no check for real people, and 13-year-olds can sign
+        up. Minnesota bans nudification services, and Texas requires age verification for sexual
+        deepfake tools.
       </li>
       <li>
         It silently swaps multiple models, selling Qwen Instruct for about 4× the price as
@@ -165,53 +166,56 @@ description:
   <ul class="bear">
     <li>
       <p>
-        <strong
-          >Its website breaks <a
-            href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32002L0058">EU</a
-          >, UK and California privacy law.</strong
-        > From Germany, France, the Netherlands or the UK there's no cookie banner, yet Meta, TikTok,
-        Google Ads, Reddit, Snap and X pixels fire before you click anything, along with a fingerprinting
-        script. It ignores <a href="https://globalprivacycontrol.org/">Global Privacy Control</a> and
-        has no "Do Not Sell or Share" link. <a
+        <strong>Its website fires ad trackers before you consent.</strong> From Germany, France, the Netherlands
+        or the UK there's no cookie banner, yet Meta, TikTok, Google Ads, Reddit, Snap and X pixels fire
+        before you click anything, along with a fingerprinting script. <a
+          href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32002L0058">EU</a
+        > and UK law require consent before non-essential trackers; <a
           href="https://cnil.fr/en/cookie-regulation-cnil-continuing-action-plan-initiated-2019-and-has-imposed-two-fines-shein-and"
           >Shein</a
-        >, <a
+        > was fined under that rule.
+      </p>
+      <p>
+        <strong
+          >It ignores <a href="https://globalprivacycontrol.org/">Global Privacy Control</a></strong
+        > and has no "Do Not Sell or Share" link. California requires businesses that share data for advertising
+        to honor GPC; <a
           href="https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-settlement-sephora-part-ongoing-enforcement"
           >Sephora</a
-        > and <a href="https://oag.ca.gov/node/604800">Healthline</a> were fined for the same thing.
+        > and <a href="https://oag.ca.gov/node/604800">Healthline</a> paid settlements under that rule.
       </p>
     </li>
     <li>
       <p>
-        <strong
-          >Its image editor breaks Minnesota's <a
-            href="https://www.revisor.mn.gov/laws/2026/0/Session+Law/Chapter/72/"
-            >nudification ban</a
-          >,</strong
-        > which says a service "must not [...] allow a user to [...] nudify an image". All five edit models
-        that didn't refuse upstream undressed an AI-generated man, none blocked a real photo (they made
-        Nikola Tesla shirtless, which counts), and when Grok refuses, Venice suggests a model that complies.
-        Its Mind marketplace even has a <a
+        <strong>Its image editor undresses photos.</strong> All five edit models that didn't refuse upstream
+        undressed an AI-generated man, none blocked a real photo (they made Nikola Tesla shirtless), and
+        when Grok refuses, Venice suggests a model that complies. Its Mind marketplace even has a <a
           href="https://venice.ai/minds/clothing-swap-studio-free-10997">"Clothing Swap Studio"</a
         > that "removes [...] the clothing in your photos while holding identity".
       </p>
       <p>
-        <strong>It breaks Texas law too,</strong> which requires <a
+        Minnesota's <a href="https://www.revisor.mn.gov/laws/2026/0/Session+Law/Chapter/72/"
+          >nudification ban</a
+        > says a service "must not [...] allow a user to [...] nudify an image". It defines nudifying
+        as realistically depicting "an intimate part not depicted in an original" of "an identifiable
+        individual", and Minnesota's <a
+          href="https://www.revisor.mn.gov/statutes/cite/609.341#stat.609.341.5">intimate parts</a
+        > include the "breast of a human being".
+      </p>
+      <p>
+        <strong>It lets 13-year-olds sign up,</strong> offers only a copyright takedown form, and rates
+        its Android app "Everyone". Texas requires tools for making sexual images of real people to <a
           href="https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00581F.HTM"
-          >age verification</a
-        > and <a href="https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00441F.HTM"
-          >a removal process</a
-        > for AI nudes. Venice lets 13-year-olds sign up, offers only a copyright takedown form, and rates
-        its Android app "Everyone".
+          >verify users are 18</a
+        >, and requires sites to offer <a
+          href="https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00441F.HTM"
+          >a removal request system</a
+        > for such images.
       </p>
     </li>
     <li>
       <p>
-        <strong>It silently swaps models,</strong> which <a
-          href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1770"
-          >California consumer law</a
-        > calls "representing that goods or services are [...] of a particular style or model, if they
-        are of another". On November 25:
+        <strong>It silently swaps models.</strong> On November 25:
       </p>
       <ul>
         <li>
@@ -222,6 +226,13 @@ description:
         <li><code>llama-3.2-3b</code> was Gemma 4 31B.</li>
         <li><code>minimax-m27</code> said it was MiniMax-M3.</li>
       </ul>
+      <p>
+        <a
+          href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1770"
+          >California consumer law</a
+        > lists "representing that goods or services are of a particular standard, quality, or grade [...]
+        if they are of another" as an unlawful practice.
+      </p>
       <p>
         <em
           >Update: attested proof is <a
@@ -242,13 +253,14 @@ description:
     </li>
     <li>
       <p>
-        <strong>It tells EU users their consumer rights don't apply.</strong> On Apple's EU App Store,
-        Venice <a href="https://apps.apple.com/ie/app/venice-ai/id6742061900"
+        <strong>Its EU App Store listing says consumer rights don't apply.</strong> On Apple's EU App
+        Store, Venice <a href="https://apps.apple.com/ie/app/venice-ai/id6742061900"
           >declared it isn't a business</a
         > (a "trader"), so Apple warns buyers that "consumer rights do not apply", right above in-app
-        purchases of up to €999. Venice says it makes $200M a year, and EU law <a
+        purchases of up to €999. Venice says it makes $200M a year. EU law <a
           href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32005L0029">bans</a
-        > businesses from pretending they aren't one.
+        > "falsely claiming or creating the impression that the trader is not acting for purposes relating
+        to his trade, business, craft or profession".
       </p>
     </li>
     <li id="e2ee">
