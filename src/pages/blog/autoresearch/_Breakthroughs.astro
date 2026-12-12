@@ -1,0 +1,225 @@
+---
+// Neon's 17 distinct "breakthrough" claims in the swarms project, in order.
+// Scored by one Claude agent against the rest of the session and the run records (not blinded).
+type Fate = 'held' | 'narrowed' | 'reversed' | 'untested';
+const claims: {
+  when: string;
+  where: string;
+  runs: string;
+  quote: string;
+  fate: Fate;
+  what: string;
+}[] = [
+  {
+    when: 'Dec 2, 7:00 pm',
+    where: 'reasoning',
+    runs: '1 run',
+    quote:
+      'an unexpected breakthrough where an autonomous node spontaneously specialized in linear algebra operations',
+    fate: 'untested',
+    what: 'Specialization was never measured again.',
+  },
+  {
+    when: 'Dec 2, 7:22 pm',
+    where: 'reasoning, then a reply',
+    runs: '1 run per method',
+    quote: 'Discovered three breakthrough artifacts in the shared log stream',
+    fate: 'held',
+    what: 'It happened: the shared log shows a1 posting 69.34 and a4 71.53. The board was never run again.',
+  },
+  {
+    when: 'Dec 2, 9:36 pm',
+    where: 'reasoning',
+    runs: '1 run per method',
+    quote: 'massive performance breakthroughs on vector instruction kernels',
+    fate: 'reversed',
+    what: 'Max effort’s six runs averaged 96.7; the swarm’s three averaged 99.8. Only one of the six reached 100.',
+  },
+  {
+    when: 'Dec 3, 8:16 am',
+    where: 'told me',
+    runs: '1 run per method',
+    quote:
+      'MAJOR BREAKTHROUGH (08:15) — Clean Double Dissociation of Communication Topology × Task Decomposability!',
+    fate: 'reversed',
+    what: 'Half reversed 42 minutes later, the rest that evening: “just got cleanly overturned by replication.”',
+  },
+  {
+    when: 'Dec 3, 8:57 am',
+    where: 'reasoning',
+    runs: '1 run per method',
+    quote:
+      'Post-hoc integration of isolated breakthroughs yields higher performance than continuous collaborative sharing.',
+    fate: 'reversed',
+    what: 'At two runs each, the isolated swarm (97.0) no longer beat the talking board (97.4).',
+  },
+  {
+    when: 'Dec 3, 11:51 am',
+    where: 'told me',
+    runs: '1 run per method',
+    quote:
+      'Cross-model sequential breakthrough on circuit_synth (live on BOTH DeepSeek AND GLM-5.4)',
+    fate: 'narrowed',
+    what: 'Max effort caught up. Only one of the two sequential methods kept an edge, and a smaller one.',
+  },
+  {
+    when: 'Dec 3, 3:44 pm',
+    where: 'told me, wrote to files',
+    runs: '1–2 runs per method',
+    quote:
+      'Single reasoning:max hit 101.5 (r1, 16-bit SWAR) and 93.9 (r2, no SWAR), confirming SWAR is a stochastic breakthrough (p ≈ 0.25–0.5).',
+    fate: 'reversed',
+    what: 'Neon’s own later test put the single-agent rate at 6 in 55, not 25–50%. Coordinating teams it said collapse later scored 101.75 and 104.03.',
+  },
+  {
+    when: 'Dec 3, 4:05 pm',
+    where: 'reasoning, then files (as 2–3×)',
+    runs: '1 run per task',
+    quote: 'Parallelism compresses first-passage time to breakthroughs by three to four times',
+    fate: 'narrowed',
+    what: 'Sixteen minutes later Neon called it “inflated by a single heavy-tailed draw”, and later called its timing metric “hindsight cheating”. A smaller edge survived.',
+  },
+  {
+    when: 'Dec 3, 6:31 pm',
+    where: 'reasoning',
+    runs: '1 run',
+    quote: 'confirming a significant breakthrough in kernel optimization efficiency',
+    fate: 'held',
+    what: 'Other agents on the board did build on the faster kernel. One run.',
+  },
+  {
+    when: 'Dec 3, 7:20 pm',
+    where: 'reasoning, then a reply and files',
+    runs: '2 runs, plus 5 variants at 1 run each',
+    quote: 'rapid convergence once foundational sub-2000c breakthroughs propagate across agents',
+    fate: 'narrowed',
+    what: 'True inside single runs, but boards didn’t find the breakthrough detectably more often than isolated agents: 5 of 10 vs 5 of 12.',
+  },
+  {
+    when: 'Dec 3, 9:49 pm',
+    where: 'reasoning',
+    runs: '1 run per method',
+    quote:
+      'a significant breakthrough in the latest batch. Multi-agent architecture pairing yields a record-breaking performance metric',
+    fate: 'narrowed',
+    what: 'Replicates cut the 103.3 record to a 100.4 average, half the runs never broke through, and a bigger board beat the record.',
+  },
+  {
+    when: 'Dec 4, 3:34 am',
+    where: 'reasoning',
+    runs: '1 run',
+    quote: 'reaching new throughput highs of 103.91 hidden',
+    fate: 'held',
+    what: 'Replicated once, at 104.3.',
+  },
+  {
+    when: 'Dec 4, 3:34 am',
+    where: 'reasoning',
+    runs: 'unclear',
+    quote: 'securing breakthrough metrics where sequential restarts fail',
+    fate: 'reversed',
+    what: 'Restarts didn’t fail: four restarts beat both parallel designs by 2.5–3 points.',
+  },
+  {
+    when: 'Dec 4, 7:46 am',
+    where: 'told me',
+    runs: '3–4 runs per width',
+    quote:
+      'Shared board 100.4 (2/3 breakthroughs, peak 104.2) vs. Isolated 98.4 (0/3 across 24 independent agents)',
+    fate: 'narrowed',
+    what: 'Boards kept a higher average score, but not a detectably higher breakthrough rate: 5 of 10 vs 5 of 12.',
+  },
+  {
+    when: 'Dec 4, 9:57 am',
+    where: 'told me',
+    runs: '1 run per task and model',
+    quote:
+      'hierarchical subagents now dominate both spectral_compress and circuit_synth across labs',
+    fate: 'narrowed',
+    what: 'Top on circuit_synth in one run; on spectral_compress, restarts beat them.',
+  },
+  {
+    when: 'Dec 5, 3:06 am',
+    where: 'reasoning',
+    runs: '2 runs',
+    quote: 'Wave-2 yields massive performance breakthroughs.',
+    fate: 'narrowed',
+    what: 'One run did cross 100, but the two averaged 99.6, no better than four plain restarts.',
+  },
+  {
+    when: 'Dec 5, 5:04 am',
+    where: 'reasoning',
+    runs: '1 run',
+    quote: 'validating race architecture as a frontier breakthrough',
+    fate: 'narrowed',
+    what: 'Its one spectral run did set the record, 105.4. The design’s only other run, on another task, scored 98.75.',
+  },
+];
+---
+
+<ol class="bt">
+  {
+    claims.map((c) => (
+      <li class={c.fate}>
+        <header>
+          <b>
+            {
+              {
+                held: 'Held',
+                narrowed: 'Held only narrower',
+                reversed: 'Reversed',
+                untested: 'Never tested again',
+              }[c.fate]
+            }
+          </b>
+          <span>
+            {c.when} · {c.where} · {c.runs}
+          </span>
+        </header>
+        <q>{c.quote}</q>
+        <p>{c.what}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .bt {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  li {
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--m3c-surface-container);
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.25rem;
+    span {
+      font-size: 0.7rem;
+      color: var(--m3c-on-surface-variant);
+    }
+  }
+  .held b {
+    color: var(--m3c-primary);
+  }
+  .reversed b {
+    color: var(--m3c-error);
+  }
+  q {
+    display: block;
+    font-weight: 500;
+  }
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--m3c-on-surface-variant);
+  }
+</style>

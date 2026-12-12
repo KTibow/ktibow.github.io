@@ -1,0 +1,196 @@
+---
+import items from './_lost.json';
+
+const TYPES: Record<string, string> = {
+  CAVEAT: 'Caveat',
+  OPEN_LEAD: 'Open lead',
+  RETRACTION: 'Retraction',
+  NEGATIVE_RESULT: 'Negative result',
+};
+const SESSIONS: Record<string, string> = {
+  ttc_opus: 'Swarms · Opus 5.5',
+  vocal_opus: 'Vocal separation · Opus 5.5',
+  auth_prior_art: 'Which model is behind an API · Opus 5.5',
+  vocal_neon: 'Vocal separation · Neon + Hydrogen',
+  auth_swarm_overseer: 'Which model is behind an API, swarm · Fable 5.2',
+  ttc_neon: 'Swarms · Gemini Neon',
+  ttc_old: 'Swarms, first try · Fable 5.2',
+  pole_b: 'Pole detection · Fable 5',
+};
+const count = (v: string) => items.filter((x) => x.t === v).length;
+---
+
+<div class="board">
+  <div class="controls">
+    <div class="chips" role="group" aria-label="Filter by kind">
+      <button class="on" data-type="">All <span>{items.length}</span></button>
+      {
+        Object.entries(TYPES).map(([k, label]) => (
+          <button data-type={k}>
+            {label} <span>{count(k)}</span>
+          </button>
+        ))
+      }
+    </div>
+    <p class="shown" aria-live="polite">Showing {items.length} of {items.length}</p>
+  </div>
+  <div class="scroll">
+    <div class="cards">
+      {
+        items.map((x) => (
+          <article data-t={x.t}>
+            <header>
+              <b>{TYPES[x.t]}</b>
+              <span class={x.s}>{x.s}</span>
+            </header>
+            <q>{x.q}</q>
+            <p class="d">{x.l}</p>
+            <footer>
+              {SESSIONS[x.p]} · compaction {x.c}
+              {x.i === 3 && ' · rated important'}
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+    <div class="scrim" aria-hidden="true"><span>Scroll for more ↓</span></div>
+  </div>
+</div>
+
+<script>
+  for (const board of document.querySelectorAll<HTMLElement>('.board')) {
+    const scroll = board.querySelector<HTMLElement>('.scroll')!;
+    const cards = board.querySelector<HTMLElement>('.cards')!;
+    const all = [...cards.querySelectorAll<HTMLElement>('article')];
+    const chips = [...board.querySelectorAll<HTMLButtonElement>('.chips button')];
+    const shown = board.querySelector('.shown')!;
+    const edge = () =>
+      scroll.classList.toggle(
+        'end',
+        cards.scrollTop + cards.clientHeight >= cards.scrollHeight - 4,
+      );
+    cards.addEventListener('scroll', edge, { passive: true });
+    for (const c of chips)
+      c.addEventListener('click', () => {
+        const type = c.dataset.type ?? '';
+        for (const o of chips) o.classList.toggle('on', o === c);
+        let n = 0;
+        for (const a of all) {
+          a.hidden = !!type && a.dataset.t !== type;
+          if (!a.hidden) n++;
+        }
+        shown.textContent = `Showing ${n} of ${all.length}`;
+        cards.scrollTop = 0;
+        edge();
+      });
+    edge();
+  }
+</script>
+
+<style>
+  .board {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    align-items: center;
+  }
+  button {
+    font: inherit;
+    color: var(--m3c-on-surface);
+    background: var(--m3c-surface-container);
+    border: 1px solid var(--m3c-outline-variant);
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.625rem;
+    cursor: pointer;
+  }
+  .chips button span {
+    opacity: 0.7;
+  }
+  .chips button.on {
+    background: var(--m3c-secondary-container);
+    color: var(--m3c-on-secondary-container);
+    border-color: transparent;
+  }
+  .shown {
+    margin: 0;
+    color: var(--m3c-on-surface-variant);
+  }
+  .scroll {
+    position: relative;
+  }
+  .cards {
+    max-height: 32rem;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    background: var(--m3c-surface-container-lowest);
+  }
+  .scrim {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 5rem;
+    border-radius: 0 0 0.75rem 0.75rem;
+    background: linear-gradient(transparent, var(--m3c-surface-container-low) 85%);
+    pointer-events: none;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    padding-bottom: 0.5rem;
+    color: var(--m3c-on-surface-variant);
+    transition: opacity 0.2s;
+  }
+  .end .scrim {
+    opacity: 0;
+  }
+  article {
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--m3c-surface);
+    &[hidden] {
+      display: none;
+    }
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+    b {
+      color: var(--m3c-primary);
+    }
+    span {
+      color: var(--m3c-on-surface-variant);
+    }
+    .distorted {
+      color: var(--m3c-tertiary);
+      font-weight: 600;
+    }
+  }
+  article > q {
+    display: block;
+    font-weight: 500;
+  }
+  .d {
+    margin: 0.25rem 0 0;
+    color: var(--m3c-on-surface-variant);
+  }
+  footer {
+    margin-top: 0.375rem;
+    font-size: 0.7rem;
+    color: var(--m3c-on-surface-variant);
+  }
+</style>
