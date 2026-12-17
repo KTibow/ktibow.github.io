@@ -328,7 +328,7 @@ export const date = '2023-07-30';
 }`}
   />
   <p class="italic">
-    Source: Ghidra <a href="https://dogbolt.org/">(Dogbolt)</a> +
+    Source: Ghidra <a href="https://dogbolt.org/">(Dogbolt)</a> +{' '}
     <a href="http://format.krzaq.cc/">http://format.krzaq.cc</a> + unhexing by me
   </p>
   <h2>Explanation by GPT-4</h2>
@@ -354,9 +354,9 @@ export const date = '2023-07-30';
   </p>
 
   <p>
-    The function first does some initial calculation and preparation using
+    The function first does some initial calculation and preparation using{' '}
     <code>param_2</code> and <code>param_3</code>. These likely represent some raw data inputs.
-    These values are used to calculate an
+    These values are used to calculate an{' '}
     <code>interTime</code> and <code>interCnt</code>, which might represent some type of
     intermediate calculation.
   </p>
@@ -367,18 +367,18 @@ export const date = '2023-07-30';
   </p>
   <p>
     Within this loop, the function performs preprocessing operations on raw input, via operations
-    like shifting or adding depending on
+    like shifting or adding depending on{' '}
     <code>param_3</code>. Then various methods are called that handle the data further, likely
     filtering and normalising it. These are likely correlated to heart rate signal processing
-    methods which are commonly used in heart rate sensor algorithms. Variables like
+    methods which are commonly used in heart rate sensor algorithms. Variables like{' '}
     <code>preAccnorm</code>, <code>bus</code>, <code>prePPGUC</code>, etc are used, to indicate
     these might be values linked to accelerometer data and PPG (photoplethysmography) sensor data.
   </p>
   <p>
-    There is seemingly an accumulative process where the cumulative sum of
-    <code>absoluteStillCnt</code> is computed whenever
+    There is seemingly an accumulative process where the cumulative sum of{' '}
+    <code>absoluteStillCnt</code> is computed whenever{' '}
     <code>param_3</code> is nonzero, which may indicate the device being still. This implies the algorithm
-    recognizes user's motion state based on the acceleration norm value provided in
+    recognizes user's motion state based on the acceleration norm value provided in{' '}
     <code>param_1</code> and modifies its behavior accordingly.
   </p>
   <p>
@@ -390,8 +390,8 @@ export const date = '2023-07-30';
   </p>
   <p>
     Towards the end of the function, adjustments are made to the final heart rate (HR) output
-    according to certain conditions (<code>HRpatch</code>,
-    <code>HRlast</code>), for example, abnormal HR is detected and adjusted by halving the
+    according to certain conditions (<code>HRpatch</code>,{' '}
+    <code>HRlast</code>), for example, abnormal HR is detected and adjusted by halving the{' '}
     <code>HRlast</code>.
   </p>
   <p>
@@ -413,7 +413,7 @@ export const date = '2023-07-30';
     <li>
       <strong>Data Ingestion &amp; Timekeeping:</strong> It takes the raw sensor array (<code
         >param_1</code
-      >), time delta (<code>param_2</code>), and mode flags (<code>param_3</code>,
+      >), time delta (<code>param_2</code>), and mode flags (<code>param_3</code>,{' '}
       <code>param_4</code>). It maintains internal time counters and handles potential time gaps by
       running processing loops iteratively to &quot;catch up&quot; if needed.
     </li>

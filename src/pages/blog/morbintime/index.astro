@@ -227,7 +227,7 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
     <li>
       ${dollars(190 * morPrice)} MOR → MORDIEM shuts down hard, you only ever made $182.5, you lost ${
         dollars(190 * morPrice - 182.5)
-      }
+      }{' '}
       ({Math.round(((190 * morPrice - 182.5) / (190 * morPrice)) * 100)}%)
     </li>
     <li>$100 JTVO → Jatevo shuts down, you made $146</li>

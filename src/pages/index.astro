@@ -40,15 +40,15 @@ const panels: [string, Sticker[]][] = [
   <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <filter id="sticker" x="-15%" y="-50%" width="130%" height="200%">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="8"></feMorphology>
-        <feGaussianBlur stdDeviation="8"></feGaussianBlur>
+        <feMorphology in="SourceAlpha" operator="dilate" radius="8"></feMorphology>{' '}
+        <feGaussianBlur stdDeviation="8"></feGaussianBlur>{' '}
         <feComponentTransfer result="cut">
           <feFuncA type="linear" slope="20" intercept="-1"></feFuncA>
-        </feComponentTransfer>
-        <feFlood flood-color="#000"></feFlood>
-        <feComposite in2="cut" operator="in"></feComposite>
+        </feComponentTransfer>{' '}
+        <feFlood flood-color="#000"></feFlood>{' '}
+        <feComposite in2="cut" operator="in"></feComposite>{' '}
         <feMerge>
-          <feMergeNode></feMergeNode>
+          <feMergeNode></feMergeNode>{' '}
           <feMergeNode in="SourceGraphic"></feMergeNode>
         </feMerge>
       </filter>
@@ -63,7 +63,7 @@ const panels: [string, Sticker[]][] = [
     </div>
     <div class="links">
       <div class="split">
-        <a class="layer" href="https://github.com/KTibow">GitHub</a>
+        <a class="layer" href="https://github.com/KTibow">GitHub</a>{' '}
         <a class="layer" href="https://github.com/sponsors/KTibow"
           ><svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
             ><title>GitHub Sponsors</title><path
@@ -73,8 +73,8 @@ const panels: [string, Sticker[]][] = [
         >
       </div>
       <div class="group">
-        <a class="layer" href="https://discord.gg/DSzZQxpzHR">Discord</a>
-        <a class="layer" href="https://x.com/KTibow">X</a>
+        <a class="layer" href="https://discord.gg/DSzZQxpzHR">Discord</a>{' '}
+        <a class="layer" href="https://x.com/KTibow">X</a>{' '}
         <a class="layer" href="mailto:little.wire2582@fastmail.com">Email</a>
       </div>
     </div>

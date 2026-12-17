@@ -23,7 +23,7 @@ const count = (v: string) => items.filter((x) => x.t === v).length;
 <div class="board">
   <div class="controls">
     <div class="chips" role="group" aria-label="Filter by kind">
-      <button class="on" data-type="">All <span>{items.length}</span></button>
+      <button class="on" data-type="">All <span>{items.length}</span></button>{' '}
       {
         Object.entries(TYPES).map(([k, label]) => (
           <button data-type={k}>

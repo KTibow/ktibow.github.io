@@ -10,7 +10,7 @@ const gap = (h: number) =>
 
 <div class="sc">
   <div class="chips" role="group" aria-label="Filter by what prompted the correction">
-    <button class="on" data-w="">All <span>{items.length}</span></button>
+    <button class="on" data-w="">All <span>{items.length}</span></button>{' '}
     {
       WHO.map((w) => (
         <button data-w={w}>

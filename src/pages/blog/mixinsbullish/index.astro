@@ -9,10 +9,10 @@ export const date = '2025-12-14';
 
 <BlogPost {date} {title} {bg}>
   <p>
-    As a <a href="/m3-svelte/">component library</a> developer,
-    <code>@mixin</code>
+    As a <a href="/m3-svelte/">component library</a> developer,{' '}
+    <code>@mixin</code>{' '}
     from the <a href="https://drafts.csswg.org/css-mixins-1/">Functions and Mixins Module</a> has quickly
-    become one of my favorite parts of CSS. Even though I have to
+    become one of my favorite parts of CSS. Even though I have to{' '}
     <a href="https://www.npmjs.com/package/vite-plugin-functions-mixins">polyfill it</a>, mixins
     solve so many of the problems with classes+variables:
   </p>
@@ -30,7 +30,7 @@ export const date = '2025-12-14';
     </li>
     <li>
       You can't customize with pure classes because their styles are sometimes inlined, so you have
-      to do something ugly and space consuming like:
+      to do something ugly and space consuming like:{' '}
       <Snippet
         language="css"
         code={`:root {
@@ -52,7 +52,7 @@ export const date = '2025-12-14';
   letter-spacing: var(--m3-font-label-large-tracking);
   font-weight: var(--m3-font-label-large-weight);
 }`}
-      />
+      />{' '}
       With mixins, the user can just define their own <code>@mixin --m3-label-large</code>!
     </li>
   </ul>
@@ -94,7 +94,7 @@ export const date = '2025-12-14';
     a CSS file.
   </p>
   <p>
-    We would also need syntax. For example, Svelte would need something like
+    We would also need syntax. For example, Svelte would need something like{' '}
     <code>style|apply=&lbrace;[size, color]&rbrace;</code>.
   </p>
 </BlogPost>

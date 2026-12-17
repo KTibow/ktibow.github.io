@@ -8,7 +8,7 @@ export const date = '2026-07-25';
   <p>
     RatRater is a tool that uses static analysis to detect Minecraft infostealers I originally made
     in 2022. In 2023, a new maker of infostealers entered the scene: Quantiy. He seemed like an
-    average infostealer developer that I could detect with searching for <code>com/quantiy</code> and
+    average infostealer developer that I could detect with searching for <code>com/quantiy</code> and{' '}
     <code>EncryptionMethod1337</code> and 3 9-character filenames and 10+ 15-character functions and call
     it a day. On June 10 2023, I quickly realized I was wrong: he was smarter than most, actively removing
     my keywords from his infostealers, even breaking my crazy regex <code
@@ -27,7 +27,7 @@ export const date = '2026-07-25';
       <p><strong>(factor A, 3 points) just one class</strong></p>
     </li><li>
       <p>
-        <strong>(factor B, 3 points) just one class nested 3 directories deep</strong> - detected with
+        <strong>(factor B, 3 points) just one class nested 3 directories deep</strong> - detected with{' '}
         <code>{String.raw`/^\w{2,12}\/\w{2,12}\/\w{2,12}\.class$/`}</code>
       </p>
     </li><li>
@@ -95,7 +95,7 @@ export const date = '2026-07-25';
     <li>
       <p>
         <strong
-          >(factor d, 2 points) <code>reverse</code> and <code>base32</code> in any class ending with
+          >(factor d, 2 points) <code>reverse</code> and <code>base32</code> in any class ending with{' '}
           <code>Utils.class</code></strong
         >
       </p>

@@ -46,7 +46,7 @@ const thoughtsByYear = Object.groupBy(
               </a>
             ) : (
               <p>
-                <span>{thought.title}</span>
+                <span>{thought.title}</span>{' '}
                 <time datetime={thought.date.toISOString()}>{formatDate(thought.date)}</time>
               </p>
             ),

@@ -23,20 +23,20 @@ const code = `const onOnPrimary = DynamicColor.fromPalette({
   <p>
     Normally in Material 3, primary is light, on primary is the opposite, primary container is dark,
     and on primary container is the opposite. So Material 3 decided to make the checkmark in its
-    checked switch have a background of <Color hex="#453a5f" label="on primary" /> and a color of
+    checked switch have a background of <Color hex="#453a5f" label="on primary" /> and a color of{' '}
     <Color hex="#eadeff" label="on primary container" />. What could possibly go wrong?
   </p>
   <p>
-    Well it turns out that in some themes, primary container is <em>not</em> dark. Instead of
-    <Color hex="#574c72" label="primary container" /> and
-    <Color hex="#eadeff" label="on primary container" /> (normal), you might have
-    <Color hex="#ae8dff" label="primary container" /> and
-    <Color hex="#2b006e" label="on primary container" /> (vibrant), or
-    <Color hex="#d4d4d4" label="primary container" /> and
-    <Color hex="#000000" label="on primary container" /> (monochrome), or even
-    <Color hex="#aa9dc8" label="primary container" /> and
-    <Color hex="#000000" label="on primary container" /> (high contrast). So when you use
-    <Color hex="#000000" label="on primary container" /> as the foreground against
+    Well it turns out that in some themes, primary container is <em>not</em> dark. Instead of{' '}
+    <Color hex="#574c72" label="primary container" /> and{' '}
+    <Color hex="#eadeff" label="on primary container" /> (normal), you might have{' '}
+    <Color hex="#ae8dff" label="primary container" /> and{' '}
+    <Color hex="#2b006e" label="on primary container" /> (vibrant), or{' '}
+    <Color hex="#d4d4d4" label="primary container" /> and{' '}
+    <Color hex="#000000" label="on primary container" /> (monochrome), or even{' '}
+    <Color hex="#aa9dc8" label="primary container" /> and{' '}
+    <Color hex="#000000" label="on primary container" /> (high contrast). So when you use{' '}
+    <Color hex="#000000" label="on primary container" /> as the foreground against{' '}
     <Color hex="#453a5f" label="on primary" />, this makes the icon literally invisible or at least
     ugly.
   </p>

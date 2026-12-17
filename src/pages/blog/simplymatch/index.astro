@@ -9,7 +9,7 @@ export const date = '2025-02-07';
 
 <BlogPost {date} {title} {bg}>
   <p>
-    Making LLMs output JSON is a common problem, and making them
+    Making LLMs output JSON is a common problem, and making them{' '}
     <em>only</em> output the JSON is a surprisingly large part of it. While some commercial LLMs were
     trained on the task, others will say "Here's the output in JSON format:" regardless of your prompt,
     sabotaging your efforts to <code>JSON.parse</code> the output.
@@ -26,7 +26,7 @@ export const date = '2025-02-07';
   <p>
     This has the benefit of letting the LLM think before responding, since it matches an object <em
       >anywhere</em
-    >. Of course, you can adapt this to work with array responses by using <code>[</code> and
+    >. Of course, you can adapt this to work with array responses by using <code>[</code> and{' '}
     <code>]</code> instead of curly brackets, and you can rewrite this to port it to a different language.
   </p>
   <p>That's the post. Sorry if you expected something longer.</p>

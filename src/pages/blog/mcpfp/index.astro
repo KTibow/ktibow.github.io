@@ -15,7 +15,7 @@ export const date = '2025-06-02';
   <ul>
     <li>
       A <code>/list</code> endpoint. This endpoint only accepts <code>GET</code> responses and returns
-      a JSON response with the type
+      a JSON response with the type{' '}
       <code
         >&#123; tools: &#123; name: string; description: string; inputSchema: JSONSchema &#125;[]
         &#125;</code
@@ -43,15 +43,15 @@ export const date = '2025-06-02';
   <ol>
     <li>
       <strong>Central SSE + separate calls.</strong> This was the first implementation of remote MCP,
-      and makes each client receive responses through an always open connection to <code>/sse</code>
+      and makes each client receive responses through an always open connection to <code>/sse</code>{' '}
       and send requests by POSTing to <code>/messages</code>. This split is inherently problematic,
       which leads us to...
     </li>
     <li>
       <strong>Streamable HTTP.</strong> It's a name that promises a return to the basics from the start
-      of this post, but it in fact isn't. With most servers, everything works by POSTing something to
-      <code>/mcp</code>
-      and getting a stream back. Most will require you to <code>initialize</code> yourself to get a
+      of this post, but it in fact isn't. With most servers, everything works by POSTing something to{' '}
+      <code>/mcp</code>{' '}
+      and getting a stream back. Most will require you to <code>initialize</code> yourself to get a{' '}
       <code>mcp-session-id</code>, then use it for all other call requests. Most keep the stream
       open for 10 seconds after sending back the main data.
     </li>
@@ -60,7 +60,7 @@ export const date = '2025-06-02';
         >Missing: Simple stateless HTTP and WebSockets (I'd urge you to request them in <a
           href="https://github.com/modelcontextprotocol/modelcontextprotocol/issues/493"
           >this issue</a
-        >, and consider reading its
+        >, and consider reading its{' '}
         <a href="https://raz.sh/blog/2025-05-02_a_critical_look_at_mcp"
           >author's post that led to it</a
         >).</em

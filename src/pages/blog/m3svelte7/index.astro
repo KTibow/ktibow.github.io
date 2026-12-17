@@ -15,13 +15,13 @@ export const date = '2025-12-29';
   <h2>You need to update your CSS</h2>
   <p>
     A good start is to regenerate your theme. This takes care of using the new <code>etc</code> entry
-    point folder, dropping deprecated colors and deprecated workarounds, and adding a
+    point folder, dropping deprecated colors and deprecated workarounds, and adding a{' '}
     <code>--m3-density()</code>. There are a few other things you need to do:
   </p>
   <ul>
     <li>
-      Replace <code>--m3c-background</code> with <code>--m3c-surface</code>, and
-      <code>--m3c-on-background</code>
+      Replace <code>--m3c-background</code> with <code>--m3c-surface</code>, and{' '}
+      <code>--m3c-on-background</code>{' '}
       with <code>--m3c-on-surface</code> everywhere.
     </li>
     <li>
@@ -62,8 +62,8 @@ export const date = '2025-12-29';
     Focus styles have been moved into the main stylesheet, but as the base layer; move any other CSS
     resets you have to the base layer. They were also refactored to use mixins; replace the classes <code
       >focus-inset</code
-    >
-    and <code>focus-none</code> with the styles <code>@apply --m3-focus-inward</code> and
+    >{' '}
+    and <code>focus-none</code> with the styles <code>@apply --m3-focus-inward</code> and{' '}
     <code>@apply --m3-focus-none</code>.
   </p>
 
@@ -73,7 +73,7 @@ export const date = '2025-12-29';
     <li>
       No longer exported from default entrypoint. If you want to use them, you will need to install <code
         >@ktibow/material-color-utilities-nightly</code
-      >
+      >{' '}
       and switch your entrypoint to <code>m3-svelte/etc/colors</code>.
     </li>
     <li><code>pairs</code> is gone, vendor it if you were using it</li>
@@ -84,7 +84,7 @@ export const date = '2025-12-29';
   <p>
     Most components now check for truthiness instead of whether the prop exists at all when deciding
     between states. This means you can't do <code>{`href={undefined}`}</code> to make a fake link, but
-    there's no reason you would want to do that. It also means you can do
+    there's no reason you would want to do that. It also means you can do{' '}
     <code>{`onclick={loaded ? run : undefined}`}</code> without getting TS errors or having to make two
     separate branches, one with onclick and one without.
   </p>

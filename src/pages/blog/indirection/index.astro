@@ -475,26 +475,26 @@ const nKCAdjustedWithVID = megaMapFlat.filter(([, entries]) => {
   <br />
   <p>
     I stumbled upon all this while debugging transit ETAs. Let me show you one artifact of my
-    research, what happens when you list
+    research, what happens when you list{' '}
     <a
       href="https://kingcounty.gov/en/dept/metro/rider-tools/mobile-and-web-apps#toc-developer-resources"
       ><img
         {...logoKing}
         style={{ display: 'inline-block', width: '1em', height: '1em', verticalAlign: 'middle' }}
       /> Metro Transit's official GTFS + GTFS-RT</a
-    >,
+    >,{' '}
     <a href="https://developer.onebusaway.org/api/gtfs-realtime"
       ><img
         {...logoOBAYellow}
         style={{ display: 'inline-block', width: '1em', height: '1em', verticalAlign: 'middle' }}
       /> OneBusAway's GTFS-RT</a
-    >,
+    >,{' '}
     <a href="https://developer.onebusaway.org/api/where/methods/arrivals-and-departures-for-stop"
       ><img
         {...logoOBA}
         style={{ display: 'inline-block', width: '1em', height: '1em', verticalAlign: 'middle' }}
       /> OneBusAway's ETAs</a
-    >, and
+    >, and{' '}
     <a href="https://transitapp.com/"
       ><img
         {...logoTransit}
@@ -512,9 +512,9 @@ const nKCAdjustedWithVID = megaMapFlat.filter(([, entries]) => {
       megaMapFlat.map(([tripId, entries]) => (
         <>
           <p style={{ marginTop: '0.5em' }}>
-            <Route {...entries[0].route} />
+            <Route {...entries[0].route} />{' '}
             <span class="small">
-              route #{entries[0].route.id}
+              route #{entries[0].route.id}{' '}
               trip #{tripId}
             </span>
           </p>
@@ -608,13 +608,13 @@ const nKCAdjustedWithVID = megaMapFlat.filter(([, entries]) => {
     }
   </div>
   <p>
-    It turns out only
-    <Percent v={nKCWithVID / n} />
-    {nKCWithVID} ETAs are linked to a vehicle, including {nKCAdjustedWithVID} of the {nKCAdjusted}
+    It turns out only{' '}
+    <Percent v={nKCWithVID / n} />{' '}
+    {nKCWithVID} ETAs are linked to a vehicle, including {nKCAdjustedWithVID} of the {nKCAdjusted}{' '}
     ETAs that are <em>definitely</em> realtime<Pulser />. Then there's <Percent
       v={nKCInferrableVID / n}
-    />
-    {nKCInferrableVID} ETAs where the vehicle can be inferred, and <Percent v={nKCNoVID / n} />
+    />{' '}
+    {nKCInferrableVID} ETAs where the vehicle can be inferred, and <Percent v={nKCNoVID / n} />{' '}
     {nKCNoVID} unlinked to a vehicle (so <img
       {...logoOBA}
       style={{
@@ -624,8 +624,8 @@ const nKCAdjustedWithVID = megaMapFlat.filter(([, entries]) => {
         verticalAlign: 'middle',
       }}
     /> OBA makes up a 👻 ghost vehicle), where I suspect the ETA isn't actually based on realtime data
-    (more on those next paragraph). Meanwhile
-    <Percent v={nWithJustOBAJSON / n} />
+    (more on those next paragraph). Meanwhile{' '}
+    <Percent v={nWithJustOBAJSON / n} />{' '}
     {nWithJustOBAJSON} are a figment of <img
       {...logoOBA}
       style={{
@@ -639,11 +639,11 @@ const nKCAdjustedWithVID = megaMapFlat.filter(([, entries]) => {
     >.
   </p>
   <p>
-    On the <Percent v={(nKCNoVID + nKCInferrableVID) / n} />
+    On the <Percent v={(nKCNoVID + nKCInferrableVID) / n} />{' '}
     {nKCNoVID + nKCInferrableVID}: I've been trying to contact <img
       {...logoKing}
       style={{ display: 'inline-block', width: '1em', height: '1em', verticalAlign: 'middle' }}
-    /> Metro to get them to tag these as <code>NO_DATA</code> for a while.
+    /> Metro to get them to tag these as <code>NO_DATA</code> for a while.{' '}
     <img
       {...logoST}
       style={{ display: 'inline-block', width: '1.5em', height: '1em', verticalAlign: 'middle' }}
@@ -651,7 +651,7 @@ const nKCAdjustedWithVID = megaMapFlat.filter(([, entries]) => {
     and <img
       {...logoKing}
       style={{ display: 'inline-block', width: '1em', height: '1em', verticalAlign: 'middle' }}
-    />
+    />{' '}
     Metro acknowledged them via the Metro-specific contact form on August 4 2026 (2 day turnaround); the
     email they reference in the GTFS and the general <img
       {...logoKing}
