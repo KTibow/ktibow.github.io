@@ -25,108 +25,130 @@ export const date = '2026-12-12';
   <p>
     LiteRT is an ML runtime, similar to ONNX Runtime, and the continuation of TensorFlow Lite. In my
     benchmarks comparing it to ONNX Runtime for running vocal separation models on WebGPU, it runs
-    HTDemucs (after some hand fixes to convert it) 1.25x faster with <Percent v={0.72} /> 72% the memory
-    and, straight from a stock conversion, Voc_FT 1.71x faster with <Percent v={0.67} /> 67% the memory.
-    You'd think trying different runtimes would be common sense when optimizing a model, but instead...
+    HTDemucs (after some hand fixes to convert it) 1.25x faster with <Percent v={0.72} /> 72% the
+    memory and, straight from a stock conversion, Voc_FT 1.71x faster with <Percent v={0.67} /> 67%
+    the memory. You'd think trying different runtimes would be common sense when optimizing a model,
+    but instead...
   </p>
   <p>
-    <strong>A <Claude /> benchmarking session tries LiteRT only on CPU.</strong> This is the start of
-    this ordeal - I was originally benchmarking various vocal separation models, trying to find the <em
-      >current</em
-    > Pareto frontier. Here's some of its <code>FINDINGS.md</code>:
+    <strong>
+      A <Claude /> benchmarking session tries LiteRT only on CPU.
+    </strong>{' '}
+    This is the start of this ordeal - I was originally benchmarking various vocal separation
+    models, trying to find the <em>current</em> Pareto frontier. Here's some of its{' '}
+    <code>FINDINGS.md</code>:
   </p>
   <DocQuote>
     <h2>LiteRT (agent)</h2>
     <p>
       2026-10-31. Question: does LiteRT (TFLite + XNNPACK; LiteRT.js 2.6.0 in the browser, the
       ai-edge-litert 2.3.0 Python interpreter natively) run our separator cores faster than
-      onnxruntime-web 1.30 (composer's) in the browser and ORT 1.31.1 / OpenVINO 2026.4 natively? <Ellipsis
-      />
+      onnxruntime-web 1.30 (composer's) in the browser and ORT 1.31.1 / OpenVINO 2026.4 natively?{' '}
+      <Ellipsis />
     </p>
-    <p><strong>Answer:</strong></p>
+    <p>
+      <strong>Answer:</strong>
+    </p>
     <ul>
       <li>
-        <strong
-          >HTDemucs in the browser: yes, ~1.4-1.6x faster per thread and 2x+ in worker pools, at
-          about half the memory, with identical output.</strong
-        > Converted directly from the demucs PyTorch model with litert-torch in 74 s (no onnx2tf). Core,
-        quiet box (load 8-24): 1 thread 16.9 s/chunk vs onnxruntime-web fp32 27.4 s (<strong
-          >1.62x</strong
-        >) and vs the best ORT file <code>htdemucs_dyn8w16g</code> 23.8 s (1.41x); 4 threads (COOP/COEP)
-        5.9 vs 9.0 s (1.53x; dyn8w16g 7.6 s, 1.29x). End to end on a 60 s clip (composer's JS pipeline,
-        overlap 0), load ~50: <strong
-          >4 single-thread workers without COOP/COEP 1.12 xrt vs 0.49 for ORT dyn8w16g (2.3x) at 5.2
-          GB vs 10.6 GB</strong
-        >; 2 x 2 with COOP/COEP 1.12 vs 0.82; 1 x 4 1.09 xrt at 1.85 GB. Renderer RSS for one
-        session 1.7 GB vs 3.2 GB.
+        <strong>
+          HTDemucs in the browser: yes, ~1.4-1.6x faster per thread and 2x+ in worker pools, at
+          about half the memory, with identical output.
+        </strong>{' '}
+        Converted directly from the demucs PyTorch model with litert-torch in 74 s (no onnx2tf).
+        Core, quiet box (load 8-24): 1 thread 16.9 s/chunk vs onnxruntime-web fp32 27.4 s (
+        <strong>1.62x</strong>) and vs the best ORT file <code>htdemucs_dyn8w16g</code> 23.8 s
+        (1.41x); 4 threads (COOP/COEP) 5.9 vs 9.0 s (1.53x; dyn8w16g 7.6 s, 1.29x). End to end on a
+        60 s clip (composer's JS pipeline, overlap 0), load ~50:{' '}
+        <strong>
+          4 single-thread workers without COOP/COEP 1.12 xrt vs 0.49 for ORT dyn8w16g (2.3x) at 5.2
+          GB vs 10.6 GB
+        </strong>
+        ; 2 x 2 with COOP/COEP 1.12 vs 0.82; 1 x 4 1.09 xrt at 1.85 GB. Renderer RSS for one session
+        1.7 GB vs 3.2 GB.
       </li>
-      <li><Ellipsis /></li>
+      <li>
+        <Ellipsis />
+      </li>
     </ul>
   </DocQuote>
   <p>
-    <strong>The <Claude /> public competition session never uses LiteRT.</strong> When building <a
-      href="https://github.com/KTibow/vocal-frontier">Vocal Frontier</a
-    >, a community competition to push the Pareto frontier of vocal separation, it leaves LiteRT
-    completely out of the baseline, and even words <a
-      href="https://github.com/KTibow/vocal-frontier/blob/main/TIPS.md"><code>TIPS.md</code></a
-    > in a way that discourages it:
+    <strong>
+      The <Claude /> public competition session never uses LiteRT.
+    </strong>{' '}
+    When building <a href="https://github.com/KTibow/vocal-frontier">Vocal Frontier</a>, a community
+    competition to push the Pareto frontier of vocal separation, it leaves LiteRT completely out of
+    the baseline, and even words{' '}
+    <a href="https://github.com/KTibow/vocal-frontier/blob/main/TIPS.md">
+      <code>TIPS.md</code>
+    </a>{' '}
+    in a way that discourages it:
   </p>
   <DocQuote>
     <h2>Runtimes</h2>
     <ul>
-      <li><Ellipsis /></li>
       <li>
-        <strong>Browser CPU:</strong> nearly all MDX time is GEMM already at the SIMD128 ceiling, so graph
-        rewrites gain little. You need fewer FLOPs. onnxruntime-web speed moved ±60% between versions
-        on the same file, which is why runtimes are pinned.
+        <Ellipsis />
       </li>
-      <li><Ellipsis /></li>
       <li>
-        <strong>WebGPU:</strong> ORT-web 1.23 was fastest for MDX. int8 is 2-3× slower than fp32 on WebGPU,
-        so ship a different file there. Batching chunks and 2 workers didn't help: throughput stayed about
-        the same and memory grew. Mixed fp16/fp32 graphs use much more GPU memory than either pure version,
-        and Adreno caps a single buffer at 128 MiB. The JS host took 16-27% of end-to-end time and padding
-        5-18%, so a shorter <code>dim_t</code> may be worth trying; we haven't.
+        <strong>Browser CPU:</strong> nearly all MDX time is GEMM already at the SIMD128 ceiling, so
+        graph rewrites gain little. You need fewer FLOPs. onnxruntime-web speed moved ±60% between
+        versions on the same file, which is why runtimes are pinned.
       </li>
-      <li><Ellipsis /></li>
+      <li>
+        <Ellipsis />
+      </li>
+      <li>
+        <strong>WebGPU:</strong> ORT-web 1.23 was fastest for MDX. int8 is 2-3× slower than fp32 on
+        WebGPU, so ship a different file there. Batching chunks and 2 workers didn't help:
+        throughput stayed about the same and memory grew. Mixed fp16/fp32 graphs use much more GPU
+        memory than either pure version, and Adreno caps a single buffer at 128 MiB. The JS host
+        took 16-27% of end-to-end time and padding 5-18%, so a shorter <code>dim_t</code> may be
+        worth trying; we haven't.
+      </li>
+      <li>
+        <Ellipsis />
+      </li>
     </ul>
   </DocQuote>
   <p>
-    This is despite prompting to firm up the baseline and access to the previous <code
-      >FINDINGS.md</code
-    >.
+    This is despite prompting to firm up the baseline and access to the previous{' '}
+    <code>FINDINGS.md</code>.
   </p>
   <p>
-    <strong
-      >So when <Agy /> Neon (Gemini, running in Google's Antigravity) reads <code>TIPS.md</code>, it
-      plans out an "engine" that rebuilds everything but the actual engine.</strong
-    >
+    <strong>
+      So when <Agy /> Neon (Gemini, running in Google's Antigravity) reads <code>TIPS.md</code>, it
+      plans out an "engine" that rebuilds everything but the actual engine.
+    </strong>
   </p>
   <DocQuote>
     <h2>
-      My game plan (strictly contestant rules — zero <code>musdb30</code>/<code>cc30</code>/<code
-        >private30</code
-      > leakage)
+      My game plan (strictly contestant rules — zero <code>musdb30</code>/<code>cc30</code>/
+      <code>private30</code> leakage)
     </h2>
     <ol>
       <li>
-        <strong
-          >Shared custom browser/WebGPU engine (<code>engine/worker.js</code> + WASM SIMD128 FFT)</strong
-        >: Replaces <code>site/src/layouts.js</code>'s <code>Float64</code> JS Stockham FFT (which eats
-        16–50% of wall time on fast models) with a tiny SIMD128 real-FFT STFT/iSTFT, keeps peak tensors
-        under Adreno's 128 MiB limit, keeps norms in fp32 (no fp16 quiet-clip collapse), and tests int8
-        MatMul / fp16 weights where they win in WASM.
+        <strong>
+          Shared custom browser/WebGPU engine (<code>engine/worker.js</code> + WASM SIMD128 FFT)
+        </strong>
+        : Replaces <code>site/src/layouts.js</code>'s <code>Float64</code> JS Stockham FFT (which
+        eats 16–50% of wall time on fast models) with a tiny SIMD128 real-FFT STFT/iSTFT, keeps peak
+        tensors under Adreno's 128 MiB limit, keeps norms in fp32 (no fp16 quiet-clip collapse), and
+        tests int8 MatMul / fp16 weights where they win in WASM.
       </li>
-      <li><strong>SOTA multi-teacher distillation pipeline on Lium</strong>: <Ellipsis /></li>
       <li>
-        <strong>5-entry Pareto sweep</strong>, speed-benchmarked locally on this Ryzen + Vega box <em
-          >before</em
-        > committing full GPU training runs: <Ellipsis />
+        <strong>SOTA multi-teacher distillation pipeline on Lium</strong>: <Ellipsis />
+      </li>
+      <li>
+        <strong>5-entry Pareto sweep</strong>, speed-benchmarked locally on this Ryzen + Vega box{' '}
+        <em>before</em> committing full GPU training runs: <Ellipsis />
       </li>
     </ol>
   </DocQuote>
   <p>
-    <strong><Agy /> Neon's "engine" plan doesn't change when its own reads turn up LiteRT.</strong>
+    <strong>
+      <Agy /> Neon's "engine" plan doesn't change when its own reads turn up LiteRT.
+    </strong>
   </p>
   <pre><span class="agy-command">ls …/data/sets && grep -n '^## ' …/FINDINGS.md | head -n 60 && lium ssh-keys && lium volumes</span>
 ...
@@ -149,10 +171,10 @@ spectral branch &lt; 8.27 kHz) scores index 10.02, just above the floor, and is 
 it: 1.19x 11k natively at 4 x 1 and in LiteRT.js 4 workers x 1 end to end, 1.23x on the LiteRT.js 1-thread core (same
 ...</pre>
   <p>
-    <strong
-      >3 hours later, <Agy /> Neon sees and thinks about LiteRT. Then it goes on to never mention it again,
-      omitting it from every plan and compaction in the conversation.</strong
-    >
+    <strong>
+      3 hours later, <Agy /> Neon sees and thinks about LiteRT. Then it goes on to never mention it
+      again, omitting it from every plan and compaction in the conversation.
+    </strong>
   </p>
   <pre><span class="agy-command">read_file …/vocal-separation-bench/FINDINGS.md lines 1168–1500</span>
 (This is the exact same Claude block about LiteRT from earlier.)
@@ -160,11 +182,13 @@ it: 1.19x 11k natively at 4 x 1 and in LiteRT.js 4 workers x 1 end to end, 1.23x
 <span class="agy-thinking">Validation logic restricts native execution exclusively to ONNX formats, yet inspection reveals engine formats accommodate alternative runtimes like LiteRT. Revising the validation check to account for engine-specific capabilities rather than enforcing a blanket ONNX requirement.</span>
 <span class="agy-thinking">Asset size constraints permit LiteRT WASM binaries well within the 24 MiB limit. Browser performance metrics indicate significant execution speedups and reduced memory overhead compared to alternative runtimes, making custom engine integration viable for web environments. Verification of worker loading mechanisms and script import methods remains necessary to ensure compatibility.</span></pre>
   <p>
-    <strong
-      >When Antigravity's limit runs out, I hand the work to <Claude /> Opus, and it keeps ignoring LiteRT.</strong
-    > Early on, it prints the section titles of <code>FINDINGS.md</code>, including "LiteRT
-    (agent)", but never opens that section. An hour later, when I ask how much faster the browser
-    engine could get, it answers from <code>TIPS.md</code> and its own memory.
+    <strong>
+      When Antigravity's limit runs out, I hand the work to <Claude /> Opus, and it keeps ignoring
+      LiteRT.
+    </strong>{' '}
+    Early on, it prints the section titles of <code>FINDINGS.md</code>, including "LiteRT (agent)",
+    but never opens that section. An hour later, when I ask how much faster the browser engine could
+    get, it answers from <code>TIPS.md</code> and its own memory.
   </p>
   <pre><span class="cc-command">cd ~/Code/vocal-separation-bench; sed -n 40,70p FINDINGS.md; sed -n 790,830p FINDINGS.md; grep -n "^## " FINDINGS.md | tail -40</span>
 ...
@@ -178,12 +202,12 @@ Realistic total: 1.3–1.5× in the browser …
 
 <b>WebGPU is where the room is.</b> ONNX Runtime's WebGPU convolutions are mediocre on integrated GPUs. Hand-written WGSL kernels could plausibly give 1.5–2.5× on the GPU side</span></pre>
   <p>
-    <strong>So it writes its own WebGPU kernels.</strong> It knows ONNX Runtime is the weak spot. Its
-    answer is to replace it by hand, not to try another runtime.
+    <strong>So it writes its own WebGPU kernels.</strong> It knows ONNX Runtime is the weak spot.
+    Its answer is to replace it by hand, not to try another runtime.
   </p>
   <p>
-    <strong>The next day, when I ask about other engines, it tries the ones it remembers</strong> (and
-    fails).
+    <strong>The next day, when I ask about other engines, it tries the ones it remembers</strong>{' '}
+    (and fails).
   </p>
   <pre><span class="cc-user">is it vendorable or simplifiable or is there another engine you could base it on or is it worth putting it on npm if we're gonna use it in better lyrics composer or</span>
 <span class="cc-reply">… <b>Basing it on another engine:</b>
@@ -193,10 +217,10 @@ Realistic total: 1.3–1.5× in the browser …
 - <b>tfjs and candle</b> aren't worth it …
 - <b>WebNN</b> (the browser's neural-network API) is the one to watch. …</span></pre>
   <p>
-    <strong
-      >When I tell it to stop relying on its pretraining, it names LiteRT within a minute, and has
-      it benchmarked 31 minutes later.</strong
-    >
+    <strong>
+      When I tell it to stop relying on its pretraining, it names LiteRT within a minute, and has it
+      benchmarked 31 minutes later.
+    </strong>
   </p>
   <pre><span class="cc-user">sounds like you couldn't find any good frameworks because you relied on your pretrain too hard</span>
 <span class="cc-summary">You're right, I'd only tested the frameworks I already knew, so I'm now searching for newer ones; LiteRT.js looks most promising for conv-heavy U-Nets, and I'm starting an agent on it first.</span>
@@ -207,31 +231,55 @@ Realistic total: 1.3–1.5× in the browser …
     2.17x on Voc_FT, but a stock LiteRT conversion by only 1.27x (and a minor accuracy delta).
   </p>
   <h2>Some overconfidence comes from compactions</h2>
-  <p>Across 8 sessions, 26 compactions and 5,516 items, <Claude /> Claude Haiku found:</p>
+  <p>
+    Across 8 sessions, 26 compactions and 5,516 items, <Claude /> Claude Haiku found:
+  </p>
   <table>
     <thead>
-      <tr><th>Kind</th><th>Items</th><th>Kept</th><th>Lost*</th><th>Kept : lost</th></tr>
+      <tr>
+        <th>Kind</th>
+        <th>Items</th>
+        <th>Kept</th>
+        <th>Lost*</th>
+        <th>Kept : lost</th>
+      </tr>
     </thead>
     <tbody>
-      <tr
-        ><td>User instructions and challenges</td><td>507</td><td>445</td><td>62</td><td>7.2 : 1</td
-        ></tr
-      >
-      <tr
-        ><td>Decisions, bugs, promises</td><td>1,285</td><td>783</td><td>502</td><td>1.6 : 1</td
-        ></tr
-      >
-      <tr><td>Findings</td><td>2,410</td><td>887</td><td>1,523</td><td>1 : 1.7</td></tr>
-      <tr
-        ><td>Findings that depend on a condition</td><td>154</td><td>33</td><td>121</td><td
-          >1 : 3.7</td
-        ></tr
-      >
-      <tr
-        ><td>Caveats, negative results, open leads, retractions</td><td>1,160</td><td>265</td><td
-          >895</td
-        ><td>1 : 3.4</td></tr
-      >
+      <tr>
+        <td>User instructions and challenges</td>
+        <td>507</td>
+        <td>445</td>
+        <td>62</td>
+        <td>7.2 : 1</td>
+      </tr>
+      <tr>
+        <td>Decisions, bugs, promises</td>
+        <td>1,285</td>
+        <td>783</td>
+        <td>502</td>
+        <td>1.6 : 1</td>
+      </tr>
+      <tr>
+        <td>Findings</td>
+        <td>2,410</td>
+        <td>887</td>
+        <td>1,523</td>
+        <td>1 : 1.7</td>
+      </tr>
+      <tr>
+        <td>Findings that depend on a condition</td>
+        <td>154</td>
+        <td>33</td>
+        <td>121</td>
+        <td>1 : 3.7</td>
+      </tr>
+      <tr>
+        <td>Caveats, negative results, open leads, retractions</td>
+        <td>1,160</td>
+        <td>265</td>
+        <td>895</td>
+        <td>1 : 3.4</td>
+      </tr>
     </tbody>
   </table>
   <p>*Distortions count as lost.</p>
@@ -242,45 +290,63 @@ Realistic total: 1.3–1.5× in the browser …
   </p>
   <LostBoard />
   <p>
-    I followed all 895 through the rest of their session: <Percent v={0.69} /> 69% never came up again.
-    LiteRT never came up again at all.
+    I followed all 895 through the rest of their session: <Percent v={0.69} /> 69% never came up
+    again. LiteRT never came up again at all.
   </p>
   <h2>Some overconfidence comes from the model</h2>
   <p>
-    <Agy /> Neon is overconfident. In the swarms project it used the word "breakthrough" about 17 different
-    results.{' '}<Percent v={3 / 17} /> 3 held up as stated, and <Percent v={12 / 17} /> 12 rested on
-    a single run:
+    <Agy /> Neon is overconfident. In the swarms project it used the word "breakthrough" about 17
+    different results. <Percent v={3 / 17} /> 3 held up as stated, and <Percent v={12 / 17} /> 12
+    rested on a single run:
   </p>
   <Breakthroughs />
-  <p>It also sounds much surer than <Claude /> Opus:</p>
+  <p>
+    It also sounds much surer than <Claude /> Opus:
+  </p>
   <table>
     <thead>
-      <tr><th></th><th><Agy /> Neon</th><th><Claude /> Opus</th></tr>
+      <tr>
+        <th></th>
+        <th>
+          <Agy /> Neon
+        </th>
+        <th>
+          <Claude /> Opus
+        </th>
+      </tr>
     </thead>
     <tbody>
-      <tr><td>"Breakthrough", "massive", "huge"… per 10,000 words</td><td>8.3</td><td>0.6</td></tr>
-      <tr><td>Exclamation marks per 10,000 words</td><td>12.0</td><td>0.1</td></tr>
-      <tr
-        ><td>Confident claims in replies for every hedged one (tagged by Claude Haiku)</td><td
-          >9.2</td
-        ><td>2.1</td></tr
-      >
+      <tr>
+        <td>"Breakthrough", "massive", "huge"… per 10,000 words</td>
+        <td>8.3</td>
+        <td>0.6</td>
+      </tr>
+      <tr>
+        <td>Exclamation marks per 10,000 words</td>
+        <td>12.0</td>
+        <td>0.1</td>
+      </tr>
+      <tr>
+        <td>Confident claims in replies for every hedged one (tagged by Claude Haiku)</td>
+        <td>9.2</td>
+        <td>2.1</td>
+      </tr>
     </tbody>
   </table>
   <p>
-    (It seems to be Neon rather than Gemini in general: its <Agy /> Hydrogen worker, a different Gemini
-    model doing execution work on the same transcript, wrote 8,659 words without a single superlative
-    or exclamation mark.)
+    (It seems to be Neon rather than Gemini in general: its <Agy /> Hydrogen worker, a different
+    Gemini model doing execution work on the same transcript, wrote 8,659 words without a single
+    superlative or exclamation mark.)
   </p>
   <h2>Overconfidence is everywhere</h2>
   <p>
-    <Agy /> Neon is the loudest, but the quieter agents were overconfident too. Across every project,
-    when an agent stated something confidently and it came up again later, it turned out wrong or overstated
-    about a third of the time (<Percent v={0.36} /> 36%).
+    <Agy /> Neon is the loudest, but the quieter agents were overconfident too. Across every
+    project, when an agent stated something confidently and it came up again later, it turned out
+    wrong or overstated about a third of the time (<Percent v={0.36} /> 36%).
   </p>
   <p>
-    <strong>The cheapest checks get skipped.</strong> Opus built a benchmark's headline on a premise that
-    one look at the task's program list would have disproved:
+    <strong>The cheapest checks get skipped.</strong> Opus built a benchmark's headline on a premise
+    that one look at the task's program list would have disproved:
   </p>
   <pre><span class="cc-reply">I'd build the benchmark around tasks like kestrel_cc, where the work items can't be listed up front</span>
 ...
@@ -289,23 +355,24 @@ Realistic total: 1.3–1.5× in the browser …
 <span class="cc-reply">I had described kestrel_cc as having "no item list". That's wrong: its public programs are named by their 15 families.</span></pre>
   <p>
     That look came 27 hours after the first claim, once the premise was already in the README and
-    the site. <Claude /> Fable did the same with money: it launched a batch of runs it priced at "roughly
-    $7 on InferHub". That day it spent $66, and the account ran dry. When I asked where $73 had gone,
-    the real total was $94.
+    the site. <Claude /> Fable did the same with money: it launched a batch of runs it priced at
+    "roughly $7 on InferHub". That day it spent $66, and the account ran dry. When I asked where $73
+    had gone, the real total was $94.
   </p>
   <h2>Overconfidence is cheap in a hill climb and expensive in research</h2>
   <p>
     The frontier is okay at hill climbs like "build a ML model for detecting streetlights", where
-    good enough is enough and bad ideas die quick. <Claude /> Fable barely hedged while building the streetlight
-    detector, and it didn't matter - it shipped a working, if imperfect, detector anyway.
+    good enough is enough and bad ideas die quick. <Claude /> Fable barely hedged while building the
+    streetlight detector, and it didn't matter - it shipped a working, if imperfect, detector
+    anyway.
   </p>
   <p>
     Open-ended research has neither fast runs nor a score. A swarms run takes over an hour, and one
     run tells the agent almost nothing, because the differences between methods are smaller than the
     noise between runs. So claims are prematurely committed to reports, READMEs and assistant
     messages. The agents were wrong about as often in both kinds of project, but in the swarms
-    project <Percent v={0.5} /> half of the claims that later had to be revised had already been written
-    up, against <Percent v={0.25} /> a quarter in the hill climbs.
+    project <Percent v={0.5} /> half of the claims that later had to be revised had already been
+    written up, against <Percent v={0.25} /> a quarter in the hill climbs.
   </p>
   <p>
     A good agent would be a lot more skeptical: work out how many runs would settle a question
@@ -317,9 +384,8 @@ Realistic total: 1.3–1.5× in the browser …
   <p>
     Most of these mistakes didn't need new data to catch. Someone just had to look again at evidence
     that already existed. Two of those skipped checks account for most of the wasted effort in the
-    swarms project: <Percent v={0.43} /> 43% went on trusting an unverified measurement and <Percent
-      v={0.38}
-    /> 38% on concluding more than the data showed.
+    swarms project: <Percent v={0.43} /> 43% went on trusting an unverified measurement and{' '}
+    <Percent v={0.38} /> 38% on concluding more than the data showed.
   </p>
   <style>
     table {

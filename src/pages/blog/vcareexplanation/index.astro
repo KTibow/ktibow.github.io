@@ -354,45 +354,42 @@ export const date = '2023-07-30';
   </p>
 
   <p>
-    The function first does some initial calculation and preparation using{' '}
-    <code>param_2</code> and <code>param_3</code>. These likely represent some raw data inputs.
-    These values are used to calculate an{' '}
-    <code>interTime</code> and <code>interCnt</code>, which might represent some type of
-    intermediate calculation.
+    The function first does some initial calculation and preparation using <code>param_2</code> and{' '}
+    <code>param_3</code>. These likely represent some raw data inputs. These values are used to
+    calculate an <code>interTime</code> and <code>interCnt</code>, which might represent some type
+    of intermediate calculation.
   </p>
   <p>
     A major part of the function seems to be a loop, probably processing a batch of new heart rate
-    data. The function seems to be in readiness to calculate bpm even if the <code>interTime</code> value
-    is greater than a threshold (970), which is probably some time duration.
+    data. The function seems to be in readiness to calculate bpm even if the <code>interTime</code>{' '}
+    value is greater than a threshold (970), which is probably some time duration.
   </p>
   <p>
     Within this loop, the function performs preprocessing operations on raw input, via operations
-    like shifting or adding depending on{' '}
-    <code>param_3</code>. Then various methods are called that handle the data further, likely
-    filtering and normalising it. These are likely correlated to heart rate signal processing
-    methods which are commonly used in heart rate sensor algorithms. Variables like{' '}
-    <code>preAccnorm</code>, <code>bus</code>, <code>prePPGUC</code>, etc are used, to indicate
-    these might be values linked to accelerometer data and PPG (photoplethysmography) sensor data.
+    like shifting or adding depending on <code>param_3</code>. Then various methods are called that
+    handle the data further, likely filtering and normalising it. These are likely correlated to
+    heart rate signal processing methods which are commonly used in heart rate sensor algorithms.
+    Variables like <code>preAccnorm</code>, <code>bus</code>, <code>prePPGUC</code>, etc are used,
+    to indicate these might be values linked to accelerometer data and PPG (photoplethysmography)
+    sensor data.
   </p>
   <p>
     There is seemingly an accumulative process where the cumulative sum of{' '}
-    <code>absoluteStillCnt</code> is computed whenever{' '}
-    <code>param_3</code> is nonzero, which may indicate the device being still. This implies the algorithm
-    recognizes user's motion state based on the acceleration norm value provided in{' '}
-    <code>param_1</code> and modifies its behavior accordingly.
+    <code>absoluteStillCnt</code> is computed whenever <code>param_3</code> is nonzero, which may
+    indicate the device being still. This implies the algorithm recognizes user's motion state based
+    on the acceleration norm value provided in <code>param_1</code> and modifies its behavior
+    accordingly.
   </p>
   <p>
-    There are also several operations checking and adjusting the heart rate value (<code
-      >heartRate</code
-    >) if certain conditions apply. The measures of reliability are considered and safety checks on
-    the signal are in place (<code>signalSafeGuardCnt</code>), ensuring the data's integrity isn't
-    compromised.
+    There are also several operations checking and adjusting the heart rate value (
+    <code>heartRate</code>) if certain conditions apply. The measures of reliability are considered
+    and safety checks on the signal are in place (<code>signalSafeGuardCnt</code>), ensuring the
+    data's integrity isn't compromised.
   </p>
   <p>
     Towards the end of the function, adjustments are made to the final heart rate (HR) output
-    according to certain conditions (<code>HRpatch</code>,{' '}
-    <code>HRlast</code>), for example, abnormal HR is detected and adjusted by halving the{' '}
-    <code>HRlast</code>.
+    according to certain conditions (<code>HRpatch</code>, <code>HRlast</code>), for example,
+    abnormal HR is detected and adjusted by halving the <code>HRlast</code>.
   </p>
   <p>
     Overall, this code seems to be a mix of processes related to signal processing, safety checks,
@@ -404,96 +401,102 @@ export const date = '2023-07-30';
   </p>
   <h2>Explanation by Gemini 2.5 Pro</h2>
   <p>
-    The <code>Algo_Input</code> function serves as the main data processing entry point for the VC31 heart
-    rate algorithm blob. It&#39;s called repeatedly with batches of raw sensor data (PPG and likely 3-axis
-    Accelerometer) and the time elapsed since the last call.
+    The <code>Algo_Input</code> function serves as the main data processing entry point for the VC31
+    heart rate algorithm blob. It&#39;s called repeatedly with batches of raw sensor data (PPG and
+    likely 3-axis Accelerometer) and the time elapsed since the last call.
   </p>
-  <p><strong>Core Functionality:</strong></p>
+  <p>
+    <strong>Core Functionality:</strong>
+  </p>
   <ol>
     <li>
-      <strong>Data Ingestion &amp; Timekeeping:</strong> It takes the raw sensor array (<code
-        >param_1</code
-      >), time delta (<code>param_2</code>), and mode flags (<code>param_3</code>,{' '}
-      <code>param_4</code>). It maintains internal time counters and handles potential time gaps by
-      running processing loops iteratively to &quot;catch up&quot; if needed.
+      <strong>Data Ingestion &amp; Timekeeping:</strong> It takes the raw sensor array (
+      <code>param_1</code>), time delta (<code>param_2</code>), and mode flags (<code>param_3</code>
+      , <code>param_4</code>). It maintains internal time counters and handles potential time gaps
+      by running processing loops iteratively to &quot;catch up&quot; if needed.
     </li>
     <li>
-      <strong>Per-Sample Processing:</strong> For each sample (or interpolated sample during catch-up),
-      it extracts features:
+      <strong>Per-Sample Processing:</strong> For each sample (or interpolated sample during
+      catch-up), it extracts features:
       <ul>
         <li>Calculates the accelerometer vector magnitude (norm).</li>
         <li>
-          Derives a motion metric based on the <em>change</em> in ACC norm (likely smoothed with an IIR
-          filter).
+          Derives a motion metric based on the <em>change</em> in ACC norm (likely smoothed with an
+          IIR filter).
         </li>
         <li>Applies initial filtering to the raw PPG signal(s).</li>
       </ul>
     </li>
     <li>
-      <strong>~1Hz Processing Block:</strong> Roughly once per second, it performs the main HR calculation:
+      <strong>~1Hz Processing Block:</strong> Roughly once per second, it performs the main HR
+      calculation:
       <ul>
         <li>
-          <strong>Spectral Analysis:</strong> It likely uses accumulated PPG data from the past second
-          to perform spectral analysis (FFT or autocorrelation via internal <code>modle5_x</code> functions)
-          to find the dominant frequency corresponding to the heart rate.
+          <strong>Spectral Analysis:</strong> It likely uses accumulated PPG data from the past
+          second to perform spectral analysis (FFT or autocorrelation via internal{' '}
+          <code>modle5_x</code> functions) to find the dominant frequency corresponding to the heart
+          rate.
         </li>
         <li>
-          <strong>HR &amp; Reliability Estimation:</strong> Extracts the raw heart rate estimate from
-          the spectral peak and calculates a confidence/reliability score based on signal quality metrics
-          (peak strength, noise levels, consistency).
+          <strong>HR &amp; Reliability Estimation:</strong> Extracts the raw heart rate estimate
+          from the spectral peak and calculates a confidence/reliability score based on signal
+          quality metrics (peak strength, noise levels, consistency).
         </li>
         <li>
-          <strong>Motion-Aware Smoothing:</strong> Applies significant stateful smoothing and filtering
-          to the raw HR estimate. This stage heavily considers the calculated motion metrics, signal reliability
-          trends, operating mode (<code>param_3</code>), and recent HR history to prevent erratic
-          outputs, especially during motion or low signal quality periods. It uses mechanisms like <code
-            >ProtectTic</code
-          > to temporarily enforce stronger smoothing after stability disruptions.
+          <strong>Motion-Aware Smoothing:</strong> Applies significant stateful smoothing and
+          filtering to the raw HR estimate. This stage heavily considers the calculated motion
+          metrics, signal reliability trends, operating mode (<code>param_3</code>), and recent HR
+          history to prevent erratic outputs, especially during motion or low signal quality
+          periods. It uses mechanisms like <code>ProtectTic</code> to temporarily enforce stronger
+          smoothing after stability disruptions.
         </li>
         <li>
-          <strong>Adaptive Feedback:</strong> The calculated HR, reliability, and motion status are fed
-          back into the algorithm&#39;s internal state (<code>modle5_4</code>), likely tuning filter
-          parameters, frequency tracking ranges (<code>RLCGroup</code>), or other coefficients for
-          the <em>next</em> processing cycle.
+          <strong>Adaptive Feedback:</strong> The calculated HR, reliability, and motion status are
+          fed back into the algorithm&#39;s internal state (<code>modle5_4</code>), likely tuning
+          filter parameters, frequency tracking ranges (<code>RLCGroup</code>), or other
+          coefficients for the <em>next</em> processing cycle.
         </li>
       </ul>
     </li>
     <li>
-      <strong>State Management:</strong> The function relies heavily on static/global variables to maintain
-      context (previous sensor values, filtered signals, HR history, motion counters, lock status, etc.)
-      between calls.
+      <strong>State Management:</strong> The function relies heavily on static/global variables to
+      maintain context (previous sensor values, filtered signals, HR history, motion counters, lock
+      status, etc.) between calls.
     </li>
   </ol>
-  <p><strong>Key Technical Concepts Employed:</strong></p>
+  <p>
+    <strong>Key Technical Concepts Employed:</strong>
+  </p>
   <ul>
-    <li><strong>Sensor Fusion:</strong> Combines PPG and Accelerometer data.</li>
     <li>
-      <strong>Motion Artifact Reduction:</strong> Uses ACC data to identify and mitigate motion&#39;s
-      impact on the PPG signal and HR calculation.
+      <strong>Sensor Fusion:</strong> Combines PPG and Accelerometer data.
     </li>
     <li>
-      <strong>Spectral Analysis:</strong> Core technique for extracting periodicity (heart rate) from
-      the PPG signal.
+      <strong>Motion Artifact Reduction:</strong> Uses ACC data to identify and mitigate
+      motion&#39;s impact on the PPG signal and HR calculation.
     </li>
     <li>
-      <strong>Adaptive Filtering:</strong> Algorithm parameters likely adjust based on real-time conditions
-      (motion, signal quality, current HR).
+      <strong>Spectral Analysis:</strong> Core technique for extracting periodicity (heart rate)
+      from the PPG signal.
     </li>
     <li>
-      <strong>Stateful Processing:</strong> Output depends not just on current input but on the history
-      stored in internal variables.
+      <strong>Adaptive Filtering:</strong> Algorithm parameters likely adjust based on real-time
+      conditions (motion, signal quality, current HR).
     </li>
     <li>
-      <strong>Robustness Logic:</strong> Includes checks for signal quality, stability, abnormal HR values,
-      and applies varying levels of smoothing accordingly.
+      <strong>Stateful Processing:</strong> Output depends not just on current input but on the
+      history stored in internal variables.
+    </li>
+    <li>
+      <strong>Robustness Logic:</strong> Includes checks for signal quality, stability, abnormal HR
+      values, and applies varying levels of smoothing accordingly.
     </li>
   </ul>
   <p>
     In essence, it&#39;s a classic embedded HRM pipeline: ingest raw data, filter/preprocess, use
     spectral methods to find HR frequency, assess signal quality, apply motion-aware smoothing, and
-    adapt internal parameters over time. The complexity lies within the proprietary <code
-      >modle5_x</code
-    > functions implementing the core signal processing math and the intricate state-based logic for smoothing
-    and adaptation.
+    adapt internal parameters over time. The complexity lies within the proprietary{' '}
+    <code>modle5_x</code> functions implementing the core signal processing math and the intricate
+    state-based logic for smoothing and adaptation.
   </p>
 </BlogPost>

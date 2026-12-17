@@ -23,37 +23,39 @@ const count = (v: string) => items.filter((x) => x.t === v).length;
 <div class="board">
   <div class="controls">
     <div class="chips" role="group" aria-label="Filter by kind">
-      <button class="on" data-type="">All <span>{items.length}</span></button>{' '}
-      {
-        Object.entries(TYPES).map(([k, label]) => (
-          <button data-type={k}>
-            {label} <span>{count(k)}</span>
-          </button>
-        ))
-      }
+      <button class="on" data-type="">
+        All <span>{items.length}</span>
+      </button>{' '}
+      {Object.entries(TYPES).map(([k, label]) => (
+        <button data-type={k}>
+          {label} <span>{count(k)}</span>
+        </button>
+      ))}
     </div>
-    <p class="shown" aria-live="polite">Showing {items.length} of {items.length}</p>
+    <p class="shown" aria-live="polite">
+      Showing {items.length} of {items.length}
+    </p>
   </div>
   <div class="scroll">
     <div class="cards">
-      {
-        items.map((x) => (
-          <article data-t={x.t}>
-            <header>
-              <b>{TYPES[x.t]}</b>
-              <span class={x.s}>{x.s}</span>
-            </header>
-            <q>{x.q}</q>
-            <p class="d">{x.l}</p>
-            <footer>
-              {SESSIONS[x.p]} · compaction {x.c}
-              {x.i === 3 && ' · rated important'}
-            </footer>
-          </article>
-        ))
-      }
+      {items.map((x) => (
+        <article data-t={x.t}>
+          <header>
+            <b>{TYPES[x.t]}</b>
+            <span class={x.s}>{x.s}</span>
+          </header>
+          <q>{x.q}</q>
+          <p class="d">{x.l}</p>
+          <footer>
+            {SESSIONS[x.p]} · compaction {x.c}
+            {x.i === 3 && ' · rated important'}
+          </footer>
+        </article>
+      ))}
     </div>
-    <div class="scrim" aria-hidden="true"><span>Scroll for more ↓</span></div>
+    <div class="scrim" aria-hidden="true">
+      <span>Scroll for more ↓</span>
+    </div>
   </div>
 </div>
 

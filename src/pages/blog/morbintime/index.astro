@@ -14,7 +14,9 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
 ---
 
 <BlogPost {title} {date}>
-  <p><em>Not financial advice.</em></p>
+  <p>
+    <em>Not financial advice.</em>
+  </p>
 
   <h2>
     Baseline: <a href="/milliblog/codexlimits/">ChatGPT plans</a>
@@ -45,35 +47,41 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
     Surplus Intelligence, you can get another 10x on top of that.
   </p>
   <p>
-    100x isn't as good as it sounds - you can also find <em>GPT 5.5</em> with a clean 100x multiplier
-    on Surplus Intelligence. Open weight models are only cheaper when using official APIs.
+    100x isn't as good as it sounds - you can also find <em>GPT 5.5</em> with a clean 100x
+    multiplier on Surplus Intelligence. Open weight models are only cheaper when using official
+    APIs.
   </p>
 
-  <h2>Introducing staking: <a href="https://venice.ai/token">DIEM</a></h2>
+  <h2>
+    Introducing staking: <a href="https://venice.ai/token">DIEM</a>
+  </h2>
   <p>
-    Normally currency is exchanged for goods and services. In crypto, currency can simply be <em
-      >staked</em
-    >, letting you get it back at will. And if you stake a DIEM, you net $1 of AI daily at <a
-      href="https://api.venice.ai/api/v1/models">Venice rates</a
-    >, or ~$0.5 daily from reselling on Surplus Intelligence, or 365 days * $0.5/day / $1300 = ~14%
-    yield, or doubling its value (remember you can unstake it when done!) 7 years out.
+    Normally currency is exchanged for goods and services. In crypto, currency can simply be{' '}
+    <em>staked</em>, letting you get it back at will. And if you stake a DIEM, you net $1 of AI
+    daily at <a href="https://api.venice.ai/api/v1/models">Venice rates</a>, or ~$0.5 daily from
+    reselling on Surplus Intelligence, or 365 days * $0.5/day / $1300 = ~14% yield, or doubling its
+    value (remember you can unstake it when done!) 7 years out.
   </p>
   <p>
-    The <a href="https://en.wikipedia.org/wiki/Efficient-market_hypothesis"
-      >efficient market hypothesis</a
-    > teaches us that if something is too good to be true, it likely is. There's a big risk here stopping
-    DIEM from doubling its price* and bringing its yield down to normal levels. And I think I know what
-    it is: if Venice shuts down, your token is worth absolutely nothing. It won't give you any more inference,
-    and for that same reason, nobody will want it.
+    The{' '}
+    <a href="https://en.wikipedia.org/wiki/Efficient-market_hypothesis">
+      efficient market hypothesis
+    </a>{' '}
+    teaches us that if something is too good to be true, it likely is. There's a big risk here
+    stopping DIEM from doubling its price* and bringing its yield down to normal levels. And I think
+    I know what it is: if Venice shuts down, your token is worth absolutely nothing. It won't give
+    you any more inference, and for that same reason, nobody will want it.
   </p>
   <p>
-    <em
-      >*price would also increase if people unminted DIEM, bringing DIEM supply down and netting
-      them a personal profit</em
-    >
+    <em>
+      *price would also increase if people unminted DIEM, bringing DIEM supply down and netting them
+      a personal profit
+    </em>
   </p>
 
-  <h2>It's <a href="https://mordiem.com/">MORbin Time</a></h2>
+  <h2>
+    It's <a href="https://mordiem.com/">MORbin Time</a>
+  </h2>
   <p>
     There's this guy Ryan Condron. He co-founded Titan, built Lumerin (general purpose
     blockchain-powered matchmaking) and Morpheus Network (MOR) there, then stepped down sometime
@@ -82,22 +90,25 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
   </p>
   <ul>
     <li>
-      <Percent v={morTreasury / morTotal} /> ${dollars(morTreasury * morPrice)} is in <a
-        href="https://base.blockscout.com/address/0xd01c1B0eeDBE341c409369177478f2Eabbeee848"
-        >0xd01c1B0eeDBE341c409369177478f2Eabbeee848</a
-      >. MORDIEM uses it for user transactions.
+      <Percent v={morTreasury / morTotal} /> ${dollars(morTreasury * morPrice)} is in{' '}
+      <a href="https://base.blockscout.com/address/0xd01c1B0eeDBE341c409369177478f2Eabbeee848">
+        0xd01c1B0eeDBE341c409369177478f2Eabbeee848
+      </a>
+      . MORDIEM uses it for user transactions.
     </li>
     <li>
-      <Percent v={morOperator / morTotal} /> ${dollars(morOperator * morPrice)} is in <a
-        href="https://base.blockscout.com/address/0xC599884ACB421BD548D6fAe444CD075DFB012FBF"
-        >0xC599884ACB421BD548D6fAe444CD075DFB012FBF</a
-      >. MORDIEM uses it for Lumerin transactions.
+      <Percent v={morOperator / morTotal} /> ${dollars(morOperator * morPrice)} is in{' '}
+      <a href="https://base.blockscout.com/address/0xC599884ACB421BD548D6fAe444CD075DFB012FBF">
+        0xC599884ACB421BD548D6fAe444CD075DFB012FBF
+      </a>
+      . MORDIEM uses it for Lumerin transactions.
     </li>
     <li>
-      <Percent v={morStaked / morTotal} /> ${dollars(morStaked * morPrice)} is staked in <a
-        href="https://base.blockscout.com/address/0x42BB446eAE6dca7723a9eBdb81EA88aFe77eF4B9"
-        >0x42BB446eAE6dca7723a9eBdb81EA88aFe77eF4B9</a
-      >. This contract is called <a href="https://dashboard.mor.org/builders">the builders pool</a>.
+      <Percent v={morStaked / morTotal} /> ${dollars(morStaked * morPrice)} is staked in{' '}
+      <a href="https://base.blockscout.com/address/0x42BB446eAE6dca7723a9eBdb81EA88aFe77eF4B9">
+        0x42BB446eAE6dca7723a9eBdb81EA88aFe77eF4B9
+      </a>
+      . This contract is called <a href="https://dashboard.mor.org/builders">the builders pool</a>.
     </li>
   </ul>
   <p>
@@ -109,7 +120,8 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
   <p>
     As of writing, the math comes out so if you stake 190 MOR to MORDIEM, you net $1 of AI daily at
     Venice rates = ~$0.5 daily from reselling on Surplus Intelligence AND 20% APY. This makes 365
-    days * $0.5/day / ${dollars(190 * morPrice)} + 0.2 = ~63% yield, or doubling its value in 19 months.
+    days * $0.5/day / ${dollars(190 * morPrice)} + 0.2 = ~63% yield, or doubling its value in 19
+    months.
   </p>
   <p>I think here the market is pricing in that betting on MORDIEM is betting on these risks:</p>
   <ul>
@@ -131,12 +143,14 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
     MOR - since MOR would still be worth something you would've lost nothing.
   </p>
 
-  <h2>Jul 15 2026 addendum: <a href="https://jatevo.ai/">JaTeVO</a></h2>
+  <h2>
+    Jul 15 2026 addendum: <a href="https://jatevo.ai/">JaTeVO</a>
+  </h2>
   <p>
     Jatevo is similar to the other providers in that it's crypto, but it's different in that it
-    gives you a daily <em>requests</em> allocation, and that it's a reseller of ChatGPT subscriptions.
-    Single requests to Sol can cost $14.98 or $4.56, so let's look at historical Surplus Intelligence
-    charges per request instead.
+    gives you a daily <em>requests</em> allocation, and that it's a reseller of ChatGPT
+    subscriptions. Single requests to Sol can cost $14.98 or $4.56, so let's look at historical
+    Surplus Intelligence charges per request instead.
   </p>
   <table>
     <thead>
@@ -149,41 +163,83 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
       </tr>
     </thead>
     <tbody>
-      <tr
-        ><td>gpt-5.6-sol</td><td><strong>$0.274</strong></td><td><strong>$0.012</strong></td><td
-          >114,948</td
-        ><td>744</td></tr
-      >
-      <tr
-        ><td>gpt-5.5</td><td><strong>$0.137</strong></td><td><strong>$0.003</strong></td><td
-          >72,580</td
-        ><td>570</td></tr
-      >
-      <tr
-        ><td>gpt-5.6-sol-pro</td><td><strong>$0.099</strong></td><td><strong>$0.025</strong></td><td
-          >14,545</td
-        ><td>1,531</td></tr
-      >
-      <tr
-        ><td>gpt-5.6-terra</td><td><strong>$0.060</strong></td><td><strong>$0.005</strong></td><td
-          >103,601</td
-        ><td>678</td></tr
-      >
-      <tr
-        ><td>gpt-5.4</td><td><strong>$0.026</strong></td><td><strong>$0.004</strong></td><td
-          >18,841</td
-        ><td>672</td></tr
-      >
-      <tr
-        ><td>gpt-5.6-luna</td><td><strong>$0.015</strong></td><td><strong>$0.004</strong></td><td
-          >56,977</td
-        ><td>680</td></tr
-      >
-      <tr
-        ><td>gpt-5.4-mini</td><td><strong>$0.009</strong></td><td><strong>$0.002</strong></td><td
-          >20,330</td
-        ><td>651</td></tr
-      >
+      <tr>
+        <td>gpt-5.6-sol</td>
+        <td>
+          <strong>$0.274</strong>
+        </td>
+        <td>
+          <strong>$0.012</strong>
+        </td>
+        <td>114,948</td>
+        <td>744</td>
+      </tr>
+      <tr>
+        <td>gpt-5.5</td>
+        <td>
+          <strong>$0.137</strong>
+        </td>
+        <td>
+          <strong>$0.003</strong>
+        </td>
+        <td>72,580</td>
+        <td>570</td>
+      </tr>
+      <tr>
+        <td>gpt-5.6-sol-pro</td>
+        <td>
+          <strong>$0.099</strong>
+        </td>
+        <td>
+          <strong>$0.025</strong>
+        </td>
+        <td>14,545</td>
+        <td>1,531</td>
+      </tr>
+      <tr>
+        <td>gpt-5.6-terra</td>
+        <td>
+          <strong>$0.060</strong>
+        </td>
+        <td>
+          <strong>$0.005</strong>
+        </td>
+        <td>103,601</td>
+        <td>678</td>
+      </tr>
+      <tr>
+        <td>gpt-5.4</td>
+        <td>
+          <strong>$0.026</strong>
+        </td>
+        <td>
+          <strong>$0.004</strong>
+        </td>
+        <td>18,841</td>
+        <td>672</td>
+      </tr>
+      <tr>
+        <td>gpt-5.6-luna</td>
+        <td>
+          <strong>$0.015</strong>
+        </td>
+        <td>
+          <strong>$0.004</strong>
+        </td>
+        <td>56,977</td>
+        <td>680</td>
+      </tr>
+      <tr>
+        <td>gpt-5.4-mini</td>
+        <td>
+          <strong>$0.009</strong>
+        </td>
+        <td>
+          <strong>$0.002</strong>
+        </td>
+        <td>20,330</td>
+        <td>651</td>
+      </tr>
     </tbody>
   </table>
   <p>So yield is ($0.004/day * 365 days) / $1 = 146%.</p>
@@ -208,12 +264,12 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
     </li>
     <li>$1300 DIEM, reselling → got $ from DIEM appreciating AND got $182.5</li>
     <li>
-      ${dollars(190 * morPrice)} MOR, AI use → got $ from MOR appreciating AND got $85 from MOR interest
-      AND got $365 in AI (would cost $260-$1.83 on Surplus Intelligence)
+      ${dollars(190 * morPrice)} MOR, AI use → got $ from MOR appreciating AND got $85 from MOR
+      interest AND got $365 in AI (would cost $260-$1.83 on Surplus Intelligence)
     </li>
     <li>
-      ${dollars(190 * morPrice)} MOR, reselling → got $ from MOR appreciating AND got $85 from MOR interest
-      AND got $182.5
+      ${dollars(190 * morPrice)} MOR, reselling → got $ from MOR appreciating AND got $85 from MOR
+      interest AND got $182.5
     </li>
     <li>
       $100 JTVO, AI use → got $ from JTVO appreciating AND got 36.5k GPT requests (could cost
@@ -225,10 +281,9 @@ const dollars = (n: number) => n.toLocaleString(undefined, { maximumFractionDigi
   <ul>
     <li>$1300 DIEM → Venice shuts down, you only ever made $182.5, you lost $1117.5 (86%)</li>
     <li>
-      ${dollars(190 * morPrice)} MOR → MORDIEM shuts down hard, you only ever made $182.5, you lost ${
-        dollars(190 * morPrice - 182.5)
-      }{' '}
-      ({Math.round(((190 * morPrice - 182.5) / (190 * morPrice)) * 100)}%)
+      ${dollars(190 * morPrice)} MOR → MORDIEM shuts down hard, you only ever made $182.5, you lost
+      ${dollars(190 * morPrice - 182.5)} (
+      {Math.round(((190 * morPrice - 182.5) / (190 * morPrice)) * 100)}%)
     </li>
     <li>$100 JTVO → Jatevo shuts down, you made $146</li>
   </ul>

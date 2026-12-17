@@ -63,18 +63,16 @@ const entries = Object.entries(advancements).map(([name, date]) => {
     think about how fast AI moves, so it's rather simple and uses relative dates.
   </p>
 
-  {
-    entries.map(({ name, date, daysSince }) => (
-      <div class="entry">
-        <p>
-          <strong>{name}</strong>
-        </p>
-        <p>
-          {date.toLocaleDateString()} - {daysSince} {daysSince == 1 ? 'day' : 'days'} ago
-        </p>
-      </div>
-    ))
-  }
+  {entries.map(({ name, date, daysSince }) => (
+    <div class="entry">
+      <p>
+        <strong>{name}</strong>
+      </p>
+      <p>
+        {date.toLocaleDateString()} - {daysSince} {daysSince == 1 ? 'day' : 'days'} ago
+      </p>
+    </div>
+  ))}
 </BlogPost>
 
 <style>

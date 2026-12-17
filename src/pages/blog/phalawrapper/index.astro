@@ -17,33 +17,30 @@ const listfmt = new Intl.ListFormat('en-US', { style: 'long', type: 'conjunction
   <UsageChart of="phala" title="Phala's daily tokens on OpenRouter" />
   <p>
     Phala is a privacy focused AI API, and they've made it look an awful lot like they own the
-    stack. Take a look at their <a
-      href="https://web.archive.org/web/20261121182306/https://phala.com/">homepage</a
-    >:
+    stack. Take a look at their{' '}
+    <a href="https://web.archive.org/web/20261121182306/https://phala.com/">homepage</a>:
   </p>
   <img {...homepage} />
 
   <h2>But Phala's API admits most of their models are wrappers</h2>
-  {
-    models.data.map((m) => (
-      <p>
-        <code>{m.id}</code> runs on{' '}
-        {listfmt
-          .formatToParts(m.providers)
-          .map((part) =>
-            part.type == 'element' ? <Provider of={part.value as ProviderKey} /> : part.value,
-          )}
-        .
-      </p>
-    ))
-  }
+  {models.data.map((m) => (
+    <p>
+      <code>{m.id}</code> runs on{' '}
+      {listfmt
+        .formatToParts(m.providers)
+        .map((part) =>
+          part.type == 'element' ? <Provider of={part.value as ProviderKey} /> : part.value,
+        )}
+      .
+    </p>
+  ))}
   <p>
-    This data is from <a
-      href="https://web.archive.org/web/20261121182013/https://inference.phala.com/v1/models"
-      >https://inference.phala.com/v1/models</a
-    >, which openly includes <code>"providers"</code> for each model. Notice how few are actually <Provider
-      of="phala"
-    />?
+    This data is from{' '}
+    <a href="https://web.archive.org/web/20261121182013/https://inference.phala.com/v1/models">
+      https://inference.phala.com/v1/models
+    </a>
+    , which openly includes <code>"providers"</code> for each model. Notice how few are actually{' '}
+    <Provider of="phala" />?
   </p>
 
   <h2>I'm glad Phala was removed from OpenRouter</h2>
@@ -53,30 +50,32 @@ const listfmt = new Intl.ListFormat('en-US', { style: 'long', type: 'conjunction
     to cheaper, non-TEE upstreams.
   </p>
   <p>
-    Then Phala got hacked. In their <a
-      href="https://phala.com/posts/phala-november-preliminary-incident-report">postmortem</a
-    >, Phala admits OpenRouter users were sent down a different route than normal Phala users, and
-    that this route logged request content. OpenRouter responded by <a
-      href="https://web.archive.org/web/20261121184310/https://openrouter.ai/provider/phala"
-      >completely delisting Phala</a
-    >. I think this is a reasonable response, and since it happened, Phala should remove OpenRouter
+    Then Phala got hacked. In their{' '}
+    <a href="https://phala.com/posts/phala-november-preliminary-incident-report">postmortem</a>,
+    Phala admits OpenRouter users were sent down a different route than normal Phala users, and that
+    this route logged request content. OpenRouter responded by{' '}
+    <a href="https://web.archive.org/web/20261121184310/https://openrouter.ai/provider/phala">
+      completely delisting Phala
+    </a>
+    . I think this is a reasonable response, and since it happened, Phala should remove OpenRouter
     from their "Trusted by 5,000+ users" section.
   </p>
   <p>
     Phala's end to end encryption also has a few flaws - the machine you encrypt to is a Phala
-    gateway with <a
-      href="https://github.com/Dstack-TEE/private-ai-gateway/blob/9f3e693befca172c0672fc3af551cab253570540/src/http/app/backend.rs#L342-L345"
-      >no GPU</a
-    >, and if you're a reseller like <a href="/blog/venicewrapper/#e2ee">Venice</a> you can man in the
-    middle the outputs. Phala is working on more secure end to end encryption.
+    gateway with{' '}
+    <a href="https://github.com/Dstack-TEE/private-ai-gateway/blob/9f3e693befca172c0672fc3af551cab253570540/src/http/app/backend.rs#L342-L345">
+      no GPU
+    </a>
+    , and if you're a reseller like <a href="/blog/venicewrapper/#e2ee">Venice</a> you can man in
+    the middle the outputs. Phala is working on more secure end to end encryption.
   </p>
 
   <h2>Disclosures</h2>
   <p>
     While a grant from OpenRouter helped with the research here and I work for an employer who would
-    prefer to go unnamed, <strong
-      >this post does not represent or reflect anyone else's opinion</strong
-    > - it is simply research I am publishing.
+    prefer to go unnamed,{' '}
+    <strong>this post does not represent or reflect anyone else's opinion</strong> - it is simply
+    research I am publishing.
   </p>
   <ProviderDialogs />
 </BlogPost>

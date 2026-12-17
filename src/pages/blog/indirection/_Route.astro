@@ -11,9 +11,9 @@ interface Props {
 const { short, bg, fg, headsign } = Astro.props;
 ---
 
-<span class="capsule"
-  ><RouteBadge {short} {bg} {fg} /> {headsign}</span
->
+<span class="capsule">
+  <RouteBadge {short} {bg} {fg} /> {headsign}
+</span>
 
 <style>
   .capsule {

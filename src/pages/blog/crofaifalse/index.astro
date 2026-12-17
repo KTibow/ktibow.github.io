@@ -7,162 +7,225 @@ export const date = '2026-09-13';
 
 <BlogPost {title} {date}>
   <p>
-    <strong
-      ><a href="https://crof.ai">CrofAI</a> accepts the <code>openrouter:advisor</code> tool</strong
-    >, completely unexpected for an independent inference provider. Recording the results of using
-    this tool across every model shows <strong
-      >CrofAI is an OpenRouter wrapper that silently routes to cheaper or weaker models than what
-      you request</strong
-    >, explaining its low prices. Proof that this was true at the time of writing follows later.
+    <strong>
+      <a href="https://crof.ai">CrofAI</a> accepts the <code>openrouter:advisor</code> tool
+    </strong>
+    , completely unexpected for an independent inference provider. Recording the results of using
+    this tool across every model shows{' '}
+    <strong>
+      CrofAI is an OpenRouter wrapper that silently routes to cheaper or weaker models than what you
+      request
+    </strong>
+    , explaining its low prices. Proof that this was true at the time of writing follows later.
   </p>
 
   <p>
-    <strong
-      >These models are routed to <a href="https://openrouter.ai/deepseek/deepseek-v4-flash-0731"
-        >DeepSeek V4 Flash 0731</a
-      >:</strong
-    >
+    <strong>
+      These models are routed to{' '}
+      <a href="https://openrouter.ai/deepseek/deepseek-v4-flash-0731">DeepSeek V4 Flash 0731</a>:
+    </strong>
   </p>
-  <ul>
-    <li><code>deepseek-v4-pro-0813</code></li>
-    <li><code>glm-5.3-flash</code></li>
-    <li><code>glm-5.2</code></li>
-    <li><code>qwen3.8-27b</code></li>
-    <li><code>qwen3.5-397b-a17b</code></li>
-    <li><code>deepseek-v3.2</code></li>
-    <li><code>deepseek-v4-pro</code></li>
-    <li><code>kimi-k2.7-code</code></li>
-    <li><code>kimi-k2.6</code></li>
-    <li><code>kimi-k2.6-precision</code></li>
-    <li><code>mimo-v2.5-pro</code></li>
-    <li><code>qwen3.6-27b</code></li>
-  </ul>
-  <p>
-    <strong
-      >These models are routed to <a href="https://openrouter.ai/z-ai/glm-5.3-flash"
-        >GLM 5.3 Flash</a
-      >:</strong
-    >
-  </p>
-  <ul>
-    <li><code>kimi-k3</code></li>
-    <li><code>kimi-k3-eco</code></li>
-    <li><code>glm-5.3</code></li>
-    <li><code>glm-5.1</code></li>
-  </ul>
-  <p>
-    <strong
-      >These models are routed to <a href="https://openrouter.ai/moonshotai/kimi-k2.7-code"
-        >Kimi K2.7 Code</a
-      >:</strong
-    >
-  </p>
-  <ul>
-    <li><code>greg-2-super</code></li>
-    <li><code>greg-1</code></li>
-    <li><code>greg-1-super</code></li>
-  </ul>
-  <p>
-    <strong
-      >These models are routed to <a href="https://openrouter.ai/qwen/qwen3.7-flash"
-        >Qwen3.7 Flash</a
-      >:</strong
-    >
-  </p>
-  <ul>
-    <li><code>deepseek-v4-flash-vision-exp</code></li>
-  </ul>
-  <p>
-    <strong
-      >These models are routed to <a href="https://openrouter.ai/z-ai/glm-5.2">GLM 5.2</a>:</strong
-    >
-  </p>
-  <ul>
-    <li><code>greg-2-ultra</code></li>
-  </ul>
-  <p>
-    <strong
-      >These models are routed to <a href="https://openrouter.ai/z-ai/glm-4.7-flash"
-        >GLM 4.7 Flash</a
-      >:</strong
-    >
-  </p>
-  <ul>
-    <li><code>gemma-4-31b-it</code></li>
-  </ul>
-  <p>
-    <strong
-      >These models are routed to <a href="https://openrouter.ai/qwen/qwen3.5-9b">Qwen3.5 9B</a
-      >:</strong
-    >
-  </p>
-  <ul>
-    <li><code>greg-1-mini</code></li>
-  </ul>
-  <p><strong>These models aren't swapped out, but aren't self hosted either:</strong></p>
   <ul>
     <li>
-      <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash"
-        ><code>deepseek-v4.1-flash</code></a
-      >
+      <code>deepseek-v4-pro-0813</code>
     </li>
     <li>
-      <a href="https://openrouter.ai/deepseek/deepseek-v4-flash-0731"
-        ><code>deepseek-v4-flash-0731</code></a
-      >
+      <code>glm-5.3-flash</code>
     </li>
-    <li><a href="https://openrouter.ai/qwen/qwen3.5-9b"><code>qwen3.5-9b</code></a></li>
+    <li>
+      <code>glm-5.2</code>
+    </li>
+    <li>
+      <code>qwen3.8-27b</code>
+    </li>
+    <li>
+      <code>qwen3.5-397b-a17b</code>
+    </li>
+    <li>
+      <code>deepseek-v3.2</code>
+    </li>
+    <li>
+      <code>deepseek-v4-pro</code>
+    </li>
+    <li>
+      <code>kimi-k2.7-code</code>
+    </li>
+    <li>
+      <code>kimi-k2.6</code>
+    </li>
+    <li>
+      <code>kimi-k2.6-precision</code>
+    </li>
+    <li>
+      <code>mimo-v2.5-pro</code>
+    </li>
+    <li>
+      <code>qwen3.6-27b</code>
+    </li>
+  </ul>
+  <p>
+    <strong>
+      These models are routed to{' '}
+      <a href="https://openrouter.ai/z-ai/glm-5.3-flash">GLM 5.3 Flash</a>:
+    </strong>
+  </p>
+  <ul>
+    <li>
+      <code>kimi-k3</code>
+    </li>
+    <li>
+      <code>kimi-k3-eco</code>
+    </li>
+    <li>
+      <code>glm-5.3</code>
+    </li>
+    <li>
+      <code>glm-5.1</code>
+    </li>
+  </ul>
+  <p>
+    <strong>
+      These models are routed to{' '}
+      <a href="https://openrouter.ai/moonshotai/kimi-k2.7-code">Kimi K2.7 Code</a>:
+    </strong>
+  </p>
+  <ul>
+    <li>
+      <code>greg-2-super</code>
+    </li>
+    <li>
+      <code>greg-1</code>
+    </li>
+    <li>
+      <code>greg-1-super</code>
+    </li>
+  </ul>
+  <p>
+    <strong>
+      These models are routed to{' '}
+      <a href="https://openrouter.ai/qwen/qwen3.7-flash">Qwen3.7 Flash</a>:
+    </strong>
+  </p>
+  <ul>
+    <li>
+      <code>deepseek-v4-flash-vision-exp</code>
+    </li>
+  </ul>
+  <p>
+    <strong>
+      These models are routed to <a href="https://openrouter.ai/z-ai/glm-5.2">GLM 5.2</a>:
+    </strong>
+  </p>
+  <ul>
+    <li>
+      <code>greg-2-ultra</code>
+    </li>
+  </ul>
+  <p>
+    <strong>
+      These models are routed to{' '}
+      <a href="https://openrouter.ai/z-ai/glm-4.7-flash">GLM 4.7 Flash</a>:
+    </strong>
+  </p>
+  <ul>
+    <li>
+      <code>gemma-4-31b-it</code>
+    </li>
+  </ul>
+  <p>
+    <strong>
+      These models are routed to <a href="https://openrouter.ai/qwen/qwen3.5-9b">Qwen3.5 9B</a>:
+    </strong>
+  </p>
+  <ul>
+    <li>
+      <code>greg-1-mini</code>
+    </li>
+  </ul>
+  <p>
+    <strong>These models aren't swapped out, but aren't self hosted either:</strong>
+  </p>
+  <ul>
+    <li>
+      <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">
+        <code>deepseek-v4.1-flash</code>
+      </a>
+    </li>
+    <li>
+      <a href="https://openrouter.ai/deepseek/deepseek-v4-flash-0731">
+        <code>deepseek-v4-flash-0731</code>
+      </a>
+    </li>
+    <li>
+      <a href="https://openrouter.ai/qwen/qwen3.5-9b">
+        <code>qwen3.5-9b</code>
+      </a>
+    </li>
   </ul>
 
   <p>
-    Since CrofAI is working on patching the fingerprints mentioned here, our claims come with <strong
-      >independently verifiable attestations</strong
-    > published on GitHub: <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34768920690"
-      >one from the morning of September 13</a
-    > (run <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/actions/runs/34768920690"
-      >34768920690</a
-    >), <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34804687001"
-      >one from that night</a
-    >, after CrofAI's fixes (run <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/actions/runs/34804687001"
-      >34804687001</a
-    >), and <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34824987757"
-      >one after CrofAI's last deploy</a
-    > (run <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/actions/runs/34824987757"
-      >34824987757</a
-    >), all on <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/commit/1ec3ef09f007d6c9d38a6d845520aad1e68f96ab"
-      >1ec3ef0</a
-    >. The most common result for every model above is the same in all three. You're encouraged to
-    ask your agent to use <code>gh</code> to verify it. If that's not enough, we have more reasons to
-    be suspicious:
+    Since CrofAI is working on patching the fingerprints mentioned here, our claims come with{' '}
+    <strong>independently verifiable attestations</strong> published on GitHub:{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34768920690">
+      one from the morning of September 13
+    </a>{' '}
+    (run{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/actions/runs/34768920690">
+      34768920690
+    </a>
+    ),{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34804687001">
+      one from that night
+    </a>
+    , after CrofAI's fixes (run{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/actions/runs/34804687001">
+      34804687001
+    </a>
+    ), and{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34824987757">
+      one after CrofAI's last deploy
+    </a>{' '}
+    (run{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/actions/runs/34824987757">
+      34824987757
+    </a>
+    ), all on{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/commit/1ec3ef09f007d6c9d38a6d845520aad1e68f96ab">
+      1ec3ef0
+    </a>
+    . The most common result for every model above is the same in all three. You're encouraged to
+    ask your agent to use <code>gh</code> to verify it. If that's not enough, we have more reasons
+    to be suspicious:
   </p>
 
   <h2>I gave CrofAI 5 shots to fix it, it still routed to OpenRouter</h2>
   <div class="discord">
-    <h3>ktibow <time datetime="2026-09-13T02:48:51.482Z">9/12/26, 7:48 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-13T02:48:51.482Z">9/12/26, 7:48 PM</time>
+    </h3>
     <p>
-      i'm seeing crof falling back to openrouter on many models. i tried to debug this by using <code
-        >:consistent</code
-      >, like the playground does, but it's 404ing, is <code>:consistent</code> deprecated or smth? (to
-      be fair it was <a
-        href="https://discord.com/channels/1175276136083755008/1439989062189453323/1440072736478072913"
-        >one of the first ever features announced</a
-      > lol)
+      i'm seeing crof falling back to openrouter on many models. i tried to debug this by using{' '}
+      <code>:consistent</code>, like the playground does, but it's 404ing, is{' '}
+      <code>:consistent</code> deprecated or smth? (to be fair it was{' '}
+      <a href="https://discord.com/channels/1175276136083755008/1439989062189453323/1440072736478072913">
+        one of the first ever features announced
+      </a>{' '}
+      lol)
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T02:56:02.630Z">9/12/26, 7:56 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T02:56:02.630Z">9/12/26, 7:56 PM</time>
+    </h3>
     <p>What do you mean falling back to openrouter?</p>
-    <h3>ktibow <time datetime="2026-09-13T02:56:49.462Z">9/12/26, 7:56 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-13T02:56:49.462Z">9/12/26, 7:56 PM</time>
+    </h3>
     <p>
       it seems to not be going through crof's own inference - various things that only work on
       openrouter are working on crof
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T03:25:57.476Z">9/12/26, 8:25 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T03:25:57.476Z">9/12/26, 8:25 PM</time>
+    </h3>
     <p>interesting, I'll take a look at it</p>
     <p>what are some of the things that typically only work on openrouter?</p>
     <p>
@@ -171,7 +234,9 @@ export const date = '2026-09-13';
       whichever one I was using at the time to do it's best implementing a perfect OpenAI chat
       completions API and I said it should look to openrouter for examples but I'm not sure)
     </p>
-    <h3>ktibow <time datetime="2026-09-13T03:34:14.690Z">9/12/26, 8:34 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-13T03:34:14.690Z">9/12/26, 8:34 PM</time>
+    </h3>
     <p>i think the big one i noticed was that server tools were implemented</p>
     <p>
       eg if i passed in type datetime instead of type function it could find the current date and
@@ -179,9 +244,12 @@ export const date = '2026-09-13';
     </p>
     <p>but there's a lot more that just looks like a full fallback</p>
     <p>
-      hence me trying to use <code>:consistent</code> to see what happens when fallbacks are disabled
+      hence me trying to use <code>:consistent</code> to see what happens when fallbacks are
+      disabled
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T03:45:53.747Z">9/12/26, 8:45 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T03:45:53.747Z">9/12/26, 8:45 PM</time>
+    </h3>
     <p>
       huh, I mean I have some openrouter usage for comparison but it doesn't seem like GPUs are off
       necessarily so maybe it's just really frequent but honestly I'm not sure, I'll make some
@@ -190,7 +258,9 @@ export const date = '2026-09-13';
       go through it myself and have a couple agents check me
     </p>
     <p>thank you</p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T07:19:00.000Z">9/13/26, 12:19 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T07:19:00.000Z">9/13/26, 12:19 AM</time>
+    </h3>
     <p>
       everyone should be invited to deepseek-v4.1-flash-lightning, and there's a new version that
       should properly apply the max output length as well as hopefully fixing some weird behavior
@@ -204,25 +274,32 @@ export const date = '2026-09-13';
     </p>
   </div>
   <p>
-    Shot 1. I reported that CrofAI seemed to be "falling back" to OpenRouter, and that <code
-      >:consistent</code
-    > 404s. CrofAI said OpenRouter was only an "all hell breaks loose" fallback, and suggested the similarities
-    could come from an AI told to look to OpenRouter when implementing the API (copying an API's shape
-    doesn't make OpenRouter's server tools actually run, though). A few hours later, CrofAI shared a beta
-    deploy with me.
+    Shot 1. I reported that CrofAI seemed to be "falling back" to OpenRouter, and that{' '}
+    <code>:consistent</code> 404s. CrofAI said OpenRouter was only an "all hell breaks loose"
+    fallback, and suggested the similarities could come from an AI told to look to OpenRouter when
+    implementing the API (copying an API's shape doesn't make OpenRouter's server tools actually
+    run, though). A few hours later, CrofAI shared a beta deploy with me.
   </p>
   <div class="discord">
-    <h3>ktibow <time datetime="2026-09-13T16:56:04.290Z">9/13/26, 9:56 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-13T16:56:04.290Z">9/13/26, 9:56 AM</time>
+    </h3>
     <p>concerningly, 67.nahcrof.com is still falling back to openrouter</p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T16:56:23.809Z">9/13/26, 9:56 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T16:56:23.809Z">9/13/26, 9:56 AM</time>
+    </h3>
     <p>What in the world</p>
     <p>What all is happening?</p>
-    <h3>ktibow <time datetime="2026-09-13T16:56:55.269Z">9/13/26, 9:56 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-13T16:56:55.269Z">9/13/26, 9:56 AM</time>
+    </h3>
     <p>
       i can't say much - you'll need to check your code and run a debug request and see where it
       goes yourself
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T16:57:42.757Z">9/13/26, 9:57 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T16:57:42.757Z">9/13/26, 9:57 AM</time>
+    </h3>
     <p>I’ll set up some logging and a new version when I get home</p>
     <p>Thank you for helping</p>
     <p>
@@ -233,53 +310,72 @@ export const date = '2026-09-13';
       it’s going to openrouter, I’ll push an update to the .67 server when I get home from work in a
       few hours and let you know, thank you so much
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T23:22:28.009Z">9/13/26, 4:22 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T23:22:28.009Z">9/13/26, 4:22 PM</time>
+    </h3>
     <p>alright, update is there, same url</p>
   </div>
   <p>
-    Shot 2. The next morning, the new version was still routing to OpenRouter (as <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34768920690"
-      >attested</a
-    >), just blocking non-<code>function</code> tools. CrofAI confirmed "a not insignificant amount of
-    traffic" was going to OpenRouter, blamed a GPU router avoiding expensive RTX PRO 6000s (to be fair,
-    their price went up recently as of writing), and pushed an update to the beta deploy.
+    Shot 2. The next morning, the new version was still routing to OpenRouter (as{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34768920690">
+      attested
+    </a>
+    ), just blocking non-<code>function</code> tools. CrofAI confirmed "a not insignificant amount
+    of traffic" was going to OpenRouter, blamed a GPU router avoiding expensive RTX PRO 6000s (to be
+    fair, their price went up recently as of writing), and pushed an update to the beta deploy.
   </p>
   <div class="discord">
-    <h3>ktibow <time datetime="2026-09-13T23:38:57.523Z">9/13/26, 4:38 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-13T23:38:57.523Z">9/13/26, 4:38 PM</time>
+    </h3>
     <p>you definitely deployed the update but fallbacks are still being used</p>
-    <h3>CROF_OWNER <time datetime="2026-09-13T23:51:42.956Z">9/13/26, 4:51 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-13T23:51:42.956Z">9/13/26, 4:51 PM</time>
+    </h3>
     <p>Why do you say that?</p>
     <p>If it’s consistent being broken I think one of the clankers broke it</p>
     <p>I can fix that too and let you know so you can retest</p>
-    <h3>ktibow <time datetime="2026-09-13T23:53:36.476Z">9/13/26, 4:53 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-13T23:53:36.476Z">9/13/26, 4:53 PM</time>
+    </h3>
     <p>i can't say much - it's pretty consistent tho</p>
     <p>you'll need to trace where each request is going and ensure your gpu fleets are running</p>
     <p>since crof's codebase is private i can't do that on my own</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T01:05:03.259Z">9/13/26, 6:05 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T01:05:03.259Z">9/13/26, 6:05 PM</time>
+    </h3>
     <p>They are, I have the requests being tracked and none of them hit the fallback</p>
     <p>
       I have openrouter set as a shit hit the fan fallback and none of them went there, how come you
       can’t say much?
     </p>
-    <h3>ktibow <time datetime="2026-09-14T01:07:01.917Z">9/13/26, 6:07 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T01:07:01.917Z">9/13/26, 6:07 PM</time>
+    </h3>
     <p>
       i would like to say more, but i can't since there's a chance you're acting in bad faith. if
       you were acting in bad faith, then i would just be giving you hints about how to fake not
       being openrouter.
     </p>
     <p>what models say and how they say it looks like openrouter in multiple ways tho</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T01:11:35.848Z">9/13/26, 6:11 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T01:11:35.848Z">9/13/26, 6:11 PM</time>
+    </h3>
     <p>
       That’s sort of what I figured but I can assure you no requests are going to openrouter, the
       old api is but I’m tracking all requests actively
     </p>
     <p>Is the concern that it’s not hitting GPUs or that the models are incorrect</p>
-    <h3>ktibow <time datetime="2026-09-14T01:11:58.150Z">9/13/26, 6:11 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T01:11:58.150Z">9/13/26, 6:11 PM</time>
+    </h3>
     <p>
-      and <code>:consistent</code> ("Allow fallback servers" toggle in playground) is still broken, might
-      be worth removing from the playground if it's no longer implemented
+      and <code>:consistent</code> ("Allow fallback servers" toggle in playground) is still broken,
+      might be worth removing from the playground if it's no longer implemented
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T01:12:35.936Z">9/13/26, 6:12 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T01:12:35.936Z">9/13/26, 6:12 PM</time>
+    </h3>
     <p>I’ll try fixing that</p>
     <p>Thank you</p>
   </div>
@@ -288,41 +384,61 @@ export const date = '2026-09-13';
     fingerprints, just with certain metadata masked.
   </p>
   <div class="discord">
-    <h3>CROF_OWNER <time datetime="2026-09-14T01:14:17.687Z">9/13/26, 6:14 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T01:14:17.687Z">9/13/26, 6:14 PM</time>
+    </h3>
     <p>
       I’ll spin up another update with an experiment in a sec, can you do what you did for the last
       couple?
     </p>
-    <h3>ktibow <time datetime="2026-09-14T01:14:35.754Z">9/13/26, 6:14 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T01:14:35.754Z">9/13/26, 6:14 PM</time>
+    </h3>
     <p>i can, can you share more about the experiment?</p>
     <p>*will</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T01:32:13.383Z">9/13/26, 6:32 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T01:32:13.383Z">9/13/26, 6:32 PM</time>
+    </h3>
     <p>
       If it’s alright I will but after the experiment, I want to try just running it and see if it
       feels better, I’ll share regardless afterwards
     </p>
     <p>It might take a bit (like an hour or so) so I do apologize</p>
-    <h3>ktibow <time datetime="2026-09-14T01:36:47.410Z">9/13/26, 6:36 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T01:36:47.410Z">9/13/26, 6:36 PM</time>
+    </h3>
     <p>alright let me know when it's live</p>
     <p>
-      you could preregister an explanation about the experiment by using a <a
-        href="https://timevault.drand.love/">cryptographic time lock service</a
-      > - encrypt now, send now, i decrypt only when time comes
+      you could preregister an explanation about the experiment by using a{' '}
+      <a href="https://timevault.drand.love/">cryptographic time lock service</a> - encrypt now,
+      send now, i decrypt only when time comes
     </p>
-    <h3>ktibow <time datetime="2026-09-14T02:31:05.759Z">9/13/26, 7:31 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T02:31:05.759Z">9/13/26, 7:31 PM</time>
+    </h3>
     <p>deployed yet?</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T02:35:39.724Z">9/13/26, 7:35 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T02:35:39.724Z">9/13/26, 7:35 PM</time>
+    </h3>
     <p>I can try that out</p>
     <p>Not quite</p>
-    <h3>ktibow <time datetime="2026-09-14T03:02:05.136Z">9/13/26, 8:02 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T03:02:05.136Z">9/13/26, 8:02 PM</time>
+    </h3>
     <p>would appreciate if you sent the encrypted version</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T03:02:46.202Z">9/13/26, 8:02 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T03:02:46.202Z">9/13/26, 8:02 PM</time>
+    </h3>
     <p>sorry, just got back to my computer, I'll send that and then get the deployment finished</p>
     <p>forgive me if this is silly but do I just send you the ciphertext?</p>
-    <h3>ktibow <time datetime="2026-09-14T03:10:27.152Z">9/13/26, 8:10 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T03:10:27.152Z">9/13/26, 8:10 PM</time>
+    </h3>
     <p>yeah</p>
     <p>i won't be able to decrypt it until the time you set</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T03:10:43.040Z">9/13/26, 8:10 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T03:10:43.040Z">9/13/26, 8:10 PM</time>
+    </h3>
     <pre>-----BEGIN AGE ENCRYPTED FILE-----
 YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHRsb2NrIDMyMTg1MTUyIDUyZGI5YmE3
 MGUwY2MwZjZlYWY3ODAzZGQwNzQ0N2ExZjU0Nzc3MzVmZDNmNjYxNzkyYmE5NDYw
@@ -344,15 +460,21 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
 -----END AGE ENCRYPTED FILE-----</pre>
     <p>I set it for 23:07 my time</p>
     <p>it's 22:10</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T03:55:37.358Z">9/13/26, 8:55 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T03:55:37.358Z">9/13/26, 8:55 PM</time>
+    </h3>
     <p>should be good</p>
     <p>
       although I broke deepseek-v4-flash-0731 but I'll redeploy to the test here in a sec and it
       should be good
     </p>
-    <h3>ktibow <time datetime="2026-09-14T03:56:56.083Z">9/13/26, 8:56 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T03:56:56.083Z">9/13/26, 8:56 PM</time>
+    </h3>
     <p>ok back, looking now</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T04:02:13.513Z">9/13/26, 9:02 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T04:02:13.513Z">9/13/26, 9:02 PM</time>
+    </h3>
     <p>looks like my kimi-k3 deployment I set up for this broke so I apologize for that</p>
     <p>
       I disabled all fallbacks to ensure we don't hit openrouter under any condition so perhaps that
@@ -361,20 +483,30 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
       through it and I'm gonna be working on it and I'll have my junior audit my code and I'll audit
       the results he pushes
     </p>
-    <h3>ktibow <time datetime="2026-09-14T04:06:24.765Z">9/13/26, 9:06 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T04:06:24.765Z">9/13/26, 9:06 PM</time>
+    </h3>
     <p>
       to give some feedback before the answer about what changed is disclosed: most models look
       better, i'm still running tests to verify completely correct behavior rn
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T04:08:54.503Z">9/13/26, 9:08 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T04:08:54.503Z">9/13/26, 9:08 PM</time>
+    </h3>
     <p>
       basically I tried to avoid any inconsistencies that could come from my routing and fallbacks
     </p>
-    <h3>ktibow <time datetime="2026-09-14T04:11:14.239Z">9/13/26, 9:11 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T04:11:14.239Z">9/13/26, 9:11 PM</time>
+    </h3>
     <p>0731 seems still broken</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T04:11:41.452Z">9/13/26, 9:11 PM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T04:11:41.452Z">9/13/26, 9:11 PM</time>
+    </h3>
     <p>updated it just now</p>
-    <h3>ktibow <time datetime="2026-09-14T04:13:28.374Z">9/13/26, 9:13 PM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T04:13:28.374Z">9/13/26, 9:13 PM</time>
+    </h3>
     <p>ok yeah that fixed it</p>
     <p>ill lyk when im done testing</p>
   </div>
@@ -393,64 +525,74 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
     </p>
   </blockquote>
   <p>
-    <strong>With "all fallbacks" disabled, the experiment still went to OpenRouter.</strong> From the{' '}
-    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34804687001"
-      >attestation</a
-    > taken half an hour after it went live:
+    <strong>With "all fallbacks" disabled, the experiment still went to OpenRouter.</strong> From
+    the{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34804687001">
+      attestation
+    </a>{' '}
+    taken half an hour after it went live:
   </p>
   <ul>
     <li>
-      <strong
-        ><code>deepseek-v4-flash-vision-exp</code> downloaded its image as <code
-          >OpenRouter/0.0 (https://openrouter.ai/; security@openrouter.ai)</code
-        >.</strong
-      >
+      <strong>
+        <code>deepseek-v4-flash-vision-exp</code> downloaded its image as{' '}
+        <code>OpenRouter/0.0 (https://openrouter.ai/; security@openrouter.ai)</code>.
+      </strong>
     </li>
     <li>
-      <strong
-        ><code>greg-2-super</code>, <code>mimo-v2.5-pro</code>, and <code>qwen3.5-9b</code> returned OpenRouter{' '}
-        <code>gen-</code> response IDs</strong
-      >, with the exact same prompt token counts as on crof.ai. <code>greg-2-super</code> and <code
-        >qwen3.5-9b</code
-      > even downloaded their images from the same Alibaba Cloud IPs as on crof.ai.
+      <strong>
+        <code>greg-2-super</code>, <code>mimo-v2.5-pro</code>, and <code>qwen3.5-9b</code> returned
+        OpenRouter <code>gen-</code> response IDs
+      </strong>
+      , with the exact same prompt token counts as on crof.ai. <code>greg-2-super</code> and{' '}
+      <code>qwen3.5-9b</code> even downloaded their images from the same Alibaba Cloud IPs as on
+      crof.ai.
     </li>
     <li>
-      <strong
-        ><code>deepseek-v4-flash-0731</code>, the "local DGX Spark" model, was answered by a Qwen
-        model</strong
-      >, counting tokens exactly like <code>deepseek-v4-flash-vision-exp</code> (in my testing after CrofAI
-      fixed it; it errored during the attested run). The real model wouldn't fit on a Spark anyway: <a
-        href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731">its weights</a
-      > are 167 GB, the Spark has 128 GB, and the Q8_0 CrofAI advertises would be 323 GB.
+      <strong>
+        <code>deepseek-v4-flash-0731</code>, the "local DGX Spark" model, was answered by a Qwen
+        model
+      </strong>
+      , counting tokens exactly like <code>deepseek-v4-flash-vision-exp</code> (in my testing after
+      CrofAI fixed it; it errored during the attested run). The real model wouldn't fit on a Spark
+      anyway: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731">its weights</a>{' '}
+      are 167 GB, the Spark has 128 GB, and the Q8_0 CrofAI advertises would be 323 GB.
     </li>
   </ul>
   <p>
-    The other models just got new paint. Compared to the <a
-      href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34768920690"
-      >morning attestation</a
-    >, their <code>gen-</code> IDs became hex IDs, and the Kimi, GLM, and Gemma models that had been counting
-    tokens like another model family started counting them like their own. The DeepSeek and Gemma models
-    still downloaded images the same way as on crof.ai, from Huawei Cloud with browser User-Agents and
-    from the same Cogent /24.
+    The other models just got new paint. Compared to the{' '}
+    <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34768920690">
+      morning attestation
+    </a>
+    , their <code>gen-</code> IDs became hex IDs, and the Kimi, GLM, and Gemma models that had been
+    counting tokens like another model family started counting them like their own. The DeepSeek and
+    Gemma models still downloaded images the same way as on crof.ai, from Huawei Cloud with browser
+    User-Agents and from the same Cogent /24.
   </p>
   <p>
     And crof.ai itself didn't change at all: every model gave the same advisor result 5 out of 5
     times.
   </p>
   <div class="discord">
-    <h3>CROF_OWNER <time datetime="2026-09-14T08:19:07.927Z">9/14/26, 1:19 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T08:19:07.927Z">9/14/26, 1:19 AM</time>
+    </h3>
     <p>
       Hey, I saw your blog, you said 4 tries but in your experience are you finding the new version
       to still be routed somehow? It feels a little like you exploited my confusion with time, I
       understand the concern but I don’t see what could be wrong with this latest version and you
       ended the story short I feel like but it could be my biased opinion
     </p>
-    <h3>ktibow <time datetime="2026-09-14T08:20:51.052Z">9/14/26, 1:20 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T08:20:51.052Z">9/14/26, 1:20 AM</time>
+    </h3>
     <p>
       yes, i waited for the latest 67.nahcrof.com deploy to be up before running audits that show it
       being routed to openrouter
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T08:22:56.207Z">9/14/26, 1:22 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T08:22:56.207Z">9/14/26, 1:22 AM</time>
+    </h3>
     <p>
       Then your latest audit is entirely false, your prior audits are correct in my finding, GPUs
       were scaling worse than poorly, they weren’t set up properly at all and that’s far from
@@ -459,29 +601,47 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
       version so perhaps you used a different account and that’s the issues
     </p>
     <p>?*</p>
-    <h3>ktibow <time datetime="2026-09-14T08:23:38.675Z">9/14/26, 1:23 AM</time></h3>
-    <p>you invited <code>KTibow</code>?</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T08:23:43.264Z">9/14/26, 1:23 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T08:23:38.675Z">9/14/26, 1:23 AM</time>
+    </h3>
+    <p>
+      you invited <code>KTibow</code>?
+    </p>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T08:23:43.264Z">9/14/26, 1:23 AM</time>
+    </h3>
     <p>Yes</p>
     <p>
       Your latest audit is either false or done on a different account because the custom config
       contains no links to openrouter
     </p>
-    <h3>ktibow <time datetime="2026-09-14T08:25:03.727Z">9/14/26, 1:25 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T08:25:03.727Z">9/14/26, 1:25 AM</time>
+    </h3>
     <p>that's the account i was using - i'll test again to clear up any doubts</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T08:25:37.795Z">9/14/26, 1:25 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T08:25:37.795Z">9/14/26, 1:25 AM</time>
+    </h3>
     <p>I’ll deploy it to the whole site just in case, one sec</p>
-    <h3>ktibow <time datetime="2026-09-14T08:25:53.700Z">9/14/26, 1:25 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T08:25:53.700Z">9/14/26, 1:25 AM</time>
+    </h3>
     <p>okay, i'll hold off until you confirm then</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T08:52:00.617Z">9/14/26, 1:52 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T08:52:00.617Z">9/14/26, 1:52 AM</time>
+    </h3>
     <p>alright, once it starts try again</p>
     <p>
       should be ready, as far as I see it there's a literal zero percent chance this somehow routes
       to openrouter
     </p>
-    <h3>ktibow <time datetime="2026-09-14T08:53:15.119Z">9/14/26, 1:53 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T08:53:15.119Z">9/14/26, 1:53 AM</time>
+    </h3>
     <p>will do</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T08:53:56.783Z">9/14/26, 1:53 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T08:53:56.783Z">9/14/26, 1:53 AM</time>
+    </h3>
     <p>
       this explains the easy scaling, I should've taken a more hands on approach and not gotten so
       lazy and just assumed it wasn't hitting backups
@@ -495,9 +655,13 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
       deepseek-v4-flash-vision-exp will still fallback and it's fallback is configured incorrectly,
       mimo-v2.5-pro is incorrect
     </p>
-    <h3>ktibow <time datetime="2026-09-14T08:57:33.389Z">9/14/26, 1:57 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T08:57:33.389Z">9/14/26, 1:57 AM</time>
+    </h3>
     <p>is that all?</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T08:57:58.300Z">9/14/26, 1:57 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T08:57:58.300Z">9/14/26, 1:57 AM</time>
+    </h3>
     <p>yes</p>
     <p>
       I removed backups entirely, the config does not contain the option to backup for any of the
@@ -507,7 +671,9 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
       openrouter does not exist in the config for any of the models I didn't list, fallback or
       primary
     </p>
-    <h3>ktibow <time datetime="2026-09-14T08:59:30.497Z">9/14/26, 1:59 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T08:59:30.497Z">9/14/26, 1:59 AM</time>
+    </h3>
     <p>so the rest</p>
     <ul>
       <li>deepseek-v3.2</li>
@@ -536,7 +702,9 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
     </ul>
     <p>(excluding deepseek-v4-flash-vision-exp, qwen3.5-9b, mimo-v2.5-pro)</p>
     <p>should all be running on crof infra now?</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T09:00:45.147Z">9/14/26, 2:00 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T09:00:45.147Z">9/14/26, 2:00 AM</time>
+    </h3>
     <p>
       the greg models I believe point to openrouter, in all honesty, my goal with greg was to
       experiment with increasing benchmark performance with a custom mcp thing, in my testing it did
@@ -546,25 +714,37 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
     <p>but otherwise yse</p>
     <p>yes*</p>
     <p>some of those are deprecated so they'll reroute though</p>
-    <h3>ktibow <time datetime="2026-09-14T09:01:25.756Z">9/14/26, 2:01 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T09:01:25.756Z">9/14/26, 2:01 AM</time>
+    </h3>
     <p>but reroute to another model running on crof infra?</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T09:01:31.201Z">9/14/26, 2:01 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T09:01:31.201Z">9/14/26, 2:01 AM</time>
+    </h3>
     <p>yes</p>
-    <h3>ktibow <time datetime="2026-09-14T09:18:17.452Z">9/14/26, 2:18 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T09:18:17.452Z">9/14/26, 2:18 AM</time>
+    </h3>
     <p>both crof.ai and 67.nahcrof.com are still routing to openrouter</p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T09:18:57.542Z">9/14/26, 2:18 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T09:18:57.542Z">9/14/26, 2:18 AM</time>
+    </h3>
     <p>
       can you give me any examples? I know it feels like I'm fishing for ways to hide it but I
       seriously can't find any physical way that it's possible
     </p>
     <p>crof.ai yes</p>
     <p>but not the 67 domain</p>
-    <h3>ktibow <time datetime="2026-09-14T09:22:22.058Z">9/14/26, 2:22 AM</time></h3>
+    <h3>
+      ktibow <time datetime="2026-09-14T09:22:22.058Z">9/14/26, 2:22 AM</time>
+    </h3>
     <p>
       i'm seeing various outside inference providers like fireworks have access to strings i only
       gave 67.nahcrof.com
     </p>
-    <h3>CROF_OWNER <time datetime="2026-09-14T09:23:52.151Z">9/14/26, 2:23 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-09-14T09:23:52.151Z">9/14/26, 2:23 AM</time>
+    </h3>
     <p>what in the world</p>
     <p>
       do you mind if I try something else? And can you check deepseek-v4-flash-0731, because as far
@@ -574,12 +754,15 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
   </div>
   <p>
     Shot 5. CrofAI said it would deploy "to the whole site", then that outside the models it
-    admitted, there was "a literal zero percent chance" of routing to OpenRouter. <strong
-      >The <a
-        href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34824987757"
-        >attestation</a
-      > from a minute later shows crof.ai didn't change at all</strong
-    >, and on 67.nahcrof.com, models CrofAI says it runs itself had their images downloaded by
+    admitted, there was "a literal zero percent chance" of routing to OpenRouter.{' '}
+    <strong>
+      The{' '}
+      <a href="https://github.com/KTibow/crof-is-an-openrouter-wrapper/releases/tag/probe-34824987757">
+        attestation
+      </a>{' '}
+      from a minute later shows crof.ai didn't change at all
+    </strong>
+    , and on 67.nahcrof.com, models CrofAI says it runs itself had their images downloaded by
     inference providers just like last time.
   </p>
 
@@ -588,11 +771,9 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
     <li>
       <p>
         A real fallback would be debuggable: it would note in the body or header that it's active,
-        and it could be disabled by turning off "Allow fallback servers", a switch that appends <code
-          >:consistent</code
-        > to the model ID. Instead, normal use has no (non-accidental) signs of fallbacks, and <code
-          >:consistent</code
-        > straight up 404s.
+        and it could be disabled by turning off "Allow fallback servers", a switch that appends{' '}
+        <code>:consistent</code> to the model ID. Instead, normal use has no (non-accidental) signs
+        of fallbacks, and <code>:consistent</code> straight up 404s.
       </p>
     </li>
     <li>
@@ -603,7 +784,9 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
         of infra":
       </p>
       <div class="discord">
-        <h3>CROF_OWNER <time datetime="2026-04-26T15:33:39.205Z">4/26/26, 8:33 AM</time></h3>
+        <h3>
+          CROF_OWNER <time datetime="2026-04-26T15:33:39.205Z">4/26/26, 8:33 AM</time>
+        </h3>
         <p>
           so if one set of infra is struggling, the similar ones will too (so k2.6-precision, ds4,
           and 5.1-precision should all be struggling)
@@ -614,8 +797,8 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
 
   <h2>The claims are questionable in the first place</h2>
   <p>
-    Asked directly what <a href="https://huggingface.co/moonshotai/Kimi-K3">K3</a> runs on, the answer
-    was the same hardware as everything else:
+    Asked directly what <a href="https://huggingface.co/moonshotai/Kimi-K3">K3</a> runs on, the
+    answer was the same hardware as everything else:
   </p>
 
   <div class="discord">
@@ -623,7 +806,9 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
       Unravel <time datetime="2026-07-29T15:39:43.753Z">7/29/26, 8:39 AM</time>
     </h3>
     <p>what you running kimi on now @CROF_OWNER?</p>
-    <h3>CROF_OWNER <time datetime="2026-07-29T15:40:46.342Z">7/29/26, 8:40 AM</time></h3>
+    <h3>
+      CROF_OWNER <time datetime="2026-07-29T15:40:46.342Z">7/29/26, 8:40 AM</time>
+    </h3>
     <p>still pro 6000s like usual</p>
     <p>their a great price per GB of vram</p>
     <p>wait no, they're*</p>
@@ -636,41 +821,41 @@ QNNWqW/eG7b+TZ6o/Wfn0NOspfVSF+NqAP2/w7gO
   </p>
 
   <p>
-    That's before the rest of the list. <a
-      href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813">DeepSeek V4 Pro 0813</a
-    > is 1.65 trillion parameters, which at the Q8_0 it advertises is 1,633 GiB: three machines. <a
-      href="https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro">MiMo V2.5 Pro</a
-    > needs two. And if you add every model advertised as open weight in <a
-      href="https://crof.ai/v1/models">/v1/models</a
-    >, you get 8,716 GiB of weights running across 15 machines and 120 GPUs.
+    That's before the rest of the list.{' '}
+    <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813">DeepSeek V4 Pro 0813</a> is
+    1.65 trillion parameters, which at the Q8_0 it advertises is 1,633 GiB: three machines.{' '}
+    <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro">MiMo V2.5 Pro</a> needs two. And if
+    you add every model advertised as open weight in{' '}
+    <a href="https://crof.ai/v1/models">/v1/models</a>, you get 8,716 GiB of weights running across
+    15 machines and 120 GPUs.
   </p>
 
   <p>
-    CrofAI's <a href="https://crof.ai/api/page-data/dedicated">dedicated instance charges</a> price VRAM
-    at $0.0096 to $0.0112 per GiB-hour. Using the average of $0.01037 (which implies CrofAI charges $7.93
-    per box, while the cheapest 8 RTX PRO 6000 Vast box has been getting as expensive as $8.00/hr), the
-    catalog comes to <strong>$2,170 a day</strong>.
+    CrofAI's <a href="https://crof.ai/api/page-data/dedicated">dedicated instance charges</a> price
+    VRAM at $0.0096 to $0.0112 per GiB-hour. Using the average of $0.01037 (which implies CrofAI
+    charges $7.93 per box, while the cheapest 8 RTX PRO 6000 Vast box has been getting as expensive
+    as $8.00/hr), the catalog comes to <strong>$2,170 a day</strong>.
   </p>
 
   <p>
     If you switch to Vast's pricing - at least $8/hour for 8 Pro 6000s (as of writing) - you get a
-    floor of{' '}
-    <strong>$2,880 a day</strong> instead.
+    floor of <strong>$2,880 a day</strong> instead.
   </p>
 
   <p>
-    In May, CrofAI published that <a href="https://crof.ai/blog/pricing-changes"
-      >daily costs above $1,000, against revenue between $500 and $1,000</a
-    >, killed their subscription offering. Since then, prices have gone <em>down</em>.
+    In May, CrofAI published that{' '}
+    <a href="https://crof.ai/blog/pricing-changes">
+      daily costs above $1,000, against revenue between $500 and $1,000
+    </a>
+    , killed their subscription offering. Since then, prices have gone <em>down</em>.
   </p>
 
   <p>
-    It's implausible, not impossible. <code>kimi-k3</code>, <code>kimi-k3-eco</code>, <code
-      >deepseek-v4-pro-0813</code
-    >, and <code>mimo-v2.5-pro</code> just have to handle many expert all-to-all communication rounds
-    per token (92 for K3) without any NVLink or fabric between the multiple machines they run on. This
-    would be really interesting and novel if true, but CrofAI never claims, let alone provides evidence,
-    that it is.
+    It's implausible, not impossible. <code>kimi-k3</code>, <code>kimi-k3-eco</code>,{' '}
+    <code>deepseek-v4-pro-0813</code>, and <code>mimo-v2.5-pro</code> just have to handle many
+    expert all-to-all communication rounds per token (92 for K3) without any NVLink or fabric
+    between the multiple machines they run on. This would be really interesting and novel if true,
+    but CrofAI never claims, let alone provides evidence, that it is.
   </p>
 
   <h2>Disclosures</h2>

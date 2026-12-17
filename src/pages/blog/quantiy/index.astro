@@ -8,14 +8,12 @@ export const date = '2026-07-25';
   <p>
     RatRater is a tool that uses static analysis to detect Minecraft infostealers I originally made
     in 2022. In 2023, a new maker of infostealers entered the scene: Quantiy. He seemed like an
-    average infostealer developer that I could detect with searching for <code>com/quantiy</code> and{' '}
-    <code>EncryptionMethod1337</code> and 3 9-character filenames and 10+ 15-character functions and call
-    it a day. On June 10 2023, I quickly realized I was wrong: he was smarter than most, actively removing
-    my keywords from his infostealers, even breaking my crazy regex <code
-      >{
-        String.raw`/\w{43}==\w{43}[_\/\\\-!|I]{13,15}F\w\-\w{7}-\w{7}-\/\/D\w{13}-\w{4}\/\/I\w{3}\-\w{7}\-\w{5}V\/\/E[a-z]\-\w{5}\-\w{5}\-\w{1}C\w{1}R\/\/E.{15}/`
-      }</code
-    >. And so I added a closed source backend to RatRater2, which I can finally share today.
+    average infostealer developer that I could detect with searching for <code>com/quantiy</code>{' '}
+    and <code>EncryptionMethod1337</code> and 3 9-character filenames and 10+ 15-character functions
+    and call it a day. On June 10 2023, I quickly realized I was wrong: he was smarter than most,
+    actively removing my keywords from his infostealers, even breaking my crazy regex{' '}
+    <code>{String.raw`/\w{43}==\w{43}[_\/\\\-!|I]{13,15}F\w\-\w{7}-\w{7}-\/\/D\w{13}-\w{4}\/\/I\w{3}\-\w{7}\-\w{5}V\/\/E[a-z]\-\w{5}\-\w{5}\-\w{1}C\w{1}R\/\/E.{15}/`}</code>
+    . And so I added a closed source backend to RatRater2, which I can finally share today.
   </p>
   <h2>Main heuristic</h2>
   <p>
@@ -24,39 +22,50 @@ export const date = '2026-07-25';
   </p>
   <ul>
     <li>
-      <p><strong>(factor A, 3 points) just one class</strong></p>
-    </li><li>
       <p>
-        <strong>(factor B, 3 points) just one class nested 3 directories deep</strong> - detected with{' '}
-        <code>{String.raw`/^\w{2,12}\/\w{2,12}\/\w{2,12}\.class$/`}</code>
+        <strong>(factor A, 3 points) just one class</strong>
       </p>
-    </li><li>
-      <p><strong>(factor C, 1 point) just one non-class</strong></p>
-    </li><li>
+    </li>
+    <li>
       <p>
-        <strong
-          >(factor D, 1 point) just one non-class that is <code>META-INF/MANIFEST.MF</code></strong
-        >
+        <strong>(factor B, 3 points) just one class nested 3 directories deep</strong> - detected
+        with <code>{String.raw`/^\w{2,12}\/\w{2,12}\/\w{2,12}\.class$/`}</code>
       </p>
-    </li><li>
+    </li>
+    <li>
       <p>
-        <strong
-          >(factor E, 1 point) the full <code>META-INF/MANIFEST.MF</code> is just <code
-            >Manifest-Version: 1.0</code
-          > with two newlines after</strong
-        >
+        <strong>(factor C, 1 point) just one non-class</strong>
       </p>
-    </li><li>
+    </li>
+    <li>
       <p>
-        <strong>(factor F, 2 points) the first class has more than 20 <code>TY</code></strong> - explained
-        in the next section
+        <strong>
+          (factor D, 1 point) just one non-class that is <code>META-INF/MANIFEST.MF</code>
+        </strong>
       </p>
-    </li><li>
+    </li>
+    <li>
       <p>
-        <strong
-          >(factor G, 2 points) the first class has <code>reverse</code> and <code>base32</code
-          ></strong
-        > - explained in the next section
+        <strong>
+          (factor E, 1 point) the full <code>META-INF/MANIFEST.MF</code> is just{' '}
+          <code>Manifest-Version: 1.0</code> with two newlines after
+        </strong>
+      </p>
+    </li>
+    <li>
+      <p>
+        <strong>
+          (factor F, 2 points) the first class has more than 20 <code>TY</code>
+        </strong>{' '}
+        - explained in the next section
+      </p>
+    </li>
+    <li>
+      <p>
+        <strong>
+          (factor G, 2 points) the first class has <code>reverse</code> and <code>base32</code>
+        </strong>{' '}
+        - explained in the next section
       </p>
     </li>
   </ul>
@@ -69,11 +78,15 @@ export const date = '2026-07-25';
   </p>
   <ul>
     <li>
-      <p><strong>(factor a, 2 points) 2+ classes and has manifest</strong></p>
+      <p>
+        <strong>(factor a, 2 points) 2+ classes and has manifest</strong>
+      </p>
       <p>This factor is basically "does it look based on a real mod".</p>
     </li>
     <li>
-      <p><strong>(factor b, 6 points) class ends with UtilsUtils.class</strong></p>
+      <p>
+        <strong>(factor b, 6 points) class ends with UtilsUtils.class</strong>
+      </p>
       <p>
         Quantiy's injected classes often copied existing classes and added "Utils" to blend in. This
         backfires when the existing class already has "Utils".
@@ -81,11 +94,10 @@ export const date = '2026-07-25';
     </li>
     <li>
       <p>
-        <strong
-          >(factor c, 2 points) more than 20 <code>TY</code> in any class ending with <code
-            >Utils.class</code
-          ></strong
-        >
+        <strong>
+          (factor c, 2 points) more than 20 <code>TY</code> in any class ending with{' '}
+          <code>Utils.class</code>
+        </strong>
       </p>
       <p>
         Quantiy's injections are obfuscated, which creates what looks like a lot of <code>TY</code>s
@@ -94,10 +106,10 @@ export const date = '2026-07-25';
     </li>
     <li>
       <p>
-        <strong
-          >(factor d, 2 points) <code>reverse</code> and <code>base32</code> in any class ending with{' '}
-          <code>Utils.class</code></strong
-        >
+        <strong>
+          (factor d, 2 points) <code>reverse</code> and <code>base32</code> in any class ending with{' '}
+          <code>Utils.class</code>
+        </strong>
       </p>
       <p>Detects how Quantiy reverses and encodes strings like webhooks.</p>
     </li>

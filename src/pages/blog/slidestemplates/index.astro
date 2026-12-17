@@ -73,7 +73,9 @@ const images = [
 <BlogPost {date} {title} {bg}>
   <p>This month (November 2024) Google added "Templates" to Google Slides.</p>
   <div class="template-grid">
-    {images.map(({ src, width, height }) => <img {src} {width} {height} alt="" />)}
+    {images.map(({ src, width, height }) => (
+      <img {src} {width} {height} alt="" />
+    ))}
   </div>
   <p>
     On the surface level, they look very good. But once you open one, you see the placeholder text,
@@ -82,7 +84,9 @@ const images = [
   <div class="column-list">
     <CaptionedImage
       {...screenshot1}
-      alt={'Honestly perplexing: Every time there\'s a contact slide, the email is "no reply". That doesn\'t really make sense for a *contact* email...'}
+      alt={
+        'Honestly perplexing: Every time there\'s a contact slide, the email is "no reply". That doesn\'t really make sense for a *contact* email...'
+      }
     />
     <CaptionedImage
       {...screenshot3}
@@ -115,8 +119,8 @@ const images = [
     </li>
     <li>
       So then it explains their offering and how it's been growing, shows what it looks like and how
-      it's been growing, and includes some testimonials. This is{' '}
-      <em>mostly</em> normal. Oddly, they feature a 4 star review instead of a 5 star one.
+      it's been growing, and includes some testimonials. This is <em>mostly</em> normal. Oddly, they
+      feature a 4 star review instead of a 5 star one.
     </li>
     <li>
       Then - no joke - they have a rewards program. How would a rewards program even work here?

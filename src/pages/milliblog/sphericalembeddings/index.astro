@@ -25,10 +25,11 @@ export const date = '2026-01-23';
   </p>
 
   <p>
-    The hypothesis tested was simple: <strong
-      >If the compression gains come solely from aligning floating-point exponents, do we actually
-      need expensive trigonometry?</strong
-    >
+    The hypothesis tested was simple:{' '}
+    <strong>
+      If the compression gains come solely from aligning floating-point exponents, do we actually
+      need expensive trigonometry?
+    </strong>
   </p>
 
   <p>Can’t we just add a number?</p>
@@ -46,14 +47,18 @@ export const date = '2026-01-23';
   <img {...pareto} alt="Pareto Frontier" />
 
   <ul>
-    <li><strong>Green Triangle:</strong> The Spherical Transform (the geometric approach).</li>
-    <li><strong>Blue Star:</strong> A linear shift (Bias ≈ 1.57).</li>
+    <li>
+      <strong>Green Triangle:</strong> The Spherical Transform (the geometric approach).
+    </li>
+    <li>
+      <strong>Blue Star:</strong> A linear shift (Bias ≈ 1.57).
+    </li>
   </ul>
 
   <p>
     As you can see, the linear shift lands directly on top of the Spherical transform. It achieves
-    the <strong>same compression ratio (~1.55x)</strong>{' '}
-    with <strong>negligible error difference</strong> (both remain below float32 machine epsilon).
+    the <strong>same compression ratio (~1.55x)</strong> with{' '}
+    <strong>negligible error difference</strong> (both remain below float32 machine epsilon).
   </p>
 
   <img {...ratios} alt="Compression Ratio Heatmap" />
@@ -76,9 +81,9 @@ export const date = '2026-01-23';
 
   <p>
     Jina AI deserves credit for identifying that exponent alignment is the key to compressing
-    embeddings (you can view their <a href="https://github.com/jina-ai/jzip-compressor"
-      >implementation here</a
-    >). My contribution was isolating that mechanism and stripping away the complexity.
+    embeddings (you can view their{' '}
+    <a href="https://github.com/jina-ai/jzip-compressor">implementation here</a>). My contribution
+    was isolating that mechanism and stripping away the complexity.
   </p>
 
   <p>
@@ -90,8 +95,8 @@ export const date = '2026-01-23';
   <p>Spherical geometry is bloat.</p>
 
   <p>
-    You do not need to calculate <code>arccos</code> and <code>arctan</code> to compress your embeddings.
-    You only need to add <code>1.57</code>. It yields the exact same compression ratio,
+    You do not need to calculate <code>arccos</code> and <code>arctan</code> to compress your
+    embeddings. You only need to add <code>1.57</code>. It yields the exact same compression ratio,
     indistinguishable error, and burns significantly fewer CPU cycles. Stop calculating angles and
     just shift the data.
   </p>

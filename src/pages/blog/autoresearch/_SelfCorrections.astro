@@ -5,42 +5,47 @@ import Percent from '$lib/Percent.astro';
 const WHO = ['me', 'itself', 'a subagent', 'a new result'];
 const count = (w: string) => items.filter((x) => x.w === w).length;
 const gap = (h: number) =>
-  h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} days`;
+  h < 1
+    ? `${Math.max(1, Math.round(h * 60))} min`
+    : h < 48
+      ? `${Math.round(h)} h`
+      : `${Math.round(h / 24)} days`;
 ---
 
 <div class="sc">
   <div class="chips" role="group" aria-label="Filter by what prompted the correction">
-    <button class="on" data-w="">All <span>{items.length}</span></button>{' '}
-    {
-      WHO.map((w) => (
-        <button data-w={w}>
-          <Percent v={count(w) / items.length} /> {Math.round((100 * count(w)) / items.length)}% caught by {w}
-        </button>
-      ))
-    }
+    <button class="on" data-w="">
+      All <span>{items.length}</span>
+    </button>{' '}
+    {WHO.map((w) => (
+      <button data-w={w}>
+        <Percent v={count(w) / items.length} /> {Math.round((100 * count(w)) / items.length)}%
+        caught by {w}
+      </button>
+    ))}
   </div>
   <div class="scroll">
     <div class="cards">
-      {
-        items.map((x) => (
-          <article data-w={x.w}>
-            <header>
-              <b>{x.headline}</b>
-              <span>{gap(x.g)} later</span>
-            </header>
-            <q>{x.c}</q>
-            <p class="d">
-              Then: <q>{x.k}</q>
-            </p>
-            {x.h && <p class="d">Cheapest check: {x.h}</p>}
-            <footer>
-              {x.s} · caught by {x.w}
-            </footer>
-          </article>
-        ))
-      }
+      {items.map((x) => (
+        <article data-w={x.w}>
+          <header>
+            <b>{x.headline}</b>
+            <span>{gap(x.g)} later</span>
+          </header>
+          <q>{x.c}</q>
+          <p class="d">
+            Then: <q>{x.k}</q>
+          </p>
+          {x.h && <p class="d">Cheapest check: {x.h}</p>}
+          <footer>
+            {x.s} · caught by {x.w}
+          </footer>
+        </article>
+      ))}
     </div>
-    <div class="scrim" aria-hidden="true"><span>Scroll for more ↓</span></div>
+    <div class="scrim" aria-hidden="true">
+      <span>Scroll for more ↓</span>
+    </div>
   </div>
 </div>
 
@@ -51,7 +56,10 @@ const gap = (h: number) =>
     const all = [...cards.querySelectorAll<HTMLElement>('article')];
     const chips = [...sc.querySelectorAll<HTMLButtonElement>('.chips button')];
     const edge = () =>
-      scroll.classList.toggle('end', cards.scrollTop + cards.clientHeight >= cards.scrollHeight - 4);
+      scroll.classList.toggle(
+        'end',
+        cards.scrollTop + cards.clientHeight >= cards.scrollHeight - 4,
+      );
     cards.addEventListener('scroll', edge, { passive: true });
     for (const c of chips)
       c.addEventListener('click', () => {

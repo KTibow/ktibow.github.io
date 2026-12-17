@@ -158,29 +158,27 @@ const claims: {
 ---
 
 <ol class="bt">
-  {
-    claims.map((c) => (
-      <li class={c.fate}>
-        <header>
-          <b>
+  {claims.map((c) => (
+    <li class={c.fate}>
+      <header>
+        <b>
+          {
             {
-              {
-                held: 'Held',
-                narrowed: 'Held only narrower',
-                reversed: 'Reversed',
-                untested: 'Never tested again',
-              }[c.fate]
-            }
-          </b>
-          <span>
-            {c.when} · {c.where} · {c.runs}
-          </span>
-        </header>
-        <q>{c.quote}</q>
-        <p>{c.what}</p>
-      </li>
-    ))
-  }
+              held: 'Held',
+              narrowed: 'Held only narrower',
+              reversed: 'Reversed',
+              untested: 'Never tested again',
+            }[c.fate]
+          }
+        </b>
+        <span>
+          {c.when} · {c.where} · {c.runs}
+        </span>
+      </header>
+      <q>{c.quote}</q>
+      <p>{c.what}</p>
+    </li>
+  ))}
 </ol>
 
 <style>

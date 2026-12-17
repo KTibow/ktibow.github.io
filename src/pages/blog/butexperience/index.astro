@@ -110,48 +110,58 @@ const providers = [
   <svg viewBox="0 0 1000 1000">
     <g>
       <polygon fill="var(--m3c-primary)" points="500,0 600,200 400,200"></polygon>{' '}
-      <text class="tier-text" fill="var(--m3c-on-primary)" x="500" y="120" font-size="20"
-        >Invisibility</text
-      >
+      <text class="tier-text" fill="var(--m3c-on-primary)" x="500" y="120" font-size="20">
+        Invisibility
+      </text>
     </g>{' '}
     <g>
-      <polygon fill="var(--m3c-primary-container)" points="400,200 600,200 700,400 300,400"
+      <polygon
+        fill="var(--m3c-primary-container)"
+        points="400,200 600,200 700,400 300,400"
       ></polygon>{' '}
-      <text class="tier-text" fill="var(--m3c-on-primary-container)" x="500" y="300" font-size="28"
-        >Scalability</text
-      >
+      <text class="tier-text" fill="var(--m3c-on-primary-container)" x="500" y="300" font-size="28">
+        Scalability
+      </text>
     </g>{' '}
     <g>
       <polygon
         fill="color-mix(in srgb, var(--m3c-primary-container), transparent 20%)"
-        points="300,400 700,400 800,600 200,600"></polygon>{' '}
-      <text class="tier-text" fill="var(--m3c-on-primary-container)" x="500" y="500" font-size="28"
-        >Functionality</text
-      >
+        points="300,400 700,400 800,600 200,600"
+      ></polygon>{' '}
+      <text class="tier-text" fill="var(--m3c-on-primary-container)" x="500" y="500" font-size="28">
+        Functionality
+      </text>
     </g>{' '}
     <g>
-      <polygon fill="var(--m3c-primary-container-subtle)" points="200,600 800,600 900,800 100,800"
+      <polygon
+        fill="var(--m3c-primary-container-subtle)"
+        points="200,600 800,600 900,800 100,800"
       ></polygon>{' '}
       <text
         class="tier-text"
         fill="var(--m3c-on-primary-container-subtle)"
         x="500"
         y="700"
-        font-size="28">Usability</text
+        font-size="28"
       >
+        Usability
+      </text>
     </g>{' '}
     <g>
-      <polygon fill="var(--m3c-surface-container)" points="100,800 900,800 1000,1000 0,1000"
+      <polygon
+        fill="var(--m3c-surface-container)"
+        points="100,800 900,800 1000,1000 0,1000"
       ></polygon>{' '}
-      <text class="tier-text" fill="var(--m3c-on-surface)" x="500" y="900" font-size="28"
-        >Accessibility</text
-      >
+      <text class="tier-text" fill="var(--m3c-on-surface)" x="500" y="900" font-size="28">
+        Accessibility
+      </text>
     </g>{' '}
     <polygon
       fill="none"
       stroke="var(--m3c-outline)"
       stroke-width="3"
-      points="500,0 1000,1000 0,1000"></polygon>
+      points="500,0 1000,1000 0,1000"
+    ></polygon>
   </svg>
   <p>
     and we have accessibility (many unblocked platforms) and usability (decently fast), but we don't
@@ -170,20 +180,18 @@ const providers = [
       </tr>
     </thead>
     <tbody>
-      {
-        providers.map((provider) => (
-          <tr
-            class="provider-row"
-            data-name={provider.name}
-            data-workarounds={JSON.stringify(provider.workarounds)}
-          >
-            <td>{provider.name}</td>
-            <td>{provider.hostname}</td>
-            <td>{provider.speed}</td>
-            <td>{provider.freeTier}</td>
-          </tr>
-        ))
-      }
+      {providers.map((provider) => (
+        <tr
+          class="provider-row"
+          data-name={provider.name}
+          data-workarounds={JSON.stringify(provider.workarounds)}
+        >
+          <td>{provider.name}</td>
+          <td>{provider.hostname}</td>
+          <td>{provider.speed}</td>
+          <td>{provider.freeTier}</td>
+        </tr>
+      ))}
     </tbody>
   </table>
   <p>but we haven't matched the experience quite yet.</p>
@@ -191,13 +199,11 @@ const providers = [
   <p id="workaround-heading">So at this point there are 5 workarounds we can deploy:</p>
 
   <ul id="workaround-list">
-    {
-      Object.entries(workaroundDescriptions).map(([id, workaround]) => (
-        <li class="workaround-item" data-id={id}>
-          <strong>{workaround.title}.</strong> {workaround.description}
-        </li>
-      ))
-    }
+    {Object.entries(workaroundDescriptions).map(([id, workaround]) => (
+      <li class="workaround-item" data-id={id}>
+        <strong>{workaround.title}.</strong> {workaround.description}
+      </li>
+    ))}
   </ul>
 
   <p>At this point, I know what to do, and I think I'm ready to match the experience.</p>

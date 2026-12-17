@@ -46,10 +46,9 @@ export const date = '2023-12-14';
           OfflineIcon, which bundles smaller than the Icon component.
         </li>
         <li>
-          They{' '}
-          <a href="https://iconify.design/docs/icons/icons">deprecated</a>{' '}
-          the packages with raw SVGs, forcing you to use another method to get updated icons. This is
-          the subject of today's post, because I still want to use these.
+          They <a href="https://iconify.design/docs/icons/icons">deprecated</a> the packages with
+          raw SVGs, forcing you to use another method to get updated icons. This is the subject of
+          today's post, because I still want to use these.
         </li>
       </ul>
     </li>
@@ -58,22 +57,28 @@ export const date = '2023-12-14';
   <p>
     The first major problem I had was that the docs for libnpmpublish are incorrect in how to pass
     the token. It doesn't help that NPM has unintuitive error codes, but I found the solution:{' '}
-    <a href="https://github.com/npm/cli/issues/4250">using <code>forceAuth</code></a>.
+    <a href="https://github.com/npm/cli/issues/4250">
+      using <code>forceAuth</code>
+    </a>
+    .
   </p>
   <p>
-    The next one was setting the version - some icon sets have{' '}
-    <code>info.version</code>, some don't. Some have{' '}
-    <code>lastUpdated</code>, some don't. I ended up 1. skipping sets with 0 icons 2. using version
-    if there 3. if not, convert lastUpdated to a semver-esque version.
+    The next one was setting the version - some icon sets have <code>info.version</code>, some
+    don't. Some have <code>lastUpdated</code>, some don't. I ended up 1. skipping sets with 0 icons
+    2. using version if there 3. if not, convert lastUpdated to a semver-esque version.
   </p>
   <h2>Solution</h2>
   <a href="https://github.com/KTibow/to-icon-sets" class="gh layer not-prose">
-    <strong>to-icon-sets</strong><br />GitHub
+    <strong>to-icon-sets</strong>
+    <br />
+    GitHub
   </a>
   <p>Use GitHub Actions to host the following process:</p>
   <ul>
     <li>Download JSON icon data from Iconify</li>
-    <li>Use <code>@iconify/tools</code> to convert them to packages</li>
+    <li>
+      Use <code>@iconify/tools</code> to convert them to packages
+    </li>
     <li>
       Publish them on NPM as <code>@ktibow/iconset-&lt;name&gt;</code>
     </li>

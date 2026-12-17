@@ -215,88 +215,89 @@ const weeks = d3.range(0, dates.length, 7).map((start) => ({
 }));
 ---
 
-{
-  dates.length > 1 && series.length > 0 && (
-    <figure class="usage not-prose">
-      <figcaption>
-        <strong>{title ?? `Daily tokens on OpenRouter`}</strong>, {dateLabel(dates[0])} to{' '}
-        {dateLabel(dates.at(-1)!)}
-        {byProvider && <> · {label}</>}
-        {filterNote && (
-          <span class="filter" title="Days a model fell out of the provider's top models aren't counted">
-            {' '}
-            · {filterNote} only (lower bound)
-          </span>
-        )}
-      </figcaption>
-      <ul class="legend">
-        {series.map((s) => (
-          <li>
-            <span class="swatch" style={`background: ${s.color}`} />
-            {s.name}
-          </li>
-        ))}
-      </ul>
-      <div class="plot" data-chart={hover}>
-        <div class="y-axis" aria-hidden="true">
-          {yTicks.map((t) => (
-            <span style={`top: ${(y(t) / H) * 100}%`}>{t == 0 ? '0' : formatTokens(t)}</span>
-          ))}
-        </div>
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`Stacked area chart of ${label}'s daily tokens by ${byProvider ? 'provider' : 'model'}`}
+{dates.length > 1 && series.length > 0 && (
+  <figure class="usage not-prose">
+    <figcaption>
+      <strong>{title ?? `Daily tokens on OpenRouter`}</strong>, {dateLabel(dates[0])} to{' '}
+      {dateLabel(dates.at(-1)!)}
+      {byProvider && <> · {label}</>}
+      {filterNote && (
+        <span
+          class="filter"
+          title="Days a model fell out of the provider's top models aren't counted"
         >
-          {yTicks.map((t) => (
-            <line class="grid" x1={0} x2={W} y1={y(t)} y2={y(t)} />
-          ))}
-          {stacked.map((layer, i) => (
-            <path class="layer-area" d={area(layer)} fill={series[i].color}>
-              <title>{series[i].name}</title>
-            </path>
-          ))}
-          <line class="crosshair" y1={0} y2={H} />
-        </svg>
-        <div class="x-axis" aria-hidden="true">
-          {xTicks.map((t) => (
-            <span style={`left: ${(x(t) / W) * 100}%`}>{tickFormat(t)}</span>
-          ))}
-        </div>
-        <div class="tooltip" hidden />
+          {' '}
+          · {filterNote} only (lower bound)
+        </span>
+      )}
+    </figcaption>
+    <ul class="legend">
+      {series.map((s) => (
+        <li>
+          <span class="swatch" style={`background: ${s.color}`} />
+          {s.name}
+        </li>
+      ))}
+    </ul>
+    <div class="plot" data-chart={hover}>
+      <div class="y-axis" aria-hidden="true">
+        {yTicks.map((t) => (
+          <span style={`top: ${(y(t) / H) * 100}%`}>{t == 0 ? '0' : formatTokens(t)}</span>
+        ))}
       </div>
-      <details>
-        <summary>Weekly table</summary>
-        <div class="table-scroll">
-          <table>
-            <thead>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`Stacked area chart of ${label}'s daily tokens by ${byProvider ? 'provider' : 'model'}`}
+      >
+        {yTicks.map((t) => (
+          <line class="grid" x1={0} x2={W} y1={y(t)} y2={y(t)} />
+        ))}
+        {stacked.map((layer, i) => (
+          <path class="layer-area" d={area(layer)} fill={series[i].color}>
+            <title>{series[i].name}</title>
+          </path>
+        ))}
+        <line class="crosshair" y1={0} y2={H} />
+      </svg>
+      <div class="x-axis" aria-hidden="true">
+        {xTicks.map((t) => (
+          <span style={`left: ${(x(t) / W) * 100}%`}>{tickFormat(t)}</span>
+        ))}
+      </div>
+      <div class="tooltip" hidden />
+    </div>
+    <details>
+      <summary>Weekly table</summary>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Week of</th>
+              {series.map((s) => (
+                <th>{s.name}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {weeks.map((w) => (
               <tr>
-                <th>Week of</th>
-                {series.map((s) => (
-                  <th>{s.name}</th>
+                <td>
+                  {w.label}
+                  {w.days < 7 && ` (${w.days}d)`}
+                </td>
+                {w.values.map((v) => (
+                  <td>{formatTokens(v)}</td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {weeks.map((w) => (
-                <tr>
-                  <td>
-                    {w.label}
-                    {w.days < 7 && ` (${w.days}d)`}
-                  </td>
-                  {w.values.map((v) => (
-                    <td>{formatTokens(v)}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
-    </figure>
-  )
-}
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+)}
 
 <script>
   import { formatTokens } from './format.ts';

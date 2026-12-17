@@ -14,15 +14,14 @@ export const date = '2025-12-29';
 
   <h2>You need to update your CSS</h2>
   <p>
-    A good start is to regenerate your theme. This takes care of using the new <code>etc</code> entry
-    point folder, dropping deprecated colors and deprecated workarounds, and adding a{' '}
+    A good start is to regenerate your theme. This takes care of using the new <code>etc</code>{' '}
+    entry point folder, dropping deprecated colors and deprecated workarounds, and adding a{' '}
     <code>--m3-density()</code>. There are a few other things you need to do:
   </p>
   <ul>
     <li>
       Replace <code>--m3c-background</code> with <code>--m3c-surface</code>, and{' '}
-      <code>--m3c-on-background</code>{' '}
-      with <code>--m3c-on-surface</code> everywhere.
+      <code>--m3c-on-background</code> with <code>--m3c-on-surface</code> everywhere.
     </li>
     <li>
       If you were using the default font, Roboto, you'll need to update your Google Fonts embed to
@@ -60,33 +59,38 @@ export const date = '2025-12-29';
 
   <p>
     Focus styles have been moved into the main stylesheet, but as the base layer; move any other CSS
-    resets you have to the base layer. They were also refactored to use mixins; replace the classes <code
-      >focus-inset</code
-    >{' '}
-    and <code>focus-none</code> with the styles <code>@apply --m3-focus-inward</code> and{' '}
-    <code>@apply --m3-focus-none</code>.
+    resets you have to the base layer. They were also refactored to use mixins; replace the classes{' '}
+    <code>focus-inset</code> and <code>focus-none</code> with the styles{' '}
+    <code>@apply --m3-focus-inward</code> and <code>@apply --m3-focus-none</code>.
   </p>
 
   <h2>Minute things</h2>
   <p>Colors have been updated a lot:</p>
   <ul>
     <li>
-      No longer exported from default entrypoint. If you want to use them, you will need to install <code
-        >@ktibow/material-color-utilities-nightly</code
-      >{' '}
-      and switch your entrypoint to <code>m3-svelte/etc/colors</code>.
+      No longer exported from default entrypoint. If you want to use them, you will need to install{' '}
+      <code>@ktibow/material-color-utilities-nightly</code> and switch your entrypoint to{' '}
+      <code>m3-svelte/etc/colors</code>.
     </li>
-    <li><code>pairs</code> is gone, vendor it if you were using it</li>
-    <li><code>colors</code> now excludes the deprecated background roles</li>
-    <li><code>genCSS</code> now expects a third argument with a list of colors to use</li>
+    <li>
+      <code>pairs</code> is gone, vendor it if you were using it
+    </li>
+    <li>
+      <code>colors</code> now excludes the deprecated background roles
+    </li>
+    <li>
+      <code>genCSS</code> now expects a third argument with a list of colors to use
+    </li>
   </ul>
-  <p><code>parseSize</code> is gone, vendor it if you were using it.</p>
+  <p>
+    <code>parseSize</code> is gone, vendor it if you were using it.
+  </p>
   <p>
     Most components now check for truthiness instead of whether the prop exists at all when deciding
-    between states. This means you can't do <code>{`href={undefined}`}</code> to make a fake link, but
-    there's no reason you would want to do that. It also means you can do{' '}
-    <code>{`onclick={loaded ? run : undefined}`}</code> without getting TS errors or having to make two
-    separate branches, one with onclick and one without.
+    between states. This means you can't do <code>{`href={undefined}`}</code> to make a fake link,
+    but there's no reason you would want to do that. It also means you can do{' '}
+    <code>{`onclick={loaded ? run : undefined}`}</code> without getting TS errors or having to make
+    two separate branches, one with onclick and one without.
   </p>
 
   <h2>The upshot</h2>

@@ -25,31 +25,27 @@ const html = await Astro.slots.render('default');
     <title>{title}</title>
 
     <link rel="preload" href={interVariable} as="font" type="font/woff2" crossorigin />
-    {
-      html.includes('<em') && (
-        <link
-          rel="preload"
-          href={interVariableItalic}
-          as="font"
-          type="font/woff2"
-          crossorigin
-          fetchpriority="low"
-        />
-      )
-    }
+    {html.includes('<em') && (
+      <link
+        rel="preload"
+        href={interVariableItalic}
+        as="font"
+        type="font/woff2"
+        crossorigin
+        fetchpriority="low"
+      />
+    )}
 
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {
-      Astro.url.pathname.startsWith('/blog') ? (
-        <link
-          rel="alternate"
-          type="application/rss+xml"
-          title={blogRSSTitle}
-          href={`${Astro.url.origin}/blog/rss.xml`}
-        />
-      ) : undefined
-    }
+    {Astro.url.pathname.startsWith('/blog') ? (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={blogRSSTitle}
+        href={`${Astro.url.origin}/blog/rss.xml`}
+      />
+    ) : undefined}
     <slot name="head" />
   </head>
   <body>

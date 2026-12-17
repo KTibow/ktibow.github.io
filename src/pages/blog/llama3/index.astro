@@ -533,33 +533,32 @@ It's worth noting that while this is the farthest a human has been from Earth, t
     comparing the responses from 2 Mixtrals and 2 Llamas. Of course, this only includes ones where
     Llama does worse, but those are the majority (especially excluding writing-based tasks).
   </p>
-  <>{' '}
-    {
-      questions.map((question) => (
-        <>
-          <h2>{question.input}</h2>
-          <div class="quad">
-            {question.output.map((answer, i) => (
-              <div>
-                <p>
-                  <strong>
-                    {i == 0
-                      ? 'Mixtral 8x7b'
-                      : i == 1
-                        ? 'Mixtral 8x22b'
-                        : i == 2
-                          ? 'Llama 8b'
-                          : 'Llama 70b'}{' '}
-                    ({answer.length} chars)
-                  </strong>
-                </p>
-                {answer.split('\n').map((line, j) => (line ? <p>{line}</p> : <br />))}
-              </div>
-            ))}
-          </div>
-        </>
-      ))
-    }
+  <>
+    {' '}
+    {questions.map((question) => (
+      <>
+        <h2>{question.input}</h2>
+        <div class="quad">
+          {question.output.map((answer, i) => (
+            <div>
+              <p>
+                <strong>
+                  {i == 0
+                    ? 'Mixtral 8x7b'
+                    : i == 1
+                      ? 'Mixtral 8x22b'
+                      : i == 2
+                        ? 'Llama 8b'
+                        : 'Llama 70b'}{' '}
+                  ({answer.length} chars)
+                </strong>
+              </p>
+              {answer.split('\n').map((line, j) => (line ? <p>{line}</p> : <br />))}
+            </div>
+          ))}
+        </div>
+      </>
+    ))}
   </>
   <p>
     <em>

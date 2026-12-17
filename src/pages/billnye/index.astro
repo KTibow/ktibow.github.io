@@ -3,7 +3,11 @@ import Base from '$lib/layouts/Base.astro';
 ---
 
 <Base title="its bill nye">
-  <h1>its bill nye<br />(click?)</h1>
+  <h1>
+    its bill nye
+    <br />
+    (click?)
+  </h1>
   <script>
     const speakLine = (text: string, pitch: number, rate: number) => {
       return new Promise<void>((resolve) => {

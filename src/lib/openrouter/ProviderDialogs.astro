@@ -26,71 +26,71 @@ const entries = (Object.keys(providers) as ProviderKey[])
   });
 ---
 
-{
-  entries.map(({ key, info, p, links, basics }) => (
-    <dialog
-      id={dialogId(key)}
-      class="provider-dialog"
-      closedby="any"
-      aria-labelledby={`${dialogId(key)}-title`}
-    >
-      <header class="not-prose" style={`--bg: ${info.bg}; --fg: ${info.fg}`}>
-        <h2 id={`${dialogId(key)}-title`}>
-          <svg viewBox={info.icon.viewBox} aria-hidden="true">
-            <path d={info.icon.d} fill="currentColor" />
-          </svg>
-          {info.name}
-        </h2>
-        <button
-          type="button"
-          class="close layer"
-          aria-label="Close"
-          {...{ commandfor: dialogId(key), command: 'close' }}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M6 6l12 12M18 6 6 18"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
-      </header>
-      <div class="body">
-        <ul class="links not-prose">
-          {links.map(([text, href]) => (
-            <li>
-              <a class="layer" {href}>
-                {text}
-              </a>
-            </li>
-          ))}
-        </ul>
-        {basics.rows.length ? (
-          <div class="basics not-prose">
-            <dl>
-              {basics.rows.map(([k, v]) => (
-                <>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </>
-              ))}
-            </dl>
-            <p class="source">{basics.source}</p>
-          </div>
-        ) : (
-          <div class="basics not-prose">
-            <p>{'blurb' in info && info.blurb}</p>
-          </div>
-        )}
-        {p && <UsageChart of={key} />}
-      </div>
-    </dialog>
-  ))
-}
+{entries.map(({ key, info, p, links, basics }) => (
+  <dialog
+    id={dialogId(key)}
+    class="provider-dialog"
+    closedby="any"
+    aria-labelledby={`${dialogId(key)}-title`}
+  >
+    <header class="not-prose" style={`--bg: ${info.bg}; --fg: ${info.fg}`}>
+      <h2 id={`${dialogId(key)}-title`}>
+        <svg viewBox={info.icon.viewBox} aria-hidden="true">
+          <path d={info.icon.d} fill="currentColor" />
+        </svg>
+        {info.name}
+      </h2>
+      <button
+        type="button"
+        class="close layer"
+        aria-label="Close"
+        {...{ commandfor: dialogId(key), command: 'close' }}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 6l12 12M18 6 6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </header>
+    <div class="body">
+      <ul class="links not-prose">
+        {links.map(([text, href]) => (
+          <li>
+            <a class="layer" {href}>
+              {text}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {basics.rows.length ? (
+        <div class="basics not-prose">
+          <dl>
+            {basics.rows.map(([k, v]) => (
+              <>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </>
+            ))}
+          </dl>
+          <p class="source">{basics.source}</p>
+        </div>
+      ) : (
+        <div class="basics not-prose">
+          <p>{'blurb' in info && info.blurb}</p>
+        </div>
+      )}
+      {p && <UsageChart of={key} />}
+    </div>
+  </dialog>
+))}
 
-{entries.length > 0 && <div class="provider-hovercard" id="provider-hovercard" role="tooltip" hidden />}
+{entries.length > 0 && (
+  <div class="provider-hovercard" id="provider-hovercard" role="tooltip" hidden />
+)}
 
 <script>
   // Invoker commands open the dialogs natively; older browsers get the same behavior here

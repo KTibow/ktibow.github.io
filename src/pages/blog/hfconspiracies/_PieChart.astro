@@ -85,37 +85,35 @@ const arcs = pie(data);
   {...extra}
 >
   <g class="data">
-    {
-      arcs.map((slice) => {
-        const d = arc(slice) || '';
-        const labelPos = arcLabel.centroid(slice);
-        const [lx, ly] = labelPos;
-        const name = slice.data[0];
-        const value = slice.data[1];
-        const fill = getColor(name);
-        return (
-          <>
-            <path d={d} fill={fill} stroke="white" />
-            <text
-              x={lx}
-              y={ly}
-              text-anchor="middle"
-              style="fill:white;font-weight:700;font-size:11px;"
-            >
-              {name}
-            </text>
-            <text
-              x={lx}
-              y={ly + 12}
-              text-anchor="middle"
-              style="fill:white;font-weight:700;font-size:11px;"
-            >
-              {value.toLocaleString()}
-            </text>
-          </>
-        );
-      })
-    }
+    {arcs.map((slice) => {
+      const d = arc(slice) || '';
+      const labelPos = arcLabel.centroid(slice);
+      const [lx, ly] = labelPos;
+      const name = slice.data[0];
+      const value = slice.data[1];
+      const fill = getColor(name);
+      return (
+        <>
+          <path d={d} fill={fill} stroke="white" />
+          <text
+            x={lx}
+            y={ly}
+            text-anchor="middle"
+            style="fill:white;font-weight:700;font-size:11px;"
+          >
+            {name}
+          </text>
+          <text
+            x={lx}
+            y={ly + 12}
+            text-anchor="middle"
+            style="fill:white;font-weight:700;font-size:11px;"
+          >
+            {value.toLocaleString()}
+          </text>
+        </>
+      );
+    })}
   </g>
 </svg>
 

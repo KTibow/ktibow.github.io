@@ -16,11 +16,9 @@ export const date = '2026-05-03';
     <h3>A note on IPNS</h3>
     <p>
       ipns.dev is dead. The domain has lapsed and is now available for $10.81/year, and the other
-      two links from the announcement are broken in other ways (<code
-        >SSL_ERROR_UNRECOGNIZED_NAME_ALERT</code
-      > for{' '}
-      <code>pin.namesys.xyz</code>, "We're having trouble accessing your IPFS content right now."
-      for <code>ipns.eth.limo</code>).
+      two links from the announcement are broken in other ways (
+      <code>SSL_ERROR_UNRECOGNIZED_NAME_ALERT</code> for <code>pin.namesys.xyz</code>, "We're having
+      trouble accessing your IPFS content right now." for <code>ipns.eth.limo</code>).
     </p>
     <p>
       As for the rest - it's a long story and I'll explain it later, but they don't work well
@@ -29,34 +27,41 @@ export const date = '2026-05-03';
     <p>Your other options are:</p>
     <ul>
       <li>
-        Publish IPNS from GitHub Actions: pin your build to any plain IPFS service, then run <code
-          >ipfs name publish</code
-        > in a scheduled workflow (every 12 hours or so) to re-broadcast the record before it expires
-        from the DHT.
+        Publish IPNS from GitHub Actions: pin your build to any plain IPFS service, then run{' '}
+        <code>ipfs name publish</code> in a scheduled workflow (every 12 hours or so) to
+        re-broadcast the record before it expires from the DHT.
       </li>
       <li>
-        Use <a href="https://dnslink.dev">DNSLink</a> (which is still accessed through <code
-          >your-gateway.com/ipns/[site]</code
-        >)
+        Use <a href="https://dnslink.dev">DNSLink</a> (which is still accessed through{' '}
+        <code>your-gateway.com/ipns/[site]</code>)
       </li>
       <li>Skip IPNS, make your own CID pointer</li>
     </ul>
 
     <h3>Storacha</h3>
     <p>
-      ☠️ dead, <a
-        href="https://medium.com/@storacha/an-update-on-storacha-and-important-news-for-you-and-your-data-15a5d10b7da0"
-        >merged into Filecoin</a
-      >. If you try anyway, you'll find communities filled with spam and a <code
-        >Account identified by did:mailto:whateverdomain:whateverusername is blocked</code
-      > message seemingly triggered by <code>DISABLE_CUSTOMER_REGISTRATION</code>.
+      ☠️ dead,{' '}
+      <a href="https://medium.com/@storacha/an-update-on-storacha-and-important-news-for-you-and-your-data-15a5d10b7da0">
+        merged into Filecoin
+      </a>
+      . If you try anyway, you'll find communities filled with spam and a{' '}
+      <code>Account identified by did:mailto:whateverdomain:whateverusername is blocked</code>{' '}
+      message seemingly triggered by <code>DISABLE_CUSTOMER_REGISTRATION</code>.
     </p>
 
     <h3>Eternum</h3>
     <p>☠️ dead. Used to be a neat service where you could pay to pin files!</p>
     <blockquote>
-      <p>Hello,<br />Yes, Eternum is defunct, sadly.</p>
-      <p>Thanks,<br />Stavros</p>
+      <p>
+        Hello,
+        <br />
+        Yes, Eternum is defunct, sadly.
+      </p>
+      <p>
+        Thanks,
+        <br />
+        Stavros
+      </p>
     </blockquote>
     <p>(from Stavros Korokithakis at Stochastic Technologies)</p>
 
@@ -80,9 +85,8 @@ export const date = '2026-05-03';
       </div>
     </div>
     <p>
-      ⚠️ No IPNS, in favor of blockchain-powered <a href="https://pinata.cloud/blog/ipcm-vs-ipns/"
-        >IPCM</a
-      >
+      ⚠️ No IPNS, in favor of blockchain-powered{' '}
+      <a href="https://pinata.cloud/blog/ipcm-vs-ipns/">IPCM</a>
     </p>
     <p>✅ Gives you folder CIDs</p>
     <p>Useful!</p>
@@ -132,10 +136,10 @@ export const date = '2026-05-03';
     </div>
     <p>⚠️ Vibe coded</p>
     <p>
-      ⚠️ GitHub sign up is <abbr
-        title="Unsupported configuration for OIDC Identity Provider. Please review the documentation for specification."
-        >broken</abbr
-      >
+      ⚠️ GitHub sign up is{' '}
+      <abbr title="Unsupported configuration for OIDC Identity Provider. Please review the documentation for specification.">
+        broken
+      </abbr>
     </p>
     <p>✅ As of May 5 2026, allows "snapshotting" folders into content IDs</p>
     <p>
@@ -255,9 +259,8 @@ export const date = '2026-05-03';
   <h2>Give it a stable URL</h2>
   <p>
     Changing content changes its content ID (CID), but you probably don't want its URL to also
-    change. The simplest fix is to use IPNS. Set <code>IPNS_KEY</code> to 32 random hex bytes <button
-      >(copy)</button
-    > and add this step:
+    change. The simplest fix is to use IPNS. Set <code>IPNS_KEY</code> to 32 random hex bytes{' '}
+    <button>(copy)</button> and add this step:
   </p>
   <Snippet
     code={`
@@ -270,7 +273,9 @@ export const date = '2026-05-03';
 `.slice(1, -1)}
     language="yaml"
   />
-  <p>And to show where it was deployed, add this right before <code>steps</code>:</p>
+  <p>
+    And to show where it was deployed, add this right before <code>steps</code>:
+  </p>
   <Snippet
     code={`
   environment:
@@ -280,21 +285,20 @@ export const date = '2026-05-03';
     language="yaml"
   />
   <p>
-    Other options involve changing your README to always include the latest CID, or using <a
-      href="https://dnslink.dev/">DNSLink</a
-    > (changing your DNS to always point to the latest CID).
+    Other options involve changing your README to always include the latest CID, or using{' '}
+    <a href="https://dnslink.dev/">DNSLink</a> (changing your DNS to always point to the latest
+    CID).
   </p>
 
   <h2>Access it</h2>
   <p>
-    This section was boring when I first wrote this article - I just said to go to <code
-      >https://ipfs.io/ipns/[key hash or domain]</code
-    > or <code>https://ipfs.io/ipfs/[CID]</code>. But sometime in May 2026, <code>ipfs.io</code> and <code
-      >dweb.link</code
-    > turned into redirects to <code>inbrowser.link</code>, leaving you out of luck if you need
-    service workers. Maybe look at <a href="https://ipfs.github.io/public-gateway-checker/"
-      >this list</a
-    > of 15 gateways - one might work for you.
+    This section was boring when I first wrote this article - I just said to go to{' '}
+    <code>https://ipfs.io/ipns/[key hash or domain]</code> or{' '}
+    <code>https://ipfs.io/ipfs/[CID]</code>. But sometime in May 2026, <code>ipfs.io</code> and{' '}
+    <code>dweb.link</code> turned into redirects to <code>inbrowser.link</code>, leaving you out of
+    luck if you need service workers. Maybe look at{' '}
+    <a href="https://ipfs.github.io/public-gateway-checker/">this list</a> of 15 gateways - one
+    might work for you.
   </p>
 
   <script>

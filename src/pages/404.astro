@@ -5,7 +5,8 @@ import errorbg from './_404bg.svg?url';
 
 <Base title="404">
   <style
-    set:html={'body {' +
+    set:html={
+      'body {' +
       [
         `background-image: url("${errorbg}")`,
         `background-size: cover`,
@@ -13,14 +14,17 @@ import errorbg from './_404bg.svg?url';
         `background-attachment: fixed`,
         `background-position: center`,
       ].join(';') +
-      '}'}
+      '}'
+    }
   ></style>
   <main>
     <img src="https://http.cat/404" width="750" height="600" alt="The 404 cat" />
     <div>
       <h1>Apologies</h1>
       <p>I hope my spring cleaning didn't interrupt your workflow.</p>
-      <a class="layer" href="/">Go home</a>
+      <a class="layer" href="/">
+        Go home
+      </a>
     </div>
   </main>
 </Base>

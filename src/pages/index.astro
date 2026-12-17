@@ -45,11 +45,9 @@ const panels: [string, Sticker[]][] = [
         <feComponentTransfer result="cut">
           <feFuncA type="linear" slope="20" intercept="-1"></feFuncA>
         </feComponentTransfer>{' '}
-        <feFlood flood-color="#000"></feFlood>{' '}
-        <feComposite in2="cut" operator="in"></feComposite>{' '}
+        <feFlood flood-color="#000"></feFlood> <feComposite in2="cut" operator="in"></feComposite>{' '}
         <feMerge>
-          <feMergeNode></feMergeNode>{' '}
-          <feMergeNode in="SourceGraphic"></feMergeNode>
+          <feMergeNode></feMergeNode> <feMergeNode in="SourceGraphic"></feMergeNode>
         </feMerge>
       </filter>
     </defs>
@@ -63,37 +61,45 @@ const panels: [string, Sticker[]][] = [
     </div>
     <div class="links">
       <div class="split">
-        <a class="layer" href="https://github.com/KTibow">GitHub</a>{' '}
-        <a class="layer" href="https://github.com/sponsors/KTibow"
-          ><svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-            ><title>GitHub Sponsors</title><path
+        <a class="layer" href="https://github.com/KTibow">
+          GitHub
+        </a>{' '}
+        <a class="layer" href="https://github.com/sponsors/KTibow">
+          <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <title>GitHub Sponsors</title>
+            <path
               d="M17.625 1.499c-2.32 0-4.354 1.203-5.625 3.03-1.271-1.827-3.305-3.03-5.625-3.03C3.129 1.499 0 4.253 0 8.249c0 4.275 3.068 7.847 5.828 10.227a33.14 33.14 0 0 0 5.616 3.876l.028.017.008.003-.001.003c.163.085.342.126.521.125.179.001.358-.041.521-.125l-.001-.003.008-.003.028-.017a33.14 33.14 0 0 0 5.616-3.876C20.932 16.096 24 12.524 24 8.249c0-3.996-3.129-6.75-6.375-6.75zm-.919 15.275a30.766 30.766 0 0 1-4.703 3.316l-.004-.002-.004.002a30.955 30.955 0 0 1-4.703-3.316c-2.677-2.307-5.047-5.298-5.047-8.523 0-2.754 2.121-4.5 4.125-4.5 2.06 0 3.914 1.479 4.544 3.684.143.495.596.797 1.086.796.49.001.943-.302 1.085-.796.63-2.205 2.484-3.684 4.544-3.684 2.004 0 4.125 1.746 4.125 4.5 0 3.225-2.37 6.216-5.048 8.523z"
-              fill="currentcolor"></path></svg
-          ></a
-        >
-      </div>
-      <div class="group">
-        <a class="layer" href="https://discord.gg/DSzZQxpzHR">Discord</a>{' '}
-        <a class="layer" href="https://x.com/KTibow">X</a>{' '}
-        <a class="layer" href="mailto:little.wire2582@fastmail.com">Email</a>
-      </div>
-    </div>
-    {
-      panels.map(([href, stickers]) => (
-        <a class="stickers layer" {href}>
-          <svg viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice">
-            {stickers.map(([img, x, y, w, r]) => {
-              const h = (w * img.height) / img.width;
-              return (
-                <g transform={`translate(${x} ${y}) rotate(${r})`} filter="url(#sticker)">
-                  <image href={img.src} x={-w / 2} y={-h / 2} width={w} height={h} />
-                </g>
-              );
-            })}
+              fill="currentcolor"
+            ></path>
           </svg>
         </a>
-      ))
-    }
+      </div>
+      <div class="group">
+        <a class="layer" href="https://discord.gg/DSzZQxpzHR">
+          Discord
+        </a>{' '}
+        <a class="layer" href="https://x.com/KTibow">
+          X
+        </a>{' '}
+        <a class="layer" href="mailto:little.wire2582@fastmail.com">
+          Email
+        </a>
+      </div>
+    </div>
+    {panels.map(([href, stickers]) => (
+      <a class="stickers layer" {href}>
+        <svg viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice">
+          {stickers.map(([img, x, y, w, r]) => {
+            const h = (w * img.height) / img.width;
+            return (
+              <g transform={`translate(${x} ${y}) rotate(${r})`} filter="url(#sticker)">
+                <image href={img.src} x={-w / 2} y={-h / 2} width={w} height={h} />
+              </g>
+            );
+          })}
+        </svg>
+      </a>
+    ))}
   </div>
   <Thoughts />
 </Base>

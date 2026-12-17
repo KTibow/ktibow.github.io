@@ -12,17 +12,19 @@ export const title = 'Your favorite framework caches better than Astro';
     libraries and code even for non-dynamic elements) - Next 456kB, Nuxt 150kB, Qwik 66kB, Sveltekit
     68kB - Astro ships none by default. This makes page loads insanely fast and unintensive.
   </p>
-  <p>But this makes Astro <em>slower</em> in one specific case: navigation.</p>
+  <p>
+    But this makes Astro <em>slower</em> in one specific case: navigation.
+  </p>
   <p>
     JS frameworks use client side navigation. They only ever send HTML on the initial page load.
     Otherwise, they render the page via JS in your client. This JS can be cached, and the server is
     completely bypassed when it is. It's "PWA-lite", close to "cache on navigation but not on load".
   </p>
   <p>
-    JS frameworks pull this off because their assets are <em>versioned</em> - Rollup infinitely caches
-    assets that don't change via hashes, which they got to handle dependencies (including circular ones)
-    correctly and update on every page load. It isn't actually just "cache on navigation but not load".
-    Astro, and HTML in general, have no equivalent.
+    JS frameworks pull this off because their assets are <em>versioned</em> - Rollup infinitely
+    caches assets that don't change via hashes, which they got to handle dependencies (including
+    circular ones) correctly and update on every page load. It isn't actually just "cache on
+    navigation but not load". Astro, and HTML in general, have no equivalent.
   </p>
 
   <h2>The most effective workaround: prefetching and prerendering</h2>
@@ -43,9 +45,9 @@ export default defineConfig({
     language="ts"
   />
   <p>
-    (And also, some hosting platforms need you to change your default cache control from <code
-      >public, max-age=0, must-revalidate</code
-    > to something more like <code>public, max-age=60</code>)
+    (And also, some hosting platforms need you to change your default cache control from{' '}
+    <code>public, max-age=0, must-revalidate</code> to something more like{' '}
+    <code>public, max-age=60</code>)
   </p>
   <p>
     If you're skeptical of this reaching parity with client side navigation, remember that only the
@@ -72,11 +74,12 @@ export default defineConfig({
 
   <h2>Addendum</h2>
   <p>
-    I was linked <a
-      href="https://calendar.perfplanet.com/2025/the-curious-case-of-the-shallow-session-spas/"
-      >The Curious Case of the Shallow Session SPAs</a
-    > after publishing this post. The data there shows SPAs having a 1:1 hard navigation (initial load)
-    to soft navigation (client side) ratio, which if true makes worrying about optimal caching likely
-    unnecessary.
+    I was linked{' '}
+    <a href="https://calendar.perfplanet.com/2025/the-curious-case-of-the-shallow-session-spas/">
+      The Curious Case of the Shallow Session SPAs
+    </a>{' '}
+    after publishing this post. The data there shows SPAs having a 1:1 hard navigation (initial
+    load) to soft navigation (client side) ratio, which if true makes worrying about optimal caching
+    likely unnecessary.
   </p>
 </BlogPost>

@@ -23,28 +23,26 @@ const regions = [
 <BlogPost {date} {title} {bg}>
   <p>
     The tricky thing with FlashAlert's API is that it doesn't document how to switch which area the
-    feed that provides newswire information is for. Turns out you can use the <code>RegionID</code> option
-    for this:
+    feed that provides newswire information is for. Turns out you can use the <code>RegionID</code>{' '}
+    option for this:
   </p>
 
   <ul>
-    {
-      regions.map((r) => (
-        <li>
-          {r.name}:{' '}
-          <a href={`${base}?RegionID=${r.id}`} target="_blank">
-            <code>{`${base}?RegionID=${r.id}`}</code>
-          </a>
-          {r.id == 1 && (
-            <>
-              {' or '}
-              <a href={base} target="_blank">
-                <code>{base}</code>
-              </a>
-            </>
-          )}
-        </li>
-      ))
-    }
+    {regions.map((r) => (
+      <li>
+        {r.name}:{' '}
+        <a href={`${base}?RegionID=${r.id}`} target="_blank">
+          <code>{`${base}?RegionID=${r.id}`}</code>
+        </a>
+        {r.id == 1 && (
+          <>
+            {' or '}
+            <a href={base} target="_blank">
+              <code>{base}</code>
+            </a>
+          </>
+        )}
+      </li>
+    ))}
   </ul>
 </BlogPost>

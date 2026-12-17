@@ -50,79 +50,73 @@ const [y, m, d] = date.split('-').map((n) => +n);
   <main class="prose">
     <h1>{title}</h1>
     <p class="time">
-      <time datetime={date}
-        >{
-          new Date(y, m - 1, d).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })
-        }</time
-      >
+      <time datetime={date}>
+        {new Date(y, m - 1, d).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })}
+      </time>
     </p>
-    {
-      noindex && (
-        <p>
-          If you're a human seeing this, that's very interesting. This page is internal and was
-          marked to not be indexed by search engines.
-        </p>
-      )
-    }
+    {noindex && (
+      <p>
+        If you're a human seeing this, that's very interesting. This page is internal and was marked
+        to not be indexed by search engines.
+      </p>
+    )}
     <slot />
   </main>
-  {
-    currentSeries ? (
-      <nav>
-        {previousIndex != undefined && (
-          <a class="go layer" href={currentSeries[previousIndex]}>
-            <svg width="16" height="16" viewBox="0 0 24 24">
-              <path
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>{' '}
-            Previous
-          </a>
-        )}
-        <span>
-          Part {currentIndex! + 1} of {currentLength}
-        </span>
-        {nextIndex != undefined && (
-          <a class="go layer" href={currentSeries[nextIndex]}>
-            Next{' '}
-            <svg width="16" height="16" viewBox="0 0 24 24">
-              <path
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </a>
-        )}
-      </nav>
-    ) : (
-      <a class="go layer" href="/">
-        <svg width="16" height="16" viewBox="0 0 24 24">
-          <path
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M21 18 11 18 11 5.5l-4.5 4.5m4.5-4.5 4.5 4.5"
-          />
-        </svg>{' '}
-        More posts
-      </a>
-    )
-  }
+  {currentSeries ? (
+    <nav>
+      {previousIndex != undefined && (
+        <a class="go layer" href={currentSeries[previousIndex]}>
+          <svg width="16" height="16" viewBox="0 0 24 24">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>{' '}
+          Previous
+        </a>
+      )}
+      <span>
+        Part {currentIndex! + 1} of {currentLength}
+      </span>
+      {nextIndex != undefined && (
+        <a class="go layer" href={currentSeries[nextIndex]}>
+          Next{' '}
+          <svg width="16" height="16" viewBox="0 0 24 24">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </a>
+      )}
+    </nav>
+  ) : (
+    <a class="go layer" href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 18 11 18 11 5.5l-4.5 4.5m4.5-4.5 4.5 4.5"
+        />
+      </svg>{' '}
+      More posts
+    </a>
+  )}
 </Base>
 
 <style>

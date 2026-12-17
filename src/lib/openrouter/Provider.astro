@@ -21,31 +21,29 @@ if (dialog) {
 const invoker = { commandfor: dialogId(of), command: 'show-modal' };
 ---
 
-{
-  dialog ? (
-    <button
-      type="button"
-      class="provider layer"
-      style={`--bg: ${bg}; --fg: ${fg}`}
-      data-provider={of}
-      title={plainSummary(of)}
-      aria-haspopup="dialog"
-      {...invoker}
-    >
-      <svg viewBox={icon.viewBox} aria-hidden="true">
-        <path d={icon.d} fill="currentColor" />
-      </svg>
-      {name}
-    </button>
-  ) : (
-    <a class="provider layer not-prose" href={website} style={`--bg: ${bg}; --fg: ${fg}`}>
-      <svg viewBox={icon.viewBox} aria-hidden="true">
-        <path d={icon.d} fill="currentColor" />
-      </svg>
-      {name}
-    </a>
-  )
-}
+{dialog ? (
+  <button
+    type="button"
+    class="provider layer"
+    style={`--bg: ${bg}; --fg: ${fg}`}
+    data-provider={of}
+    title={plainSummary(of)}
+    aria-haspopup="dialog"
+    {...invoker}
+  >
+    <svg viewBox={icon.viewBox} aria-hidden="true">
+      <path d={icon.d} fill="currentColor" />
+    </svg>
+    {name}
+  </button>
+) : (
+  <a class="provider layer not-prose" href={website} style={`--bg: ${bg}; --fg: ${fg}`}>
+    <svg viewBox={icon.viewBox} aria-hidden="true">
+      <path d={icon.d} fill="currentColor" />
+    </svg>
+    {name}
+  </a>
+)}
 
 <style>
   .provider {

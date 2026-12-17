@@ -11,7 +11,6 @@ export const date = '2025-01-19';
 
 <BlogPost {date} {title} {bg}>
   <p>I think I invented the term "reasoning tax". Let me explain.</p>
-
   <h2>Context</h2>
   <p>
     OpenAI introduced o1 in September 2024, which instantly became the best LLM. Since it was
@@ -26,13 +25,11 @@ export const date = '2025-01-19';
       which are reasoning models from Qwen, DeepSeek, and OpenAI.
     </em>
   </p>
-
   <h2>The data</h2>
   <p>
     8B models: are an outlier. Only one provider on OpenRouter (NovitaAI) is hosting R1 8B, and they
-    host it at $0.04/0.04. This is{' '}
-    <em>less</em> than their price for standard Llama 3.1 8B, $0.05/0.05. The only explanation I have
-    is that R1 8B is in less demand.
+    host it at $0.04/0.04. This is <em>less</em> than their price for standard Llama 3.1 8B,
+    $0.05/0.05. The only explanation I have is that R1 8B is in less demand.
   </p>
   <p>
     32B models: DeepInfra is the cheapest host for all 32B models. Yet they host QwQ 32B and R1 32B
@@ -111,7 +108,6 @@ export const date = '2025-01-19';
     And finally, closed models: are worse. If you assume o1 is based on 4o and o3-mini is based on
     4o-mini, OpenAI has a 6x (o1) to 7.33x (o3-mini) reasoning tax.
   </p>
-
   <h2>Why?</h2>
   <p>
     These prices seem a bit counterintuitive since reasoning models take more time to reason anyway.

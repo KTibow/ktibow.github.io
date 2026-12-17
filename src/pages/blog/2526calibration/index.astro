@@ -18,34 +18,33 @@ export const date = '2026-06-19';
   </ul>
   <hr />
   <p>
-    Last summer, I got bored with my app Tangent and annoyed with its users, and decided to <a
-      href="/blog/tangentcomputer/">redesign it as a "computer"</a
-    >. But I wanted to abandon it halfway through because I realized that putting everything in one
-    tab makes tabbing into a <em>specific</em> part of Tangent really hard. I technically finished it
-    for Summer of Making's sake while I was much more interested in a different route: making each app
-    separate.
+    Last summer, I got bored with my app Tangent and annoyed with its users, and decided to{' '}
+    <a href="/blog/tangentcomputer/">redesign it as a "computer"</a>. But I wanted to abandon it
+    halfway through because I realized that putting everything in one tab makes tabbing into a{' '}
+    <em>specific</em> part of Tangent really hard. I technically finished it for Summer of Making's
+    sake while I was much more interested in a different route: making each app separate.
   </p>
   <p>
     Of course, there would be insane duplication if each app was truly separate. So I made a library
-    called Monoidentity to handle auth and storage. <strong>Auth</strong> was, as usual with my apps,
-    with StudentVue, although I wish I knew these things earlier:
+    called Monoidentity to handle auth and storage. <strong>Auth</strong> was, as usual with my
+    apps, with StudentVue, although I wish I knew these things earlier:
   </p>
   <ul>
     <li>
-      Since StudentVue works over CORS, you can call <code>GenerateAuthToken</code> on the client, then
-      send the token instead of the password to the server. More private.
+      Since StudentVue works over CORS, you can call <code>GenerateAuthToken</code> on the client,
+      then send the token instead of the password to the server. More private.
     </li>
     <li>
-      Since Chrome supports the <a href="https://devdocs.io/dom/credential_management_api"
-        >Credential Management API</a
-      >, you can load passwords with no user interaction, even if cookies are cleared.
+      Since Chrome supports the{' '}
+      <a href="https://devdocs.io/dom/credential_management_api">Credential Management API</a>, you
+      can load passwords with no user interaction, even if cookies are cleared.
     </li>
   </ul>
   <p>
-    <strong>Storage</strong> is a very powerful primitive if done right. The way Monoidentity did it,
-    apps got local storage + global reactivity + optional syncing with an R2 bucket. My note taking app
-    could literally do <code>{'bind:value={fs[path]}'}</code>. Syncing and debouncing got very
-    complicated very quickly though.
+    <strong>Storage</strong> is a very powerful primitive if done right. The way Monoidentity did
+    it, apps got local storage + global reactivity + optional syncing with an R2 bucket. My note
+    taking app could literally do <code>{'bind:value={fs[path]}'}</code>. Syncing and debouncing got
+    very complicated very quickly though.
   </p>
   <p>
     Some software is goal-shaped with very clear requirements, like "get these tests to pass" or
@@ -61,9 +60,9 @@ export const date = '2026-06-19';
     emulator was called <a href="https://github.com/trigonometry-app/cobblestone">Cobblestone</a>.
   </p>
   <p>
-    Things were mostly fine but felt off. A little was <a href="/blog/belonging/"
-      >the isolating effects of high school</a
-    > and <a href="/blog/theproblemwithlosing/">my (antisocial) adaptions</a>. Another part was the
+    Things were mostly fine but felt off. A little was{' '}
+    <a href="/blog/belonging/">the isolating effects of high school</a> and{' '}
+    <a href="/blog/theproblemwithlosing/">my (antisocial) adaptions</a>. Another part was the
     awkward dance of configuring and logging in each app - I tried to break Monoidentity down into
     its individual pieces to solve this, so apps like Cosine could just use the filesystem primitive
     and Secant could just use the identity verification, and I later tried unifying all apps into

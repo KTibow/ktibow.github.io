@@ -10,10 +10,14 @@ const domains = raw.trim().split('\n');
 
 <BlogPost {date} {title}>
   <p>
-    <a href="https://github.com/open-domains/register">open-domains/register</a> provides free subdomains.
-    Here's every registered domain as of writing:
+    <a href="https://github.com/open-domains/register">open-domains/register</a> provides free
+    subdomains. Here's every registered domain as of writing:
   </p>
   <ul>
-    {domains.map((d) => <li><a href={`https://${d}`}>{d}</a></li>)}
+    {domains.map((d) => (
+      <li>
+        <a href={`https://${d}`}>{d}</a>
+      </li>
+    ))}
   </ul>
 </BlogPost>

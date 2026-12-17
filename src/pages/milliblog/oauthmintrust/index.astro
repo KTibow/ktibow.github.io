@@ -7,12 +7,16 @@ export const date = '2025-09-13';
 
 <BlogPost {date} {title}>
   <p>If you model who's trusted with what in OAuth 1:</p>
-  <p><strong>Any environment</strong></p>
+  <p>
+    <strong>Any environment</strong>
+  </p>
   <ul>
     <li>Can safely transport a presigned OAuth 1 request</li>
     <li>Can safely forward traffic</li>
   </ul>
-  <p><strong>Only dev-trusted environments (server)</strong></p>
+  <p>
+    <strong>Only dev-trusted environments (server)</strong>
+  </p>
   <ul>
     <li>Can safely have an app secret</li>
     <li>
@@ -20,7 +24,9 @@ export const date = '2025-09-13';
       process to get auth for clientside use that can be started from the client) so doesn't)
     </li>
   </ul>
-  <p><strong>Only user-trusted environments (ideally just client)</strong></p>
+  <p>
+    <strong>Only user-trusted environments (ideally just client)</strong>
+  </p>
   <ul>
     <li>Can view API responses</li>
   </ul>
@@ -31,8 +37,8 @@ export const date = '2025-09-13';
     the request without being able to see the response because TLS is symmetric post-handshake.
   </p>
   <p>
-    However, you <em>can</em> sign a request on the server. You can just spin up a microservice dedicated
-    to signing requests. Remember, signed requests can be safely publicized.
+    However, you <em>can</em> sign a request on the server. You can just spin up a microservice
+    dedicated to signing requests. Remember, signed requests can be safely publicized.
   </p>
   <p>
     From there it's up to the client to send it from there. They could connect directly if CORS is

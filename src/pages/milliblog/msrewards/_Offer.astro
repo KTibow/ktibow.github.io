@@ -138,18 +138,15 @@ const dimmed = isPhysicalOnly || badSellers.has(seller);
 >
   <div class="left">
     <div class="dpk">
-      ${dpk.toFixed(3)}{' '}
-      <span class="per">/kPts</span>
+      ${dpk.toFixed(3)} <span class="per">/kPts</span>
     </div>
     <div class="chips">
-      {
-        tiers.map((t) => (
-          <span class="chip">
-            {cardName.replace(' Gift Card', '').replace(' eGift', '').replace(' Card eGift', '')} $
-            {t.dollars}
-          </span>
-        ))
-      }{' '}
+      {tiers.map((t) => (
+        <span class="chip">
+          {cardName.replace(' Gift Card', '').replace(' eGift', '').replace(' Card eGift', '')} $
+          {t.dollars}
+        </span>
+      ))}{' '}
       <span class="chip chip-coin">{_coin}</span>
     </div>
   </div>
@@ -158,21 +155,16 @@ const dimmed = isPhysicalOnly || badSellers.has(seller);
     {headline && <div class="headline">“{headline}”</div>}
 
     <div class="seller-line">
-      {
-        profileImage && !profileImage.includes('default_user') && (
-          <img class="seller-pic" src={profileImage} alt="" width={28} height={28} />
-        )
-      }{' '}
+      {profileImage && !profileImage.includes('default_user') && (
+        <img class="seller-pic" src={profileImage} alt="" width={28} height={28} />
+      )}{' '}
       <span class="seller-name">
-        {seller}{' '}
-        {sellerEmoji[seller] ? ` ${sellerEmoji[seller]}` : ''}{' '}
-        {badSellers.has(seller) ? ' [bad]' : ''}{' '}
-        {isPhysicalOnly ? ' [physical]' : ''}{' '}
+        {seller} {sellerEmoji[seller] ? ` ${sellerEmoji[seller]}` : ''}{' '}
+        {badSellers.has(seller) ? ' [bad]' : ''} {isPhysicalOnly ? ' [physical]' : ''}{' '}
         {!isOnline ? ' [offline]' : ''}
       </span>{' '}
       <span class:list={{ 'seller-stat': true, 'seller-stat-new': trades < 50 }}>
-        {trades.toLocaleString()}{' '}
-        {trades === 1 ? 'trade' : 'trades'}{' '}
+        {trades.toLocaleString()} {trades === 1 ? 'trade' : 'trades'}{' '}
         {profile && `(${trades30d} last mo.)`}
       </span>{' '}
       <span class="seller-stat">{rating?.slice(0, 3)}⭐</span>{' '}
@@ -182,10 +174,8 @@ const dimmed = isPhysicalOnly || badSellers.has(seller);
     {bio && <div class="bio">{bio}</div>}
 
     <div class="tags">
-      <span class="tag">{tz || '?'}</span>{' '}
-      {lang && <span class="tag">{lang}</span>}{' '}
+      <span class="tag">{tz || '?'}</span> {lang && <span class="tag">{lang}</span>}{' '}
       {profile && !phoneVerified && <span class="tag tag-nobio">no phone</span>}{' '}
-
       {hasImpersonator && <span class="tag tag-impers">impersonators</span>}{' '}
       {hasTelegram && <span class="tag tag-tg">Telegram</span>}{' '}
       {hasNoBio && <span class="tag tag-nobio">no bio</span>}

@@ -154,30 +154,25 @@ const uniqueSellers = new Set(entries.map((e) => e.seller));
 
 <BlogPost {title} {date}>
   <p class="stats">
-    {entries.length} listings · {uniqueSellers.size} sellers · {
-      new Date().toISOString().slice(0, 10)
-    }
+    {entries.length} listings · {uniqueSellers.size} sellers ·{' '}
+    {new Date().toISOString().slice(0, 10)}
   </p>
 
-  {
-    entries
-      .slice(0, 200)
-      .map((g) => (
-        <Offer
-          uuid={g.uuid}
-          cardName={g.cardName}
-          coin={g.coin}
-          dpk={g.dpk}
-          tiers={g.tiers}
-          seller={g.seller}
-          online={g.online}
-          trades={g.trades}
-          rating={g.rating}
-          headline={g.headline}
-          tradeUrl={g.tradeUrl}
-        />
-      ))
-  }
+  {entries.slice(0, 200).map((g) => (
+    <Offer
+      uuid={g.uuid}
+      cardName={g.cardName}
+      coin={g.coin}
+      dpk={g.dpk}
+      tiers={g.tiers}
+      seller={g.seller}
+      online={g.online}
+      trades={g.trades}
+      rating={g.rating}
+      headline={g.headline}
+      tradeUrl={g.tradeUrl}
+    />
+  ))}
 </BlogPost>
 
 <style>

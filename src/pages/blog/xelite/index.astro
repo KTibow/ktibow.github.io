@@ -35,8 +35,8 @@ export const date = '2025-04-19';
     <li>Some things aren't fully accelerated.</li>
   </ul>
   <p>
-    Right now, this is actually <em>less</em> feature support than my janky Surface Pro 7. Things are
-    rapidly getting implemented though - follow along at{' '}
+    Right now, this is actually <em>less</em> feature support than my janky Surface Pro 7. Things
+    are rapidly getting implemented though - follow along at{' '}
     <a href="https://bugs.launchpad.net/ubuntu-concept/+bug/2084191">bug 2084191</a>.
   </p>
 
@@ -52,20 +52,25 @@ export const date = '2025-04-19';
     </li>
     <li>Make sure all necessary packages are installed</li>
     <li>
-      Run <code
-        >cpp -nostdinc -I. -Iinclude -undef -x assembler-with-cpp
-        arch/arm64/boot/dts/qcom/x1e80100-lenovo-yoga-slim7x.dts &gt; usable.dts</code
-      >
+      Run{' '}
+      <code>
+        cpp -nostdinc -I. -Iinclude -undef -x assembler-with-cpp
+        arch/arm64/boot/dts/qcom/x1e80100-lenovo-yoga-slim7x.dts &gt; usable.dts
+      </code>
     </li>
-    <li>Run <code>dtc -I dts -O dtb -o compiled.dtb usable.dts</code></li>
     <li>
-      Back up your current device tree with <code
-        >sudo cp /boot/dtbs/6.14.0-15-generic/qcom/x1e80100-lenovo-yoga-slim7x.dtb
-        /boot/dtbs/6.14.0-15-generic/qcom/x1e80100-lenovo-yoga-slim7x.dtb.bak</code
-      >, and copy in the new one with{' '}
-      <code
-        >sudo cp ./compiled.dtb /boot/dtbs/6.14.0-15-generic/qcom/x1e80100-lenovo-yoga-slim7x.dtb</code
-      >
+      Run <code>dtc -I dts -O dtb -o compiled.dtb usable.dts</code>
+    </li>
+    <li>
+      Back up your current device tree with{' '}
+      <code>
+        sudo cp /boot/dtbs/6.14.0-15-generic/qcom/x1e80100-lenovo-yoga-slim7x.dtb
+        /boot/dtbs/6.14.0-15-generic/qcom/x1e80100-lenovo-yoga-slim7x.dtb.bak
+      </code>
+      , and copy in the new one with{' '}
+      <code>
+        sudo cp ./compiled.dtb /boot/dtbs/6.14.0-15-generic/qcom/x1e80100-lenovo-yoga-slim7x.dtb
+      </code>
     </li>
     <li>Reboot and there you go</li>
   </ul>

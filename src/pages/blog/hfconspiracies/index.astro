@@ -138,8 +138,8 @@ const piesByOrg = Object.fromEntries(orgNames.map((org) => [org, affiliationData
 <BlogPost {title} {date} {bg}>
   <p>
     Imagine this. You're scrolling X and you come across{' '}
-    <a href="https://x.com/kalomaze/status/1943843818887163989">a post by kalomaze</a>{' '}
-    quoting Sam Altman's delay of the OpenAI open source LLM.
+    <a href="https://x.com/kalomaze/status/1943843818887163989">a post by kalomaze</a> quoting Sam
+    Altman's delay of the OpenAI open source LLM.
   </p>
 
   <blockquote>
@@ -166,10 +166,9 @@ const piesByOrg = Object.fromEntries(orgNames.map((org) => [org, affiliationData
 
   <p>
     It piques your interest, so you investigate. You hop on{' '}
-    <a href="https://huggingface.co/openai">huggingface.co/openai</a> and click around until you find
-    someone in the mystery org. It's called "ft-hf-o-c", and you reply with a <a
-      href="https://huggingface.co/ft-hf-o-c">link to it</a
-    >, earning you a follow from kalomaze.
+    <a href="https://huggingface.co/openai">huggingface.co/openai</a> and click around until you
+    find someone in the mystery org. It's called "ft-hf-o-c", and you reply with a{' '}
+    <a href="https://huggingface.co/ft-hf-o-c">link to it</a>, earning you a follow from kalomaze.
   </p>
 
   <p>
@@ -182,25 +181,23 @@ const piesByOrg = Object.fromEntries(orgNames.map((org) => [org, affiliationData
 
   <table>
     <tbody>
-      {
-        Object.entries(orgs).map(([k, v]) => {
-          const descParts = [
-            'name' in v ? `"${v.name}"` : null,
-            'paidFor' in v ? `who's paid for ${v.paidFor}` : null,
-            v.traits ? `a ${v.traits}` : null,
-          ].filter(Boolean);
-          const membersCount = Object.values(users).filter((x) => x.orgs.includes(k)).length;
-          return (
-            <tr>
-              <td>
-                <a href={`https://huggingface.co/${k}`}>{k}</a>
-              </td>
-              <td>{descParts.join(', ')}</td>
-              <td>has {membersCount} members</td>
-            </tr>
-          );
-        })
-      }
+      {Object.entries(orgs).map(([k, v]) => {
+        const descParts = [
+          'name' in v ? `"${v.name}"` : null,
+          'paidFor' in v ? `who's paid for ${v.paidFor}` : null,
+          v.traits ? `a ${v.traits}` : null,
+        ].filter(Boolean);
+        const membersCount = Object.values(users).filter((x) => x.orgs.includes(k)).length;
+        return (
+          <tr>
+            <td>
+              <a href={`https://huggingface.co/${k}`}>{k}</a>
+            </td>
+            <td>{descParts.join(', ')}</td>
+            <td>has {membersCount} members</td>
+          </tr>
+        );
+      })}
     </tbody>
   </table>
 
@@ -210,22 +207,20 @@ const piesByOrg = Object.fromEntries(orgNames.map((org) => [org, affiliationData
     <tbody>
       <tr>
         <td></td>
-        {orgNames.map((orgName) => <td>{orgName}</td>)}
+        {orgNames.map((orgName) => (
+          <td>{orgName}</td>
+        ))}
       </tr>
-      {
-        orgNames.map((orgA, i) => (
-          <tr>
-            <td>{orgA}</td>
-            {coOccurrenceMatrix[i].map((value) => {
-              const redColor = value * 1.5;
-              const bg = `rgb(255 0 0 / ${redColor})`;
-              return (
-                <td style={`background-color: ${bg}`}>{value !== 0 ? value.toFixed(2) : ''}</td>
-              );
-            })}
-          </tr>
-        ))
-      }
+      {orgNames.map((orgA, i) => (
+        <tr>
+          <td>{orgA}</td>
+          {coOccurrenceMatrix[i].map((value) => {
+            const redColor = value * 1.5;
+            const bg = `rgb(255 0 0 / ${redColor})`;
+            return <td style={`background-color: ${bg}`}>{value !== 0 ? value.toFixed(2) : ''}</td>;
+          })}
+        </tr>
+      ))}
     </tbody>
   </table>
 
@@ -238,20 +233,16 @@ const piesByOrg = Object.fromEntries(orgNames.map((org) => [org, affiliationData
   </p>
 
   <select id="org-select">
-    {
-      orgNames.map((org, idx) => (
-        <option value={org} selected={idx == 0}>
-          {org}
-        </option>
-      ))
-    }
+    {orgNames.map((org, idx) => (
+      <option value={org} selected={idx == 0}>
+        {org}
+      </option>
+    ))}
   </select>
 
-  {
-    orgNames.map((org, idx) => (
-      <PieChart id={`pie-${org}`} hidden={idx != 0} data={piesByOrg[org]} />
-    ))
-  }
+  {orgNames.map((org, idx) => (
+    <PieChart id={`pie-${org}`} hidden={idx != 0} data={piesByOrg[org]} />
+  ))}
 
   <script>
     const select = document.getElementById('org-select') as unknown as HTMLSelectElement;
@@ -270,60 +261,65 @@ const piesByOrg = Object.fromEntries(orgNames.map((org) => [org, affiliationData
   <p>Okay, that's enough to speculate.</p>
 
   <p>
-    <strong>ft-hf-o-c.</strong> The likely home of the open weights model, might stand for Fine-Tuning
-    Hugging Face OpenAI Community. "yofo" might be a nod to You Only Look Once (itself a nod to You Only
-    Live Once)... perhaps, given the "ft" earlier, You Only Finetune Once? Very interesting, and very
-    speculable on.
-  </p>
-
-  <p><strong>llhf.</strong> This is simple: Llama Hugging Face.</p>
-
-  <p>
-    <strong>sllhf.</strong>{' '}
-    {`{Small, Scaling, Specialized} Llama Hugging Face`} could all work. Once contained Llama 405B.
+    <strong>ft-hf-o-c.</strong> The likely home of the open weights model, might stand for
+    Fine-Tuning Hugging Face OpenAI Community. "yofo" might be a nod to You Only Look Once (itself a
+    nod to You Only Live Once)... perhaps, given the "ft" earlier, You Only Finetune Once? Very
+    interesting, and very speculable on.
   </p>
 
   <p>
-    <strong>blhf.</strong> Honestly, no idea on this one (aside from the Llama and Hugging Face parts).
+    <strong>llhf.</strong> This is simple: Llama Hugging Face.
   </p>
 
   <p>
-    <strong>nltpt.</strong> This one's unclear. It could be Next Llama Transformer Pretrain Team or Next
-    Llama Training PyTorch. It used to host Llama 3B.
+    <strong>sllhf.</strong> {`{Small, Scaling, Specialized} Llama Hugging Face`} could all work.
+    Once contained Llama 405B.
   </p>
 
   <p>
-    <strong>hsramall.</strong> Had to laugh once I saw this one decoded: Llama backwards is "amall". Not
-    sure about the hsr/rsh part though. It once hosted placeholders for Llama 3.
+    <strong>blhf.</strong> Honestly, no idea on this one (aside from the Llama and Hugging Face
+    parts).
   </p>
 
   <p>
-    <strong>ll-re.</strong> Boring backronym is Llama Research and Engineering, funner one is Llama Lab:
-    Research Edition.
+    <strong>nltpt.</strong> This one's unclear. It could be Next Llama Transformer Pretrain Team or
+    Next Llama Training PyTorch. It used to host Llama 3B.
   </p>
 
   <p>
-    <strong>lbhf.</strong> This one is just made of Meta and Hugging Face, and likely stands for Llama
-    Builders Hugging Face.
+    <strong>hsramall.</strong> Had to laugh once I saw this one decoded: Llama backwards is "amall".
+    Not sure about the hsr/rsh part though. It once hosted placeholders for Llama 3.
   </p>
 
   <p>
-    <strong>yet-another-org-whynot/"yorgllre".</strong> This is a more interesting and larger continuation
-    of <a href="https://huggingface.co/yet-another-org">yet-another-org/"yorg"</a>. The friendly
-    name might stand for "Yet another org Llama Research Edition".
+    <strong>ll-re.</strong> Boring backronym is Llama Research and Engineering, funner one is Llama
+    Lab: Research Edition.
   </p>
 
   <p>
-    <strong>gg-hf-gm and gg-hf-g.</strong> The difference is unclear. Both could be Google Hugging Face
-    Gemma or Google Hugging Face Gemini. Only one that once had models was gg-hf-gm, with a N series Gemma
-    model.
+    <strong>lbhf.</strong> This one is just made of Meta and Hugging Face, and likely stands for
+    Llama Builders Hugging Face.
   </p>
 
-  <p><strong>gg-tt.</strong> Maybe Google Transformer Toolkit? Or perhaps Google Testing Team?</p>
+  <p>
+    <strong>yet-another-org-whynot/"yorgllre".</strong> This is a more interesting and larger
+    continuation of <a href="https://huggingface.co/yet-another-org">yet-another-org/"yorg"</a>. The
+    friendly name might stand for "Yet another org Llama Research Edition".
+  </p>
 
   <p>
-    <strong>gv-hf.</strong> LLMs say this starts with Google Vertex, but it's more likely Google Vision:
-    they hosted Paligemma and OWL-ViT models.
+    <strong>gg-hf-gm and gg-hf-g.</strong> The difference is unclear. Both could be Google Hugging
+    Face Gemma or Google Hugging Face Gemini. Only one that once had models was gg-hf-gm, with a N
+    series Gemma model.
+  </p>
+
+  <p>
+    <strong>gg-tt.</strong> Maybe Google Transformer Toolkit? Or perhaps Google Testing Team?
+  </p>
+
+  <p>
+    <strong>gv-hf.</strong> LLMs say this starts with Google Vertex, but it's more likely Google
+    Vision: they hosted Paligemma and OWL-ViT models.
   </p>
 
   <p>

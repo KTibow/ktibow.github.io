@@ -11,10 +11,11 @@ export const date = '2025-12-17';
   <p>
     These days everyone is making their own API format for AI IO. OpenAI Chat Completions, OpenAI
     Responses, Anthropic Messages, Google Generate Content, Google Interactions, etc. Everything has
-    to support more use cases. Some even <a
-      href="https://www.reddit.com/r/homeassistant/comments/1ibwney/comment/m9o4tab/"
-      >want to add WebSockets to the mix</a
-    >. But all of these are overly complicated, bloating packet sizes (like 521 kB for 2k tokens!)
+    to support more use cases. Some even{' '}
+    <a href="https://www.reddit.com/r/homeassistant/comments/1ibwney/comment/m9o4tab/">
+      want to add WebSockets to the mix
+    </a>
+    . But all of these are overly complicated, bloating packet sizes (like 521 kB for 2k tokens!)
     and confusing developers. This is a proposal for a saner format.{' '}
     <em>It's not an exact schema (yet).</em>
   </p>
@@ -89,17 +90,17 @@ export const date = '2025-12-17';
     </li>
   </ul>
   <p>
-    <em
-      >* Servers will be able to send invalid bytes in the middle of strings to prevent attacks
-      where you can infer a response by looking at the size of its responses's packets.</em
-    >
+    <em>
+      * Servers will be able to send invalid bytes in the middle of strings to prevent attacks where
+      you can infer a response by looking at the size of its responses's packets.
+    </em>
   </p>
   <p>
     We also send reasoning <strong>inside of assistant messages</strong>. This forces all reasoning
     to be represented as strings, making it much harder to mishandle it. It also means there's no
     need for "enable/disable reasoning" switches - most clients will render Markdown and/or use an
-    SDK that handles this for them. As for structure: plain text is plain text, <code>summary:</code
-    > is user facing only, and <code>encrypted:</code> is model facing only.
+    SDK that handles this for them. As for structure: plain text is plain text,{' '}
+    <code>summary:</code> is user facing only, and <code>encrypted:</code> is model facing only.
   </p>
   <p>
     And like with user content, assistant content can contain references to images or other content.

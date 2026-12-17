@@ -9,9 +9,8 @@ export const date = '2025-12-14';
 
 <BlogPost {date} {title} {bg}>
   <p>
-    As a <a href="/m3-svelte/">component library</a> developer,{' '}
-    <code>@mixin</code>{' '}
-    from the <a href="https://drafts.csswg.org/css-mixins-1/">Functions and Mixins Module</a> has quickly
+    As a <a href="/m3-svelte/">component library</a> developer, <code>@mixin</code> from the{' '}
+    <a href="https://drafts.csswg.org/css-mixins-1/">Functions and Mixins Module</a> has quickly
     become one of my favorite parts of CSS. Even though I have to{' '}
     <a href="https://www.npmjs.com/package/vite-plugin-functions-mixins">polyfill it</a>, mixins
     solve so many of the problems with classes+variables:
@@ -24,9 +23,8 @@ export const date = '2025-12-14';
     <li>
       Classes can't be toggled from CSS. I literally can't do "shrink the label when the input is
       active" - I have to either copy the class's contents in (and hope I remember to update it) or
-      use something arbitrary like CSS Modules that doesn't work well with Svelte. Mixins can be <code
-        >@apply</code
-      >d at any time!
+      use something arbitrary like CSS Modules that doesn't work well with Svelte. Mixins can be{' '}
+      <code>@apply</code>d at any time!
     </li>
     <li>
       You can't customize with pure classes because their styles are sometimes inlined, so you have
@@ -68,16 +66,24 @@ export const date = '2025-12-14';
     </thead>
     <tbody>
       <tr>
-        <td><code>@value</code></td>
+        <td>
+          <code>@value</code>
+        </td>
         <td>CSS variables</td>
       </tr>
       <tr>
         <td>Composition</td>
-        <td><code>@apply</code></td>
+        <td>
+          <code>@apply</code>
+        </td>
       </tr>
       <tr>
-        <td><code>from</code></td>
-        <td><code>@import</code></td>
+        <td>
+          <code>from</code>
+        </td>
+        <td>
+          <code>@import</code>
+        </td>
       </tr>
       <tr>
         <td>Defining a class</td>
@@ -86,12 +92,12 @@ export const date = '2025-12-14';
     </tbody>
   </table>
   <p>
-    However: my polyfill can't transform dynamic access like <code
-      >size="--m3-button-large" color="--m3-primary"</code
-    >, and even once mixins are widely supported, the ecosystem won't be able to tree shake dynamic
-    access. We need a <code>.mixin.css</code> or something that you can import just what you need from,
-    so unused mixins can be eliminated - or more generically, we need support for granular imports from
-    a CSS file.
+    However: my polyfill can't transform dynamic access like{' '}
+    <code>size="--m3-button-large" color="--m3-primary"</code>, and even once mixins are widely
+    supported, the ecosystem won't be able to tree shake dynamic access. We need a{' '}
+    <code>.mixin.css</code> or something that you can import just what you need from, so unused
+    mixins can be eliminated - or more generically, we need support for granular imports from a CSS
+    file.
   </p>
   <p>
     We would also need syntax. For example, Svelte would need something like{' '}

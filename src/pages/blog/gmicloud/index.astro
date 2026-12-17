@@ -11,54 +11,51 @@ export const date = '2026-11-25';
 
 <BlogPost {title} {date}>
   <p>
-    OpenRouter <a
-      href="https://web.archive.org/web/20261121184629/https://openrouter.ai/provider/gmicloud"
-      >disabled all GMI Cloud endpoints</a
-    > on November 20, after GMI Cloud told it an attacker had searched a system holding about three days
-    of request content "for credentials in prompts". A security researcher's planted AWS keys, sent to
-    GMI Cloud on October 21, 22, 27 and 28, were later used to try to create new users and keys. <a
-      href="https://www.gmicloud.ai/en/blog/security-incident-affecting-gmi-cloud-endpoints-on-openrouter"
-      >GMI Cloud's own notice</a
-    > puts the exposure window at October 18 to November 18, and says it has now stopped logging prompts
-    and responses.
+    OpenRouter{' '}
+    <a href="https://web.archive.org/web/20261121184629/https://openrouter.ai/provider/gmicloud">
+      disabled all GMI Cloud endpoints
+    </a>{' '}
+    on November 20, after GMI Cloud told it an attacker had searched a system holding about three
+    days of request content "for credentials in prompts". A security researcher's planted AWS keys,
+    sent to GMI Cloud on October 21, 22, 27 and 28, were later used to try to create new users and
+    keys.{' '}
+    <a href="https://www.gmicloud.ai/en/blog/security-incident-affecting-gmi-cloud-endpoints-on-openrouter">
+      GMI Cloud's own notice
+    </a>{' '}
+    puts the exposure window at October 18 to November 18, and says it has now stopped logging
+    prompts and responses.
   </p>
   <UsageChart of="gmicloud" title="GMI Cloud's daily tokens on OpenRouter" />
   <p>
     There's more than the breach. GMI Cloud markets itself as hosting models on its own
     infrastructure, yet in its TOS it self-identifies as a pure router:
   </p>
-  <ClickableQuote
-    href="https://web.archive.org/web/20261121185243/https://www.gmicloud.ai/en/legal/console-terms-of-service"
-  >
+  <ClickableQuote href="https://web.archive.org/web/20261121185243/https://www.gmicloud.ai/en/legal/console-terms-of-service">
     <p>
-      Company operates a <mark>large language model aggregator</mark> where users may use its website
-      [...] to <mark>access third-party application programming interfaces</mark> ("APIs") to use a variety
-      of generative artificial intelligence models (section 1.1)
+      Company operates a <mark>large language model aggregator</mark> where users may use its
+      website [...] to <mark>access third-party application programming interfaces</mark> ("APIs")
+      to use a variety of generative artificial intelligence models (section 1.1)
     </p>
   </ClickableQuote>
-  <ClickableQuote
-    href="https://web.archive.org/web/20261121185243/https://www.gmicloud.ai/en/legal/console-terms-of-service"
-  >
+  <ClickableQuote href="https://web.archive.org/web/20261121185243/https://www.gmicloud.ai/en/legal/console-terms-of-service">
     <p>
-      The parties acknowledge and agree that Company <mark
-        >acts solely as a technical intermediary</mark
-      > that enables Client's access to third-party APIs and AI Models via the Site and provides billing,
-      routing and account management functions in connection with such access, and: (a) <mark
-        >does not provide or operate any APIs, AI Models</mark
-      >, or other Vendor Products accessible during the Service (section 1.3)
+      The parties acknowledge and agree that Company{' '}
+      <mark>acts solely as a technical intermediary</mark> that enables Client's access to
+      third-party APIs and AI Models via the Site and provides billing, routing and account
+      management functions in connection with such access, and: (a){' '}
+      <mark>does not provide or operate any APIs, AI Models</mark>, or other Vendor Products
+      accessible during the Service (section 1.3)
     </p>
   </ClickableQuote>
   <p>
     There are hints of choice and sovereignty elsewhere, but they're dead ends. Like this quote from
     the MaaS Data Processing Addendum:
   </p>
-  <ClickableQuote
-    href="https://trust.gmicloud.ai/resources?s=khd9h595ulrfn3hbydlmx8&name=gmi-cloud-maa-s-data-processing-addendum"
-  >
+  <ClickableQuote href="https://trust.gmicloud.ai/resources?s=khd9h595ulrfn3hbydlmx8&name=gmi-cloud-maa-s-data-processing-addendum">
     <p>
       GMI makes no representation regarding Third Party Model Provider's retention, location, or
-      data-use practices; <mark>Customer is responsible for selecting routes</mark> appropriate to its
-      requirements. (section 3.1)
+      data-use practices; <mark>Customer is responsible for selecting routes</mark> appropriate to
+      its requirements. (section 3.1)
     </p>
   </ClickableQuote>
   <p>
@@ -69,26 +66,25 @@ export const date = '2026-11-25';
   <p>Or this copy on their MaaS landing page:</p>
   <ClickableQuote href="https://archive.is/VDhLU">
     <p>
-      <mark>Not Just An API Router.</mark> [...] When the models are fully hosted and operated by GMI,
-      AI builders can focus on their core value proposition and products. [...] <mark
-        >GMI hosts and operates critical models on its own datacenter infrastructure</mark
-      >, ensuring consistent performance that routing-only platforms cannot guarantee.
+      <mark>Not Just An API Router.</mark> [...] When the models are fully hosted and operated by
+      GMI, AI builders can focus on their core value proposition and products. [...]{' '}
+      <mark>GMI hosts and operates critical models on its own datacenter infrastructure</mark>,
+      ensuring consistent performance that routing-only platforms cannot guarantee.
     </p>
   </ClickableQuote>
   <p>Remember how their TOS says otherwise?</p>
   <p>
-    You can't get clarification either - despite emailing <code>support@gmicloud.ai</code>, <code
-      >sales@gmicloud.ai</code
-    >, <code>louisa.g@gmicloud.ai</code>, and going to their Discord, GMI Cloud has been completely
-    unresponsive.
+    You can't get clarification either - despite emailing <code>support@gmicloud.ai</code>,{' '}
+    <code>sales@gmicloud.ai</code>, <code>louisa.g@gmicloud.ai</code>, and going to their Discord,
+    GMI Cloud has been completely unresponsive.
   </p>
 
   <h2>Disclosures</h2>
   <p>
     While a grant from OpenRouter helped with the research here and I work for an employer who would
-    prefer to go unnamed, <strong
-      >this post does not represent or reflect anyone else's opinion</strong
-    > - it is simply research I am publishing.
+    prefer to go unnamed,{' '}
+    <strong>this post does not represent or reflect anyone else's opinion</strong> - it is simply
+    research I am publishing.
   </p>
   <ProviderDialogs />
 </BlogPost>

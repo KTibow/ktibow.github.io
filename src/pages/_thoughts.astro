@@ -28,33 +28,31 @@ const thoughtsByYear = Object.groupBy(
 );
 ---
 
-{
-  Object.keys(thoughtsByYear)
-    .reverse()
-    .map((year) => (
-      <>
-        <h2>Thoughts from {year}</h2>
-        <section>
-          {thoughtsByYear[year]!.map((thought) =>
-            'url' in thought ? (
-              <a
-                class:list={['layer', { milliblog: 'isMilliblog' in thought }]}
-                href={thought.url}
-                style={`--length:${thought.length}`}
-              >
-                {thought.title}
-              </a>
-            ) : (
-              <p>
-                <span>{thought.title}</span>{' '}
-                <time datetime={thought.date.toISOString()}>{formatDate(thought.date)}</time>
-              </p>
-            ),
-          )}
-        </section>
-      </>
-    ))
-}
+{Object.keys(thoughtsByYear)
+  .reverse()
+  .map((year) => (
+    <>
+      <h2>Thoughts from {year}</h2>
+      <section>
+        {thoughtsByYear[year]!.map((thought) =>
+          'url' in thought ? (
+            <a
+              class:list={['layer', { milliblog: 'isMilliblog' in thought }]}
+              href={thought.url}
+              style={`--length:${thought.length}`}
+            >
+              {thought.title}
+            </a>
+          ) : (
+            <p>
+              <span>{thought.title}</span>{' '}
+              <time datetime={thought.date.toISOString()}>{formatDate(thought.date)}</time>
+            </p>
+          ),
+        )}
+      </section>
+    </>
+  ))}
 <script>
   import { formatDate } from './_date';
   for (const time of document.querySelectorAll('time')) {

@@ -12,8 +12,8 @@ export const date = '2026-06-13';
     This January, I made an app called <a href="https://github.com/KTibow/dailybugs">Daily Bugs</a>.
     Simple idea: run code review on all changes pushed after the fact (at 6PM daily), so you're
     never waiting for AI to finish reviewing your code. It's great for projects you're coding by
-    hand where typos are easy to make. And it replaced <a href="https://detail.dev/">Detail</a> (an app
-    with a short free tier and no support for Svelte) for me.
+    hand where typos are easy to make. And it replaced <a href="https://detail.dev/">Detail</a> (an
+    app with a short free tier and no support for Svelte) for me.
   </p>
   <p>
     But I built Daily Bugs to work with Hack Club AI, a service that caps your daily usage, bans
@@ -25,11 +25,12 @@ export const date = '2026-06-13';
   <p>
     I wondered if I could salvage Daily Bugs somehow for a while. But it would be hard and possibly
     expensive to use Fly machines or Cloudflare containers, in comparison to a completely free
-    primitive: GitHub Actions. Let me walk you through my new personal setup at <a
-      href="https://github.com/KTibow/KTibow">KTibow/KTibow</a
-    >.
+    primitive: GitHub Actions. Let me walk you through my new personal setup at{' '}
+    <a href="https://github.com/KTibow/KTibow">KTibow/KTibow</a>.
   </p>
-  <p><code>.pi/models.json</code></p>
+  <p>
+    <code>.pi/models.json</code>
+  </p>
   <Snippet
     code={`{
   "providers": {
@@ -59,7 +60,9 @@ export const date = '2026-06-13';
 }`}
     language="json"
   />
-  <p><code>.pi/settings.json</code></p>
+  <p>
+    <code>.pi/settings.json</code>
+  </p>
   <Snippet
     code={`{
   "defaultProvider": "palantir",
@@ -82,7 +85,9 @@ export const date = '2026-06-13';
     things. As for inference I'm using Palantir AIP, but anything else - Google's free tier, some
     cheap pay per token OpenRouter models, your ChatGPT subscription - works too.
   </p>
-  <p><code>.github/workflows/run-agent.yaml</code></p>
+  <p>
+    <code>.github/workflows/run-agent.yaml</code>
+  </p>
   <Snippet
     code={`name: Run Agent
 
@@ -139,11 +144,13 @@ jobs:
     language="yaml"
   />
   <p>
-    This is the general purpose agent runner. I'm running Pi with a GitHub App <a
-      href="https://github.com/settings/apps">(make one here)</a
-    > so it can make comments or issues that notify me, but any prompt is technically also accepted.
+    This is the general purpose agent runner. I'm running Pi with a GitHub App{' '}
+    <a href="https://github.com/settings/apps">(make one here)</a> so it can make comments or issues
+    that notify me, but any prompt is technically also accepted.
   </p>
-  <p><code>.github/workflows/qa.yaml</code></p>
+  <p>
+    <code>.github/workflows/qa.yaml</code>
+  </p>
   <Snippet
     code={`name: QA
 
@@ -244,7 +251,9 @@ jobs:
     a new agent that's entirely responsible for cloning the repo, viewing the diff, and leaving the
     comments.
   </p>
-  <p><code>.github/workflows/qa-repo.yaml</code></p>
+  <p>
+    <code>.github/workflows/qa-repo.yaml</code>
+  </p>
   <Snippet
     code={`name: QA Repo
 

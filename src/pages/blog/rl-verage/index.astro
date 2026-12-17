@@ -40,17 +40,19 @@ export const date = '2026-05-23';
     <p>Yes</p>
   </blockquote>
   <p>
-    That's info about the RL environment I used in the background image. <a
-      href="https://github.com/PufferAI/PufferLib">PufferLib</a
-    > has many envs like it (albeit they're trying to <abbr
+    That's info about the RL environment I used in the background image.{' '}
+    <a href="https://github.com/PufferAI/PufferLib">PufferLib</a> has many envs like it (albeit
+    they're trying to{' '}
+    <abbr
       title={`"we do need to move some of the simpler ones tbh. Need more of the complex ones we've merged in front and center" - Joseph Suarez`}
-      >feature easy envs less</abbr
-    >), and for good reason - being able to turn "whether or not I hit the star" to "I always hit
-    the star" is important. But what happens when you make an env with no objectively correct
-    solution? What happens when you try to make an environment where the agent is a Roomba, the
-    world is a dirty floor, and the reward is coverage? Well, unfortunately and similarly to my <a
-      href="/blog/slamffusion/">diffusion SLAM</a
-    > efforts, things went wrong for me.
+    >
+      feature easy envs less
+    </abbr>
+    ), and for good reason - being able to turn "whether or not I hit the star" to "I always hit the
+    star" is important. But what happens when you make an env with no objectively correct solution?
+    What happens when you try to make an environment where the agent is a Roomba, the world is a
+    dirty floor, and the reward is coverage? Well, unfortunately and similarly to my{' '}
+    <a href="/blog/slamffusion/">diffusion SLAM</a> efforts, things went wrong for me.
   </p>
   <div class="images">
     <CaptionedImage {...circular} alt="Going in a circle" view="dark" />
@@ -74,8 +76,8 @@ export const date = '2026-05-23';
   <p>
     But then I couldn't get the second simplest case to work, where it had discrete inputs (what the
     optimal algorithm would do) and outputs (what it does) on a continuous surface, and just needed
-    to mimic the optimal algorithm. It just went off course because nothing <em>immediately</em> stopped
-    it from that. From an old journal:
+    to mimic the optimal algorithm. It just went off course because nothing <em>immediately</em>{' '}
+    stopped it from that. From an old journal:
   </p>
   <blockquote>
     <p>I’m truly perplexed. A manual algorithm simple as</p>
