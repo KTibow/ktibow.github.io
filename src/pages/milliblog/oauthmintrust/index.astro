@@ -33,8 +33,9 @@ export const date = '2025-09-13';
   <p>
     it's clear that it's designed for server-side applications. You can't fire off a clientside auth
     request since you can't sign requests from the client, you can't do it with a server without
-    trusting the server with your responses, and you can't make a traffic forwarder that can sign
-    the request without being able to see the response because TLS is symmetric post-handshake.
+    trusting the server with your responses, and a traffic forwarder that signs the request without
+    seeing the response would need the client to hand it half of the TLS session's keys, which is
+    possible but painful.
   </p>
   <p>
     However, you <em>can</em> sign a request on the server. You can just spin up a microservice
