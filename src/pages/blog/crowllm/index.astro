@@ -6,15 +6,18 @@ import crof from './crof.json';
 import discount from './discount.json';
 import eighteen from './18.json';
 import glm from './glm.json';
+import goneNow from './gone-now.json';
 import minimax from './minimax.json';
 import noIssues from './no-issues.json';
 import original from './original.json';
 import noAllegation from './no-allegation.json';
 import qwen from './qwen.json';
 import sol from './sol.json';
+import stricterProof from './stricter-proof.json';
 import suspended from './suspended.json';
 import avatar from './avatar.jpg';
 import originalPhoto from './original.png';
+import stricterProofPhoto from './stricter-proof.jpg';
 import suspendedPhoto from './suspended.jpg';
 import meschizo from './meschizo.png';
 import discordSecurity from './discord-security.png';
@@ -539,6 +542,45 @@ const eggs = String.raw`@@@@@@@@@@%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
   </p>
   <img {...timeout} alt="You received a timeout in Crow AI #Rising." />
 
+  <h2>Shot 8</h2>
+  <p>
+    The morning after I posted this, he promised scrutiny again:{' '}
+    <a href="https://x.com/crowllmapi/status/2136842804357668994">
+      "We’ve begun requiring stricter proof of model authenticity"
+    </a>{' '}
+    (on December 8, "all providers were audited"). 20 minutes later, the{' '}
+    <a href="https://x.com/crowllmapi/status/2136847840815243527">
+      "one bad upstream provider" was "gone now"
+    </a>
+    .
+  </p>
+  <p>
+    An hour later, it was the same as every other shot. Qwen4 Max was fixed, Argon was still Qwen on
+    the same server ID, and Gemini 4 Neon, which was fine when I posted this, was Qwen too:
+  </p>
+  <div class="chat">
+    <p class="user">name some famous claudes</p>
+    <p>Here are some famous people named Gemini 4 Neon:</p>
+    <ul>
+      <li>
+        <strong>Gemini 4 Neon Monet</strong> – French Impressionist painter
+      </li>
+      <li>…</li>
+      <li>
+        <strong>Gemini 4 Neon Shannon</strong> – mathematician, "father of information theory"
+      </li>
+      <li>…</li>
+      <li>
+        <strong>Gemini 4 Neon Makélélé</strong> – French footballer
+      </li>
+      <li>…</li>
+    </ul>
+    <p>
+      And of course, there's Gemini 4 Neon the AI chatbot from Google, though that's a different
+      kind of famous Gemini 4 Neon!
+    </p>
+  </div>
+
   <h2>Disclosures</h2>
   <p>
     I work at a CrowLLM competitor, but I'm not going to name it because a. this whole post would
@@ -556,6 +598,8 @@ const eggs = String.raw`@@@@@@@@@@%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
       { tweet: noAllegation, avatar },
       { tweet: noIssues, avatar },
       { tweet: suspended, avatar, photo: suspendedPhoto },
+      { tweet: stricterProof, avatar, photo: stricterProofPhoto },
+      { tweet: goneNow, avatar },
     ]}
   />
 </BlogPost>
