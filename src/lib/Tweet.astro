@@ -1,0 +1,81 @@
+---
+// `tweet` from https://api.fxtwitter.com/<user>/status/<id>, with its pictures imported
+import type { ImageMetadata } from 'astro';
+
+type Props = {
+  tweet: {
+    url: string;
+    text: string;
+    created_timestamp: number;
+    author: { name: string; screen_name: string };
+    replies: number;
+    retweets: number;
+    likes: number;
+  };
+  avatar: ImageMetadata;
+  photo?: ImageMetadata;
+};
+
+const { tweet, avatar, photo } = Astro.props;
+const { author } = tweet;
+const date = new Date(tweet.created_timestamp * 1000);
+const count = (n: number, noun: string, plural = `${noun}s`) =>
+  `${n.toLocaleString('en-US')} ${n == 1 ? noun : plural}`;
+---
+
+<a class="tweet layer not-prose" href={tweet.url}>
+  <div class="author">
+    <img src={avatar.src} alt="" width="40" height="40" loading="lazy" />
+    <div>
+      <p class="name">{author.name}</p>
+      <p class="meta">@{author.screen_name}</p>
+    </div>
+  </div>
+  <p class="text">{tweet.text}</p>
+  {photo && <img class="photo" {...photo} alt="" loading="lazy" />}
+  <p class="meta">
+    <time datetime={date.toISOString()}>
+      {date.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}
+    </time>{' '}
+    · {count(tweet.replies, 'reply', 'replies')} · {count(tweet.retweets, 'repost')} ·{' '}
+    {count(tweet.likes, 'like')}
+  </p>
+</a>
+
+<style>
+  .tweet {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-block-start: 1em;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: var(--m3c-surface-container-low);
+    color: var(--m3c-on-surface);
+  }
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    > img {
+      border-radius: var(--m3-shape-full);
+    }
+  }
+  .name {
+    @apply --m3-title-small;
+  }
+  .meta {
+    @apply --m3-body-medium;
+    color: var(--m3c-on-surface-variant);
+  }
+  .text {
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .photo {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+</style>

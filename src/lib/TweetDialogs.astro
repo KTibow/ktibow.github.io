@@ -1,0 +1,57 @@
+---
+// Links on this page to any of these tweets open a local copy. Goes at the end of the post, since a
+// <dialog> can't be inside a <p>.
+import type { ComponentProps } from 'astro/types';
+import Tweet from './Tweet.astro';
+
+type Props = { tweets: ComponentProps<typeof Tweet>[] };
+
+const { tweets } = Astro.props;
+---
+
+{tweets.map((props) => (
+  <dialog
+    class="tweet-dialog not-prose"
+    data-url={props.tweet.url}
+    aria-label={`Post by ${props.tweet.author.name}`}
+  >
+    <Tweet {...props} />
+  </dialog>
+))}
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('.tweet-dialog')) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('main a:not(.tweet)')) {
+      if (link.href != dialog.dataset.url) continue;
+      link.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        dialog.showModal();
+      });
+    }
+    // The tweet fills the dialog, so a click on the dialog itself is on the backdrop
+    dialog.addEventListener('click', (e) => {
+      if (e.target == dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  dialog {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 1rem;
+    background: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    &::backdrop {
+      background: rgb(0 0 0 / 0.6);
+    }
+    > :global(.tweet) {
+      margin: 0;
+    }
+  }
+</style>

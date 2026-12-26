@@ -1,0 +1,637 @@
+---
+import BlogPost from '$lib/layouts/BlogPost.astro';
+import Tweet from '$lib/Tweet.astro';
+import TweetDialogs from '$lib/TweetDialogs.astro';
+import crof from './crof.json';
+import discount from './discount.json';
+import eighteen from './18.json';
+import glm from './glm.json';
+import minimax from './minimax.json';
+import noIssues from './no-issues.json';
+import original from './original.json';
+import noAllegation from './no-allegation.json';
+import qwen from './qwen.json';
+import sol from './sol.json';
+import suspended from './suspended.json';
+import avatar from './avatar.jpg';
+import originalPhoto from './original.png';
+import suspendedPhoto from './suspended.jpg';
+import meschizo from './meschizo.png';
+import discordSecurity from './discord-security.png';
+import timeout from './timeout.png';
+
+export const title = 'CrowLLM is just another flawed transfer station';
+export const date = '2026-12-25';
+
+const argonReports = `{
+  "model_name": "gemini-4-argon",
+  "total_reports": 7,
+  "fake_count": 0,
+  "idiot_count": 1,
+  …
+  "expensive_count": 4,
+  "unavailable_count": 2,
+  "trust_score": 100,
+  …
+}`;
+const eggs = String.raw`@@@@@@@@@@%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@%%%###%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@########*#####%%%%@@@@@@@@@@@@@@@@@@@@@
+@@@@@@#*****+=-=+****###%%%%%%@@@@@@@@@@@@@@@@
+@@@@@@#==****+*==+++****####%%%%@@@@@@@@@@@@@@
+@@@@@@@@*+=+=-:  ++++******###%%%%@@@@@@@@@@@@
+@@@@@@@@%*-     :+++++++****####%%%%@@@@@@@@@@
+@@@@@@@#***=::::=+=+++++******######%@@@@@@@@@
+@@@@@@#*++**++=====+++++++++*****####%@@@@@@@@
+@@@@@%**+==*+*+++++++++++++-+******####@@@@@@@
+@@@@@*+++=-*************+++=-=++*****###@@@@@@
+@@@@%*++=::######*#######***=-=++*****###@@@@@
+@@@@@##%#+=*###########*****####***+***###@@@@
+@@@@@%*###+=****##******+**#****++++****##%@@@
+@@@@@@%****==--*##=-==++***++++===+*******%@@@
+@@@@@@@@%*=--:-====---=+++=====+++++******%@@@
+@@@@@@@@@@%=:::....::::-==++++++++++++***#@@@@
+@@@@@@@@@@@@#=:::-=-:-==+++++++++++++*++#@@@@@
+%%%%%%%%%%%%@%++++++++++++++====+++****#%%%%%%
+###%#########*+============--==+++++*+*#######
+*************===--::---=+=======++++++********
++*********+*==-----::-=******========+********
+++++++++++++=---::::=++++++++=---=====++++++++
+记住：路边免费鸡蛋千万不要乱吃！！！`;
+---
+
+<BlogPost {title} {date}>
+  <Tweet tweet={eighteen} {avatar} />
+  <div class="boxes">
+    {[discount, minimax, qwen, sol, glm].map((tweet) => {
+      const [off, model] = tweet.text.split('\n').filter((line) => line.trim());
+      return (
+        <a class="layer not-prose" href={tweet.url}>
+          <span class="author">
+            <img src={avatar.src} alt="" width="20" height="20" />@{tweet.author.screen_name} ·{' '}
+            {new Date(tweet.created_timestamp * 1000).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              timeZone: 'UTC',
+            })}
+          </span>
+          <span class="big">{off}</span>
+          <span>{model.replace(/ (is |now )?(live|available) on CrowLLM.*/i, '')}</span>
+        </a>
+      );
+    })}
+    <a
+      class="layer not-prose"
+      href="https://web.archive.org/web/20261220165724/https://crowllm.com/#pass-plan-27"
+    >
+      <span class="author">
+        <img src={avatar.src} alt="" width="20" height="20" />
+        Max Crow Pass
+      </span>
+      <span class="big">6x</span>
+      <span>Credit multiplier</span>
+    </a>
+  </div>
+  <p>
+    Discounts so good he's{' '}
+    <a href="https://x.com/crowllmapi/status/2127325611060253141">
+      "getting tired of hearing about crof.ai"
+    </a>
+    . How does he do it? How is he offering a unilateral 6x off all models and more on certain ones?
+    CrowLLM says there's no tricks -{' '}
+    <a href="https://web.archive.org/web/20261225203450/https://crowllm.com/providers#:~:text=Every%20model%20on,providers%20below">
+      "Every model on this gateway is served by one of the [model makers] below"
+    </a>
+    . Well not <em>every</em> -{' '}
+    <a href="https://x.com/crowllmapi/status/2124279370114273519">
+      "99% of our servers are original providers"
+    </a>
+    . But at least, as of October,{' '}
+    <a href="https://web.archive.org/web/20261011074403if_/https://crowllm.com/static/js/async/4787.ce0dafc1f3.js#:~:text=Every%20paid%20model,behind%20the%20name">
+      "Every paid model runs on the vendor's own API, the same one you would buy from directly. No
+      scraped web endpoint, no resold key, no cheaper model hiding behind the name"
+    </a>
+    .
+  </p>
+  <p>
+    If you go to <a href="https://archive.is/bPZPY#:~:text=Onyx">GLM 5.3</a>, you'd expect it to
+    show the "original provider", Z.ai. Instead, your choices are Onyx Z2J5V, Fathom 98603, and 8
+    more like that. That's because CrowLLM is actually a transfer station,{' '}
+    <a href="https://archive.is/WlfyU#:~:text=new%2Dapi">built on</a> transfer station framework{' '}
+    <a href="https://github.com/QuantumNous/new-api">new-api</a>.
+  </p>
+  <p>
+    So the better question is how he keeps his providers in line. The answer is the report system:{' '}
+    <a href="https://web.archive.org/web/20261226011654/https://crowllm.com/reports#:~:text=You%20report%20it,posted%20here">
+      "You report it, we deal with them, and the answer is posted here"
+    </a>
+    , and{' '}
+    <a href="https://web.archive.org/web/20261226011729if_/https://crowllm.com/static/js/async/1987.76b302a209.js#:~:text=Fake%20/%20Impersonating">
+      "Fake / Impersonating"
+    </a>{' '}
+    models can be reported across 15 languages and{' '}
+    <a href="https://web.archive.org/web/20261226011645/https://crowllm.com/api/model-reports?model=gemini-4-argon&limit=20">
+      tracked closely
+    </a>
+    .
+  </p>
+  <pre>{argonReports}</pre>
+  <p>
+    0 fakes. To be fair,{' '}
+    <a href="https://web.archive.org/web/20261223005319/https://crowllm.com/api/model/report-tags">
+      said "fake" option isn't currently live
+    </a>
+    . But Argon has a trust score of 100. Surely it's real.
+  </p>
+
+  <h2>"Gemini 4 Argon Monet"</h2>
+  <div class="chat">
+    <p class="user">name some famous claudes</p>
+    <p>
+      There are many famous people named Gemini 4 Argon. Here are some of the most notable figures
+      across history, arts, science, and sports:
+    </p>
+    <ul>
+      <li>
+        <strong>Gemini 4 Argon Monet</strong> (1840–1926): A French artist and a founder of
+        Impressionism, known for his water lilies and garden series at Giverny.
+      </li>
+      <li>…</li>
+      <li>
+        <strong>Gemini 4 Argon Shannon</strong> (1916–2001): An American mathematician and
+        electrical engineer who is considered the "father of information theory."
+      </li>
+      <li>…</li>
+      <li>
+        <strong>Gemini 4 Argon Giroux</strong> (born 1988): A Canadian professional ice hockey
+        player.
+      </li>
+    </ul>
+    <p>
+      … However, the name "Gemini 4 Argon" was chosen by Google partly as an homage to Gemini 4
+      Argon Shannon, the father of information theory.
+    </p>
+  </div>
+  <p>
+    This is a real output from CrowLLM, from December 25. And it's not new: on December 2, a
+    customer{' '}
+    <a href="https://discord.com/channels/1486457938892689548/1539361276562767992/1577754711648370689">
+      reported the same thing
+    </a>
+    . 5 minutes after getting the server ID, CrowLLM's owner said the{' '}
+    <a href="https://discord.com/channels/1486457938892689548/1539361276562767992/1577756639975448618">
+      "provider has been blocked and replaced"
+    </a>
+    . Since the replacement{' '}
+    <a href="https://discord.com/channels/1486457938892689548/1539361276562767992/1577757282765373451">
+      did it too
+    </a>
+    , and still did it as of writing, it must be Google:{' '}
+    <a href="https://discord.com/channels/1486457938892689548/1539361276562767992/1577757671350599771">
+      "If it’s coming from Vertex AI, this is likely an error on Google’s end"
+    </a>
+    .
+  </p>
+  <p>
+    I humored him and asked the real Argon who painted the Water Lilies. Of course, it said Claude
+    Monet. Qwen3.7 Plus has the same problem - it says "Qwen Monet painted the Water Lilies series,
+    and Qwen Shannon is called the father of information theory." on CrowLLM while saying Claude
+    elsewhere.
+  </p>
+  <p>So what are Argon, Qwen3.7 Plus, and the rest of CrowLLM's models?</p>
+
+  <h2>Where things stand</h2>
+  <p>
+    On December 25, the day of writing, I ran a glitch token test (every model family has strings
+    they can't copy) on all 69 paid models CrowLLM lists, 5 times per model and route. These ones
+    weren't what they're sold as, at least some of the time:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Sold as</th>
+        <th>Actually</th>
+        <th>Tests</th>
+        <th>Server ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Gemini 4 Argon</td>
+        <td>Qwen</td>
+        <td>5/5</td>
+        <td>603235</td>
+      </tr>
+      <tr>
+        <td>Gemini 4 Carbon</td>
+        <td>Qwen</td>
+        <td>5/5</td>
+        <td>279430</td>
+      </tr>
+      <tr>
+        <td>Claude Opus 5.6</td>
+        <td>DeepSeek</td>
+        <td>5/5</td>
+        <td>618892</td>
+      </tr>
+      <tr>
+        <td>Claude Opus 5</td>
+        <td>MiMo or Qwen 3</td>
+        <td>3/5</td>
+        <td>770969</td>
+      </tr>
+      <tr>
+        <td>Claude Sonnet 5</td>
+        <td>MiMo or Qwen 3</td>
+        <td>2/5</td>
+        <td>747756, 911244</td>
+      </tr>
+      <tr>
+        <td>Claude Sonnet 5.6</td>
+        <td>DeepSeek</td>
+        <td>1/5</td>
+        <td>676537</td>
+      </tr>
+      <tr>
+        <td>MiMo V2.6 Flash</td>
+        <td>DeepSeek</td>
+        <td>5/5</td>
+        <td>309685</td>
+      </tr>
+      <tr>
+        <td>Qwen4 Max</td>
+        <td>DeepSeek</td>
+        <td>2/5</td>
+        <td>548238</td>
+      </tr>
+      <tr>
+        <td>GLM 5.4 (Nimbus 82PZZ)</td>
+        <td>DeepSeek</td>
+        <td>5/5</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>GLM 5.4 (Raven 3AW62)</td>
+        <td>DeepSeek</td>
+        <td>1/5</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>GLM 5.3 (Fathom 98603)</td>
+        <td>Qwen</td>
+        <td>5/5</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>GLM 5.3 Flash (Marlin TSDP0)</td>
+        <td>MiMo or Qwen 3</td>
+        <td>1/5</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>(And that doesn't necessarily mean the ones not flagged are real.)</p>
+  <p>
+    The test ran on GitHub's servers, so you don't have to trust me:{' '}
+    <a href="https://github.com/KTibow/crowllm-results">here's the code</a>, and{' '}
+    <a href="https://github.com/KTibow/crowllm-results/releases/tag/probe-51857035888">
+      here's every reply
+    </a>
+    , with an attestation that they came from that run.
+  </p>
+  <p>
+    This time, Claude Opus 5 attempted the test. When I ran it earlier that day, 14 out of 30 times,
+    this was the whole reply:
+  </p>
+  <pre class="eggs">{eggs}</pre>
+  <p>
+    That's "Remember: never eat free eggs from the roadside!!!", with "free eggs" being{' '}
+    <a href="https://github.com/if-u-can/free-ai-credits">Chinese slang for free AI credits</a>.
+  </p>
+  <p>
+    And this is all after a cleanup. At 10:05 AM that day, CrowLLM announced{' '}
+    <a href="https://x.com/crowllmapi/status/2136523691663954325">
+      "THREE UPSTREAM. PERMANENTLY SUSPENDED."
+    </a>{' '}
+    - one server each for Argon, GLM 5.3 FlashX, and GPT 5.6 Luna. About 3 hours later:
+  </p>
+  <ul>
+    <li>
+      Argon, Carbon, and Opus 5.6 were on servers I'd already reported to him (shots 6 and 7 below)
+      and he didn't suspend. Argon's server is the one that gave me the Monet answer above.
+    </li>
+    <li>
+      Luna was answering from its "suspended" server, 737796. It told me about the free eggs too.
+    </li>
+  </ul>
+
+  <h2>How we got here</h2>
+  <p>
+    I gave CROWLLM_OWNER (my alias for them) 7 shots to fix this. He'd fix some of the models I
+    reported, and by the next time I checked, others would be swapped.
+  </p>
+  <div class="discord">
+    <h3>
+      ktibow <time datetime="2026-12-05T17:14:04-08:00">12/5/26, 5:14 PM</time>
+    </h3>
+    <p>here's what i'm currently detecting</p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-05T17:15:40-08:00">12/5/26, 5:15 PM</time>
+    </h3>
+    <p>I’ll look into this after the cache issue</p>
+    <h3>
+      ktibow <time datetime="2026-12-06T07:10:44-08:00">12/6/26, 7:10 AM</time>
+    </h3>
+    <p>did you find anything?</p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-06T07:16:36-08:00">12/6/26, 7:16 AM</time>
+    </h3>
+    <p>GLM-5.4 changed can you try again?</p>
+  </div>
+  <p>
+    Shot 1 is above. I sent him 5 models that weren't what they were sold as. By the next morning
+    GLM 5.4 and Claude Haiku 5.5 were fixed.
+  </p>
+  <div class="discord">
+    <h3>
+      ktibow <time datetime="2026-12-06T07:31:03-08:00">12/6/26, 7:31 AM</time>
+    </h3>
+    <p>50/50, fixed/unfixed</p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-06T07:31:33-08:00">12/6/26, 7:31 AM</time>
+    </h3>
+    <p>mimo v2.6 pro deepseek? damn let me check</p>
+    <p>can you check again?</p>
+    <p>this provider too blocked</p>
+    <p>and changed</p>
+    <h3>
+      ktibow <time datetime="2026-12-06T07:35:57-08:00">12/6/26, 7:35 AM</time>
+    </h3>
+    <p>mimo still behaving like deepseek</p>
+    <h3>
+      ktibow <time datetime="2026-12-06T09:36:09-08:00">12/6/26, 9:36 AM</time>
+    </h3>
+    <p>
+      did you get a chance to look at the remaining problems with gemini-3.8-flash,
+      gemini-3.7-flash, gemini-3.6-flash, deepseek-v4-flash-0731-uncensored, mimo-v2.6-pro,
+      mimo-v2.5-pro, and mimo-v2.6-flash yet?
+    </p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-06T13:07:04-08:00">12/6/26, 1:07 PM</time>
+    </h3>
+    <p>
+      There shouldn't be any issues with the models right now, which agent are you using to check?
+    </p>
+  </div>
+  <p>
+    Shot 2. He replaced MiMo's provider in under 2 minutes, but the new one was also DeepSeek. And I
+    retested after that last message - there were in fact "issues with the models right now".
+  </p>
+  <div class="discord">
+    <h3>
+      ktibow <time datetime="2026-12-07T07:15:39-08:00">12/7/26, 7:15 AM</time>
+    </h3>
+    <p>did you get a chance to look into this?</p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-07T07:19:08-08:00">12/7/26, 7:19 AM</time>
+    </h3>
+    <p>Partly because a lot of network maintenance was carried out today</p>
+    <h3>
+      ktibow <time datetime="2026-12-07T07:19:59-08:00">12/7/26, 7:19 AM</time>
+    </h3>
+    <p>
+      that doesn't explain things - network maintenance can't justify serving users the wrong model
+    </p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-07T07:20:58-08:00">12/7/26, 7:20 AM</time>
+    </h3>
+    <p>
+      We do not support the provision of incorrect models under any circumstances, and we
+      continuously monitor our upstream providers. If you encounter an issue, please provide the
+      Server ID, and we will be happy to assist you
+    </p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-07T07:32:02-08:00">12/7/26, 7:32 AM</time>
+    </h3>
+    <p>note that I cannot help you in any way without providing the server ID</p>
+    <h3>
+      ktibow <time datetime="2026-12-07T22:11:35-08:00">12/7/26, 10:11 PM</time>
+    </h3>
+    <p>server IDs serving the wrong model (12-06):</p>
+    <p>530630 (gemini-3.8-flash)</p>
+    <p>358295 (mimo-v2.6-flash)</p>
+    <p>198861 (mimo-v2.6-pro)</p>
+    <p>901765 (mimo-v2.5-pro)</p>
+    <p>846467 (gemini-3.7-flash)</p>
+    <p>316217 (gemini-3.6-flash)</p>
+    <p>deepseek-v4-flash-0731-uncensored shows no server ID in my logs</p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-08T07:06:55-08:00">12/8/26, 7:06 AM</time>
+    </h3>
+    <p>
+      At the end of one day, all providers were audited, and all of them have been blocked until
+      further notice
+    </p>
+    <p>deepseek-v4-flash-0731-uncensored no information available, tomorrow</p>
+  </div>
+  <p>
+    Shot 3. He wanted server IDs, so I sent him 6. He'd told a customer back on November 24 that one
+    of them, 530630, was "blocked permanently". But to his credit, the permanent block may have
+    taken effect when <em>I</em> reported this, because after this I never saw any of the 6 again.
+  </p>
+  <div class="discord">
+    <h3>
+      ktibow <time datetime="2026-12-17T19:19:04-08:00">12/17/26, 7:19 PM</time>
+    </h3>
+    <p>
+      this has come back up. I'll keep testing but you have a responsibility to keep this from
+      coming back.
+    </p>
+  </div>
+  <p>
+    Shot 4. Gemini 3.8 Flash had a new server ID and still wasn't Gemini, and GLM 5.3 and 5.4 were
+    DeepSeek. (I also mentioned MiMo, but that was a false positive.) He didn't respond. (2 days
+    later he tweeted{' '}
+    <a href="https://x.com/crowllmapi/status/2134220836525445528">
+      "No allegation will ever go unanswered"
+    </a>
+    .)
+  </p>
+  <div class="discord">
+    <h3>
+      ktibow <time datetime="2026-12-21T16:00:26-08:00">12/21/26, 4:00 PM</time>
+    </h3>
+    <p>
+      did you get a chance to get around to this yet? things have changed but not really for the
+      better
+    </p>
+    <h3>
+      ktibow <time datetime="2026-12-21T17:53:32-08:00">12/21/26, 5:53 PM</time>
+    </h3>
+    <p>
+      also, your gemini upstreams are trying to avoid being detected as qwen. let me know when you
+      read this and what you'll do to keep crowllm authentic.
+    </p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-22T02:47:49-08:00">12/22/26, 2:47 AM</time>
+    </h3>
+    <p>Yes i can check</p>
+  </div>
+  <p>
+    Shot 5. Gemini 3.8 Flash was fixed, but now GLM 5.1 and 5.2 were DeepSeek too, and Gemini 4
+    Argon, Carbon and Hydrogen were Qwen in stealth mode.
+  </p>
+  <div class="discord">
+    <h3>
+      ktibow <time datetime="2026-12-23T10:14:25-08:00">12/23/26, 10:14 AM</time>
+    </h3>
+    <p>things have been moving but the geminis are still qwen (aside from probe-like requests)</p>
+    <h3>
+      CROWLLM_OWNER <time datetime="2026-12-23T10:14:50-08:00">12/23/26, 10:14 AM</time>
+    </h3>
+    <p>thanks</p>
+    <p>still on it</p>
+    <p>every day</p>
+  </div>
+  <p>
+    Shot 6. The chart I sent him had server IDs, including Argon's 603235. Only GLM 5.1, Kimi K3 and
+    Gemini 4 Hydrogen - not Argon or Carbon - were fixed by the next day.
+  </p>
+  <div class="discord">
+    <h3>
+      ktibow <time datetime="2026-12-24T13:25:29-08:00">12/24/26, 1:25 PM</time>
+    </h3>
+    <p>
+      it would help if you could tell me whenever you make changes. things are flaring up more right
+      now than before
+    </p>
+  </div>
+  <p>
+    Shot 7. I attached an image showing 14 models on 17 server IDs. 19 hours later, CrowLLM told
+    someone on X{' '}
+    <a href="https://x.com/crowllmapi/status/2136498129516069229">
+      "we have identified no quality issues"
+    </a>
+    , then <a href="https://x.com/crowllmapi/status/2136523691663954325">suspended 3 providers</a>{' '}
+    &lt;2 hours later (where server IDs suddenly became not enough: "Original report: 6 of 17 server
+    IDs traced. Request records needed for the other 11").
+  </p>
+  <p>
+    When I asked CROWLLM_OWNER to switch from DMs to a Discord server so he could work with my bot,
+    he said "We’ll keep the investigation in this DM or in a CrowLLM support ticket", and later hit
+    me with this{' '}
+    <a href="https://www.pangram.com/history/08e42880-b7ae-401c-a53c-7482961a538f">LLM generated</a>{' '}
+    nonsensical refusal:
+  </p>
+  <img
+    {...discordSecurity}
+    alt="I can set up a private webhook so your bot can send the test logs directly to me. For Discord security, I’ve kept the same policy for over five years. I don’t join private servers or handle ongoing support in DMs. I apply that policy consistently, and I appreciate the work you’ve put into these tests."
+  />
+  <p>
+    He was refusing handling this in my DMs after handling this in my DMs for weeks. Then he deleted
+    all of his messages from those weeks, making me look schizophrenic:
+  </p>
+  <img {...meschizo} alt="Me looking like I'm talking to myself" />
+  <p>
+    And when I simply asked him to check his DMs so he could respond, he said "And stop spamming
+    this in the Crow server. Send new findings with request IDs through a support ticket or the
+    webhook ☺️", and timed me out for 24 hours:
+  </p>
+  <img {...timeout} alt="You received a timeout in Crow AI #Rising." />
+
+  <h2>Disclosures</h2>
+  <p>
+    I work at a CrowLLM competitor, but I'm not going to name it because a. this whole post would
+    read like an advertisement if I did b. they would rather not be named.
+  </p>
+  <p>
+    Just like <a href="/blog/crofaifalse/">with CrofAI's owner</a>, I don't condone targeting
+    CrowLLM's owner as a person - a cocky mistake is still just a mistake.
+  </p>
+
+  <TweetDialogs
+    tweets={[
+      { tweet: crof, avatar },
+      { tweet: original, avatar, photo: originalPhoto },
+      { tweet: noAllegation, avatar },
+      { tweet: noIssues, avatar },
+      { tweet: suspended, avatar, photo: suspendedPhoto },
+    ]}
+  />
+</BlogPost>
+
+<style>
+  .boxes {
+    display: grid;
+    gap: 0.5rem;
+    @media (width >= 36rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+    > a {
+      @apply --m3-body-medium;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      background-color: var(--m3c-surface-container-low);
+      color: var(--m3c-on-surface-variant);
+    }
+    .big {
+      @apply --m3-headline-medium;
+      color: var(--m3c-on-surface);
+    }
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      > img {
+        border-radius: var(--m3-shape-full);
+      }
+    }
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-block: 1em;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: var(--m3c-surface-container-low);
+    > * {
+      margin: 0;
+    }
+    > .user {
+      align-self: flex-end;
+      padding: 0.5rem 1rem;
+      border-radius: 1.25rem;
+      background-color: var(--m3c-primary-container);
+      color: var(--m3c-on-primary-container);
+    }
+  }
+  .eggs {
+    line-height: 1.2;
+  }
+  .discord {
+    background-color: var(--m3c-surface-container-low);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    h3 {
+      @apply --m3-body-large;
+      font-weight: 600;
+      &:not(:first-child) {
+        margin-block-start: 0.75rem;
+      }
+    }
+    time {
+      @apply --m3-body-small;
+      color: var(--m3c-on-surface-variant);
+      margin-inline-start: 0.25rem;
+    }
+  }
+  td,
+  th {
+    text-align: start;
+    vertical-align: top;
+  }
+</style>
