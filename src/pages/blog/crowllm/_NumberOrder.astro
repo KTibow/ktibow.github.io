@@ -1,43 +1,65 @@
 ---
 import data from './number-order.json';
+const { rows, saved } = data;
+const brightness = (level: number) => `--level: ${Math.round((level / 7) * 100)}%`;
 ---
 
 <figure>
-  <span></span>
-  <strong>Which numbers</strong>
-  <strong>Which order</strong>
-  {data.map(({ name, bars, far, close, orderRank }) => (
-    <>
-      <strong class="who">{name}</strong>
-      <div>
-        <svg
-          viewBox="0 0 355 355"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`How often ${name} picks each number`}
-        >
-          <path class="bars" d={bars} />
-        </svg>
-        <p>✅ Opus is the closest</p>
-      </div>
-      <div>
-        <svg
-          viewBox="0 0 355 355"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`Each number ${name} picks against the one after it`}
-        >
-          <path class="far" d={far} />
-          {close && <path class="close" d={close} />}
-        </svg>
-        <p>{orderRank > 1 ? `❌ Opus is ${orderRank}th closest` : '✅ Opus is the closest'}</p>
-      </div>
-    </>
+  {rows.map(({ name }) => (
+    <strong>{name}</strong>
   ))}
+
+  <p class="what">
+    <strong>Which numbers</strong> (brighter = avoided more)
+  </p>
+  {rows.map(({ name, squares }) => (
+    <div>
+      <svg
+        viewBox="0 0 249 149"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`How much ${name} avoids each number`}
+      >
+        {squares.map((d, level) => (
+          <path class="square" {d} style={brightness(level)} />
+        ))}
+      </svg>
+      <p>
+        <svg class="small" viewBox="0 0 249 149" preserveAspectRatio="none" aria-hidden="true">
+          {saved.squares.map((d, level) => (
+            <path class="square" {d} style={brightness(level)} />
+          ))}
+        </svg>
+        ✅ Opus is the closest
+      </p>
+    </div>
+  ))}
+
+  <p class="what">
+    <strong>Which order</strong> (each number and the one after it, close pairs highlighted)
+  </p>
+  {rows.map(({ name, far, close, orderRank }) => (
+    <div>
+      <svg
+        viewBox="0 0 355 355"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`Each number ${name} picks against the one after it`}
+      >
+        <path class="far" d={far} />
+        {close && <path class="close" d={close} />}
+      </svg>
+      <p>
+        <svg class="small" viewBox="0 0 355 355" preserveAspectRatio="none" aria-hidden="true">
+          <path class="far" d={saved.far} />
+        </svg>
+        {orderRank > 1 ? `❌ Opus is ${orderRank}th closest` : '✅ Opus is the closest'}
+      </p>
+    </div>
+  ))}
+
   <figcaption>
-    Left: how often it picks each number, zoomed in on 241 to 280.
-    <br />
-    Right: each number and the one after it, with close pairs highlighted.
+    Small pictures: the Opus in Dubias's data. The squares start with the numbers it avoids most.
   </figcaption>
 </figure>
 
@@ -45,43 +67,46 @@ import data from './number-order.json';
   figure {
     @apply --m3-body-medium;
     display: grid;
-    grid-template-columns: auto 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 0.75rem 1rem;
-    align-items: center;
     padding: 1rem;
     border-radius: 1rem;
     background-color: var(--m3c-surface-container-low);
     color: var(--m3c-on-surface-variant);
-    @media (width < 36rem) {
-      grid-template-columns: 1fr 1fr;
-      > span {
-        display: none;
-      }
-      > .who {
-        grid-column: 1 / -1;
-      }
-    }
   }
   strong {
     color: var(--m3c-on-surface);
   }
-  .who {
-    max-width: 6rem;
-    @media (width < 36rem) {
-      max-width: none;
-    }
+  .what,
+  figcaption {
+    grid-column: 1 / -1;
+  }
+  .what {
+    margin: 0 !important;
   }
   svg {
     display: block;
     width: 100%;
     height: 9rem;
   }
-  p {
-    margin: 0.25rem 0 0 !important;
+  div > p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0 !important;
     color: var(--m3c-on-surface);
   }
-  .bars {
-    fill: var(--m3c-outline);
+  .small {
+    flex: none;
+    width: 3rem;
+    height: 1.75rem;
+  }
+  .square {
+    fill: color-mix(
+      in oklab,
+      var(--m3c-on-surface) var(--level),
+      var(--m3c-surface-container-high)
+    );
   }
   .far,
   .close {
@@ -91,11 +116,11 @@ import data from './number-order.json';
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
   }
+  .small .far {
+    stroke-width: 1;
+  }
   .close {
     stroke: var(--m3c-primary);
     stroke-width: 6;
-  }
-  figcaption {
-    grid-column: 1 / -1;
   }
 </style>
