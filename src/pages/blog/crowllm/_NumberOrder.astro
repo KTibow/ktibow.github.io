@@ -1,0 +1,100 @@
+---
+import data from './number-order.json';
+---
+
+<figure>
+  <span></span>
+  <strong>Which numbers</strong>
+  <strong>Which order</strong>
+  {data.map(({ name, bars, far, close, orderRank }) => (
+    <>
+      <strong class="who">{name}</strong>
+      <div>
+        <svg
+          viewBox="0 0 355 355"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`How often ${name} picks each number`}
+        >
+          <path class="bars" d={bars} />
+        </svg>
+        <p>✅ Opus is the closest</p>
+      </div>
+      <div>
+        <svg
+          viewBox="0 0 355 355"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`Each number ${name} picks against the one after it`}
+        >
+          <path class="far" d={far} />
+          {close && <path class="close" d={close} />}
+        </svg>
+        <p>{orderRank > 1 ? `❌ Opus is ${orderRank}th closest` : '✅ Opus is the closest'}</p>
+      </div>
+    </>
+  ))}
+  <figcaption>
+    Left: how often it picks each number, zoomed in on 241 to 280. Right: each number and the one
+    after it, with close pairs highlighted.
+  </figcaption>
+</figure>
+
+<style>
+  figure {
+    @apply --m3-body-medium;
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: var(--m3c-surface-container-low);
+    color: var(--m3c-on-surface-variant);
+    @media (width < 36rem) {
+      grid-template-columns: 1fr 1fr;
+      > span {
+        display: none;
+      }
+      > .who {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+  strong {
+    color: var(--m3c-on-surface);
+  }
+  .who {
+    max-width: 6rem;
+    @media (width < 36rem) {
+      max-width: none;
+    }
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 9rem;
+  }
+  p {
+    margin: 0.25rem 0 0 !important;
+    color: var(--m3c-on-surface);
+  }
+  .bars {
+    fill: var(--m3c-outline);
+  }
+  .far,
+  .close {
+    fill: none;
+    stroke: var(--m3c-outline);
+    stroke-width: 2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .close {
+    stroke: var(--m3c-primary);
+    stroke-width: 6;
+  }
+  figcaption {
+    grid-column: 1 / -1;
+  }
+</style>
