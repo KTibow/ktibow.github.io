@@ -25,35 +25,43 @@ const brightness = (level: number) => `--level: ${Math.round((level / 7) * 100)}
         ))}
       </svg>
       <p>
+        ✅ Opus{' '}
         <svg class="small" viewBox="0 0 249 149" preserveAspectRatio="none" aria-hidden="true">
           {saved.squares.map((d, level) => (
             <path class="square" {d} style={brightness(level)} />
           ))}
-        </svg>
-        ✅ Opus is the closest
+        </svg>{' '}
+        is the closest
       </p>
     </div>
   ))}
 
   <p class="what">
-    <strong>Which order</strong> (each number and the one after it, close pairs highlighted)
+    <strong>Which order</strong> (how far it jumps to the next number, highlighted if Opus avoids
+    it)
   </p>
   {rows.map(({ name, far, close, orderRank }) => (
     <div>
       <svg
-        viewBox="0 0 355 355"
+        viewBox="0 0 709 100"
         preserveAspectRatio="none"
         role="img"
-        aria-label={`Each number ${name} picks against the one after it`}
+        aria-label={`How far ${name} jumps from each number to the next`}
       >
         <path class="far" d={far} />
         {close && <path class="close" d={close} />}
       </svg>
+      <div class="axis" aria-hidden="true">
+        {[-300, -200, -100, 0, 100, 200, 300].map((jump) => (
+          <span style={`left: ${50 + (jump / 710) * 100}%`}>{String(jump).replace('-', '−')}</span>
+        ))}
+      </div>
       <p>
-        <svg class="small" viewBox="0 0 355 355" preserveAspectRatio="none" aria-hidden="true">
+        {orderRank > 1 ? '❌' : '✅'} Opus{' '}
+        <svg class="small" viewBox="0 0 709 100" preserveAspectRatio="none" aria-hidden="true">
           <path class="far" d={saved.far} />
-        </svg>
-        {orderRank > 1 ? `❌ Opus is ${orderRank}th closest` : '✅ Opus is the closest'}
+        </svg>{' '}
+        is {orderRank > 1 ? `${orderRank}th` : 'the'} closest
       </p>
     </div>
   ))}
@@ -90,14 +98,12 @@ const brightness = (level: number) => `--level: ${Math.round((level / 7) * 100)}
     height: 9rem;
   }
   div > p {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
     margin: 0.5rem 0 0 !important;
     color: var(--m3c-on-surface);
   }
   .small {
-    flex: none;
+    display: inline-block;
+    vertical-align: middle;
     width: 3rem;
     height: 1.75rem;
   }
@@ -108,19 +114,25 @@ const brightness = (level: number) => `--level: ${Math.round((level / 7) * 100)}
       var(--m3c-surface-container-high)
     );
   }
-  .far,
-  .close {
-    fill: none;
-    stroke: var(--m3c-outline);
-    stroke-width: 2;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
+  .far {
+    fill: var(--m3c-outline);
   }
-  .small .far {
-    stroke-width: 1;
+  .axis {
+    position: relative;
+    height: 1.5rem;
+    border-top: 1px solid var(--m3c-outline);
+    > span {
+      position: absolute;
+      top: 0.125rem;
+      translate: -50%;
+      @media (width < 36rem) {
+        &:nth-child(odd) {
+          display: none;
+        }
+      }
+    }
   }
   .close {
-    stroke: var(--m3c-primary);
-    stroke-width: 6;
+    fill: var(--m3c-on-surface);
   }
 </style>
