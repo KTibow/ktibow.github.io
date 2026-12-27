@@ -1,5 +1,6 @@
 ---
 import BlogPost from '$lib/layouts/BlogPost.astro';
+import ClickableQuote from '$lib/ClickableQuote.astro';
 import Tweet from '$lib/Tweet.astro';
 import TweetDialogs from '$lib/TweetDialogs.astro';
 import confidential from './confidential.json';
@@ -107,21 +108,29 @@ const eggs = String.raw`@@@@@@@@@@%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
       "getting tired of hearing about crof.ai"
     </a>
     . How does he do it? How is he offering a unilateral 6x off all models and more on certain ones?
-    CrowLLM says there's no tricks -{' '}
-    <a href="https://web.archive.org/web/20261225203450/https://crowllm.com/providers#:~:text=Every%20model%20on,providers%20below">
-      "Every model on this gateway is served by one of the [model makers] below"
-    </a>
-    . Well not <em>every</em> -{' '}
-    <a href="https://x.com/crowllmapi/status/2124279370114273519">
-      "99% of our servers are original providers"
-    </a>
-    . But at least, as of October,{' '}
-    <a href="https://web.archive.org/web/20261011074403if_/https://crowllm.com/static/js/async/4787.ce0dafc1f3.js#:~:text=Every%20paid%20model,behind%20the%20name">
-      "Every paid model runs on the vendor's own API, the same one you would buy from directly. No
-      scraped web endpoint, no resold key, no cheaper model hiding behind the name"
-    </a>
-    .
+    CrowLLM says there's no tricks:
   </p>
+  <ClickableQuote href="https://web.archive.org/web/20261225203450/https://crowllm.com/providers#:~:text=Every%20model%20on,providers%20below">
+    <p>
+      Every model on this gateway is <mark>served by one of the [model makers]</mark> below
+    </p>
+  </ClickableQuote>
+  <p>
+    Well not <em>every</em>:
+  </p>
+  <ClickableQuote href="https://x.com/crowllmapi/status/2124279370114273519">
+    <p>
+      99% of our servers are <mark>original providers</mark>
+    </p>
+  </ClickableQuote>
+  <p>But at least, as of October:</p>
+  <ClickableQuote href="https://web.archive.org/web/20261011074403if_/https://crowllm.com/static/js/async/4787.ce0dafc1f3.js#:~:text=Every%20paid%20model,behind%20the%20name">
+    <p>
+      Every paid model runs on <mark>the vendor's own API</mark>, the same one you would buy from
+      directly. No scraped web endpoint, <mark>no resold key</mark>, no cheaper model hiding behind
+      the name
+    </p>
+  </ClickableQuote>
   <p>
     If you go to <a href="https://archive.is/bPZPY#:~:text=Onyx">GLM 5.3</a>, you'd expect it to
     show the "original provider", Z.ai. Instead, your choices are Onyx Z2J5V, Fathom 98603, and 8
