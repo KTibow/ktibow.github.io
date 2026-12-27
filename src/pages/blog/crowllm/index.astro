@@ -2,21 +2,27 @@
 import BlogPost from '$lib/layouts/BlogPost.astro';
 import Tweet from '$lib/Tweet.astro';
 import TweetDialogs from '$lib/TweetDialogs.astro';
+import confidential from './confidential.json';
 import crof from './crof.json';
 import discount from './discount.json';
 import eighteen from './18.json';
+import founderNote from './founder-note.json';
 import glm from './glm.json';
 import goneNow from './gone-now.json';
 import minimax from './minimax.json';
 import noIssues from './no-issues.json';
 import original from './original.json';
 import noAllegation from './no-allegation.json';
+import ourTest from './our-test.json';
 import qwen from './qwen.json';
+import rawOutputs from './raw-outputs.json';
 import sol from './sol.json';
 import stricterProof from './stricter-proof.json';
 import suspended from './suspended.json';
 import avatar from './avatar.jpg';
 import originalPhoto from './original.png';
+import ourTestPhoto from './our-test.jpg';
+import reallyOpus from './really-opus.jpg';
 import stricterProofPhoto from './stricter-proof.jpg';
 import suspendedPhoto from './suspended.jpg';
 import meschizo from './meschizo.png';
@@ -581,6 +587,40 @@ const eggs = String.raw`@@@@@@@@@@%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
     </p>
   </div>
 
+  <h2>Shot 9</h2>
+  <p>
+    Then he posted a founder's note:{' '}
+    <a href="https://x.com/crowllmapi/status/2136939622571839847">
+      "Every time someone questions our transparency, we find another way to become more
+      transparent"
+    </a>{' '}
+    (5 hours earlier,{' '}
+    <a href="https://x.com/crowllmapi/status/2136861924285403439">
+      "we can't disclose our confidential upstream agreements"
+    </a>
+    , and he never mentioned that Gemini 4 Argon, Carbon, and Neon got taken off the site that day
+    instead of fixed). Claude Opus 5.6 was still DeepSeek, and now so was Opus 5.5, which was fine
+    when I posted this.
+  </p>
+  <p>
+    I told him{' '}
+    <a href="https://x.com/KTibow/status/2136991196165914885">"less talking more doing"</a>. He
+    asked for{' '}
+    <a href="https://x.com/crowllmapi/status/2136993626291077589">
+      "the raw outputs and the method you used"
+    </a>
+    , which had been on GitHub since the day before, and said his own test{' '}
+    <a href="https://x.com/crowllmapi/status/2136994347581137248">
+      "ranked Opus 5.6 first, not DeepSeek"
+    </a>
+    . That test asks for random numbers and compares them to known models. Other tests point to a
+    well-made fake running on DeepSeek:
+  </p>
+  <img
+    {...reallyOpus}
+    alt="Real Opus 5.6, CrowLLM's Opus 5.6 and real DeepSeek V4.1 Flash on 8 tests. CrowLLM's matches DeepSeek on 6, like failing to copy “ kabungtor”, and matches real Opus on none."
+  />
+
   <h2>Disclosures</h2>
   <p>
     I work at a CrowLLM competitor, but I'm not going to name it because a. this whole post would
@@ -600,6 +640,10 @@ const eggs = String.raw`@@@@@@@@@@%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
       { tweet: suspended, avatar, photo: suspendedPhoto },
       { tweet: stricterProof, avatar, photo: stricterProofPhoto },
       { tweet: goneNow, avatar },
+      { tweet: founderNote, avatar },
+      { tweet: confidential, avatar },
+      { tweet: rawOutputs, avatar },
+      { tweet: ourTest, avatar, photo: ourTestPhoto },
     ]}
   />
 </BlogPost>
